@@ -92,20 +92,53 @@ function trackImg(t) { return t.il ? '/i/' + t.id + '?s=l&v=' + t.il : (t.img ||
 function albumOf(d, id) { for (const a of d.albums) if (a.track_ids.indexOf(id) >= 0) return a; return null; }
 
 // ── 미리 그리는 조각 ──
-function row(t) {
-  const img = t.img ? '<img class="aml-ssr-thumb" loading="lazy" decoding="async" src="' + esc(t.img) + '" alt="" width="48" height="48">' : '<span class="aml-ssr-thumb is-empty"></span>';
+// (IMG-HOME 3.75.0) 목록 위쪽 6장은 바로, 나머지는 보일 때만(lazy) — visitor.js 와 같은 규칙
+function row(t, i) {
+  const img = t.img ? '<img class="aml-ssr-thumb"' + (i < 6 ? '' : ' loading="lazy"') + ' decoding="async" src="' + esc(t.img) + '" alt="" width="48" height="48">' : '<span class="aml-ssr-thumb is-empty"></span>';
   return '<li class="aml-ssr-row">' + img + '<a class="aml-ssr-link" href="/song/' + t.id + '">' + esc(t.title) + '</a>' +
     '<span class="aml-ssr-sub">' + esc(t.artist) + ' · ' + fmt(t.duration) + '</span></li>';
 }
-function rows(list) { return list.length ? '<ol class="aml-ssr-list">' + list.map(row).join('') + '</ol>' : ''; }
+function rows(list) { return list.length ? '<ol class="aml-ssr-list">' + list.map((t, i) => row(t, i)).join('') + '</ol>' : ''; }
 function albumCard(a) {
   return '<a class="aml-album" href="/album/' + a.id + '">' +
     (a.cover ? '<img class="aml-album-cover" loading="lazy" decoding="async" alt="" width="200" height="200" src="' + esc(a.cover) + '">' : '<span class="aml-album-cover is-empty"></span>') +
     '<span class="aml-album-title">' + esc(a.title) + '</span><span class="aml-album-artist">' + esc(a.artist) + '</span></a>';
 }
 function cards(list) { return '<div class="aml-albums">' + list.map(albumCard).join('') + '</div>'; }
+// (GENRE-CHIP 3.74.0) 「전체 곡」 위 장르 칩 — visitor.js 와 같은 마크업·같은 거르기. 링크라서 스크립트 없이도 된다.
+//   route.g / route.s 는 ui.js 가 d.gchips 에 있는 것만 넣는다. 주소가 달라도 canonical 은 그대로(/ · /songs).
+function chipList(d) { return Array.isArray(d.gchips) && d.gchips.length >= 2 ? d.gchips : []; }
+export function chipPick(d, g, s) {
+  const c = chipList(d).find((x) => x.g === g);
+  if (!c) return { g: '', s: '' };
+  return { g, s: s && Array.isArray(c.subs) && c.subs.some((x) => x.s === s) ? s : '' };
+}
+function chipTracks(d, list, cs) {
+  if (!cs.g) return list;
+  const map = d.gmap && typeof d.gmap === 'object' ? d.gmap : {};
+  const main = (k) => (Object.prototype.hasOwnProperty.call(map, k) ? map[k] : k);
+  return list.filter((t) => (cs.s ? t.genres.indexOf(cs.s) >= 0 : t.genres.some((k) => main(k) === cs.g)));
+}
+function chipNav(d, base, cs, S, lang) {
+  const list = chipList(d);
+  if (!list.length) return '';
+  const href = (g, s) => base + (g ? '?g=' + g + (s ? '&amp;s=' + s : '') : '');
+  const a = (g, s, on, label, n) => '<a class="aml-gchip' + (on ? ' is-on' : '') + '" href="' + href(g, s) + '" data-g="' + esc(g) + '"' + (s !== null ? ' data-s="' + esc(s) + '"' : '') +
+    (on ? ' aria-current="true"' : '') + '>#' + esc(label) + (n === null ? '' : '<span class="aml-gchip-n">' + n + '</span>') + '</a>';
+  let h = '<nav class="aml-gchips" aria-label="' + esc(tx(S, 'chips.label')) + '"><div class="aml-gchips-row">' + a('', null, !cs.g, tx(S, 'chips.all'), d.tracks.length);
+  for (const c of list) h += a(c.g, null, cs.g === c.g, gname(d, c.g, lang), c.n);
+  h += '</div>';
+  const c = list.find((x) => x.g === cs.g);
+  if (c && Array.isArray(c.subs) && c.subs.length >= 2) {
+    h += '<div class="aml-gchips-row aml-gchips-sub">' + a(c.g, '', !cs.s, tx(S, 'chips.sub_all', { genre: gname(d, c.g, lang) }), null);
+    for (const x of c.subs) h += a(c.g, x.s, cs.s === x.s, gname(d, x.s, lang), x.n);
+    h += '</div>';
+  }
+  return h + '</nav>';
+}
 function navHtml(d, route, S, lang) {
   const items = [['/', tx(S, 'nav.home'), route.k === 'home' || route.k === 'songs']];
+  items.push(['/#/singles', tx(S, 'nav.singles'), false]);   // (SINGLE-MENU 3.79.0) 홈 바로 다음, 늘 (visitor.js 와 같은 순서)
   for (const m of d.menus) items.push(['/m/' + m.id, menuLabel(d, m, lang), route.k === 'm' && route.id === m.id]);
   if (d.albums.length) items.push(['/albums', tx(S, 'nav.albums'), route.k === 'albums' || route.k === 'album']);
   if (d.site.guestbook) items.push(['/#/gb', tx(S, 'nav.guestbook'), false]);
@@ -150,8 +183,9 @@ function view(d, route, c, S, lyrics) {
     if (same.length) g.sameAs = same;
     let main = '';
     if (d.albums.length) main += '<section class="aml-section aml-view-home-albums"><h2 class="aml-section-title">' + esc(tx(S, 'home.albums')) + '</h2>' + cards(newest(d.albums).slice(0, 12)) + '</section>';
-    main += '<section class="aml-section aml-view-home-tracks"><h2 class="aml-section-title">' + esc(tx(S, 'home.songs')) + '</h2>' + rows(newestTracks(d).slice(0, ROWS.home)) +
-      (d.tracks.length > ROWS.home ? '<p class="aml-ssr-more"><a href="/songs">' + esc(tx(S, 'home.see_all')) + '</a></p>' : '') + '</section>';
+    const cs = chipPick(d, route.g, route.s), hl = chipTracks(d, newestTracks(d), cs);   // (GENRE-CHIP)
+    main += '<section class="aml-section aml-view-home-tracks"><h2 class="aml-section-title">' + esc(tx(S, 'home.songs')) + '</h2>' + chipNav(d, '/', cs, S, lang) + rows(hl.slice(0, ROWS.home)) +
+      (hl.length > ROWS.home ? '<p class="aml-ssr-more"><a href="/songs' + (cs.g ? '?g=' + cs.g + (cs.s ? '&amp;s=' + cs.s : '') : '') + '">' + esc(tx(S, 'home.see_all')) + '</a></p>' : '') + '</section>';
     return { status: 200, title: artist !== site ? site + ' — ' + artist : site, desc: d.site.description ? flat(d.site.description) : tx(S, 'desc.home', { artist, site }),
       canon: home, type: 'website', img, ld: g, main, gsv: true };
   }
@@ -206,10 +240,10 @@ function view(d, route, c, S, lyrics) {
       main: '<section class="aml-section aml-view-menu"><h1 class="aml-section-title">' + esc(label) + '</h1>' + rows(list.slice(0, ROWS.list)) + '</section>' };
   }
   if (route.k === 'songs') {
-    const list = newestTracks(d), title = tx(S, 'songs.title');
+    const cs = chipPick(d, route.g, route.s), list = chipTracks(d, newestTracks(d), cs), title = tx(S, 'songs.title');   // (GENRE-CHIP)
     return { status: 200, title: title + ' | ' + site, desc: tx(S, 'desc.songs', { artist, site }), canon: c.origin + '/songs', type: 'website', img: c.img || (list[0] ? trackImg(list[0]) : ''),
       ld: Object.assign({ '@context': 'https://schema.org' }, crumbs(c, d, [[title, '/songs']])),
-      main: '<section class="aml-section aml-view-tracks"><h1 class="aml-section-title">' + esc(title) + '</h1>' + rows(list.slice(0, ROWS.list)) + '</section>' };
+      main: '<section class="aml-section aml-view-tracks"><h1 class="aml-section-title">' + esc(title) + '</h1>' + chipNav(d, '/songs', cs, S, lang) + rows(list.slice(0, ROWS.list)) + '</section>' };
   }
   if (route.k === 'albums') {
     if (!d.albums.length) return null;
@@ -266,6 +300,11 @@ export function seoPage(base, d, route, c, S, lyrics) {
   if (at < 0) { const bm = /<body\b/i.exec(html); at = bm ? bm.index : 0; }
   const top = html.slice(0, at).replace(TITLE_RE, '').replace(META_RE, '');
   html = top + head + html.slice(at);
+  // (E-3 총괄 검수) 곡 화면은 처음부터 views.css 를 같이 건다 — 스크립트 없이·검색 로봇·첫 그림에서도 곡 화면 모양이 맞게.
+  //   base.css <link> 바로 뒤(스킨 <style> 앞)라 스킨 규칙이 그대로 이김. visitor.js viewsCss() 는 이 <link> 를 보고 다시 넣지 않음.
+  if (route.k === 'song' && v.status === 200) {
+    html = html.replace(/(<link rel="stylesheet" href="\/_app\/base\.css(\?v=[^"]*)?">)/, (m, l, q) => l + '<link rel="stylesheet" href="/_app/views.css' + (q || '') + '" id="aml-views-css">');
+  }
   // ④ ⑤ 본문·메뉴 미리 그리기
   const mi = html.indexOf(MAIN);
   if (mi >= 0) html = html.slice(0, mi) + MAIN.slice(0, -7) + v.main + '</main>' + html.slice(mi + MAIN.length);

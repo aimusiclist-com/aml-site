@@ -1,7 +1,7 @@
 {
   "schema": "skin-1",
   "id": "coastal-air",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "spec": "1.5",
   "name": {
     "en": "Coastal Air",
@@ -14,7 +14,11 @@
     "ja": "真昼の海のように軽やかで爽やかな音楽の空間。"
   },
   "mode": "light",
-  "tags": ["coastal", "airy", "minimal"],
+  "tags": [
+    "coastal",
+    "airy",
+    "minimal"
+  ],
   "author": "aimusiclist",
   "license": "CC0-1.0"
 }

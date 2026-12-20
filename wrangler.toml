@@ -29,8 +29,8 @@ bucket_name = "aml-music"
 [vars]
 # 우리사이트 API 주소. 바꾸지 않는다.
 AML_API_BASE = "https://aimusiclist.com/api/v1"
-# 3-10 스킨 둘러보기 목록 (meshmelo.com 정적 파일, 관리 화면 브라우저가 직접 읽는다). 바꾸지 않는다.
-SKIN_INDEX_URL = "https://meshmelo.com/skins/index.json"
+# 3-10 스킨 둘러보기 목록 (aimusiclist.com 정적 파일, 관리 화면 브라우저가 직접 읽는다 — 11-18 meshmelo.com 에서 옮김). 바꾸지 않는다.
+SKIN_INDEX_URL = "https://aimusiclist.com/skins/index.json"
 
 # 1분마다: ping 재시도 · aimusiclist 자동 등록 재시도(10분 간격) · 빠진 반영 처리. 무료 플랜 계정당 5개 중 1개.
 [triggers]

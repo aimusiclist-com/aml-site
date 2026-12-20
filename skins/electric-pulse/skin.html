@@ -9,6 +9,7 @@
 <style>
   /* Electric Pulse: one violet signal over a quiet midnight canvas. */
   :root {
+    --aml-viz-style: pulse;
     --aml-bg: #0D1022;
     --aml-panel: #1A1F3B;
     --aml-panel-2: #292F50;
@@ -47,10 +48,10 @@
     border-bottom: 1px solid var(--aml-line);
   }
   .aml-kit .aml-hero-in {
-    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-columns: 160px minmax(0, 1fr);
     column-gap: 18px;
   }
-  .aml-kit .aml-hero .aml-profile { width: 84px; height: 84px; }
+  .aml-kit .aml-hero .aml-profile { width: 160px; height: 160px; }
   .aml-kit .aml-hero-name {
     font-size: 36px;
     font-weight: 800;
@@ -133,8 +134,8 @@
 
   @media (max-width: 733px) {
     .aml-kit .aml-hero { padding: 12px 16px; }
-    .aml-kit .aml-hero-in { grid-template-columns: 72px minmax(0, 1fr); }
-    .aml-kit .aml-hero .aml-profile { width: 72px; height: 72px; }
+    .aml-kit .aml-hero-in { grid-template-columns: 88px minmax(0, 1fr); }
+    .aml-kit .aml-hero .aml-profile { width: 88px; height: 88px; }
     .aml-kit .aml-hero-name { font-size: 22px; }
     .aml-kit .aml-section-title { font-size: 18px; }
     .aml-kit .aml-track { height: 60px; }

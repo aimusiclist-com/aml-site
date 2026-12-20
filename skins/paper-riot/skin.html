@@ -9,6 +9,7 @@
 <style>
   /* Paper Riot: a bold, sharp-edged zine, without added assets. */
   :root {
+    --aml-viz-style: dots;
     --aml-bg: #FAF7F0;
     --aml-panel: #FFFFFF;
     --aml-panel-2: #EEEAE2;
@@ -62,7 +63,7 @@
     box-shadow: 3px 3px 0 var(--aml-text);
   }
   .aml-kit .aml-hero-in {
-    grid-template-columns: 88px minmax(0, 1fr) minmax(0, 200px);
+    grid-template-columns: 160px minmax(0, 1fr) minmax(0, 200px);
     grid-template-areas:
       "pic name meta"
       "pic desc desc"
@@ -71,7 +72,7 @@
     column-gap: 20px;
     row-gap: 3px;
   }
-  .aml-kit .aml-hero .aml-profile { width: 88px; height: 88px; }
+  .aml-kit .aml-hero .aml-profile { width: 160px; height: 160px; }
   .aml-kit .aml-hero-name {
     font-size: 40px;
     line-height: 1.1;
@@ -245,7 +246,7 @@
       padding: 12px;
     }
     .aml-kit .aml-hero-in {
-      grid-template-columns: 64px minmax(0, 1fr);
+      grid-template-columns: 88px minmax(0, 1fr);
       grid-template-areas:
         "pic name"
         "pic meta"
@@ -255,7 +256,7 @@
       column-gap: 12px;
       row-gap: 2px;
     }
-    .aml-kit .aml-hero .aml-profile { width: 64px; height: 64px; }
+    .aml-kit .aml-hero .aml-profile { width: 88px; height: 88px; }
     .aml-kit .aml-hero-name { font-size: 26px; }
     .aml-kit .aml-hero-meta {
       justify-content: flex-start;

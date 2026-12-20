@@ -2,7 +2,7 @@
 # 관리 화면: 우리 스크립트만 실행(광고·외부 스크립트 없음), 장르 목록은 https 주소(우리사이트)에서만 읽기, 미리듣기는 blob 재생
 # 3-6: 이미지는 https 도 허용 (곡 목록의 기본 곡 이미지가 aimusiclist.com 에 있음)
 # 3-9: 글꼴(Pretendard, 같은 사이트 /_app/fonts/)
-# 3-10: 스킨 둘러보기 — 목록·미리보기 그림은 https(meshmelo.com), 미리보기 창은 sandbox srcdoc iframe(frame-src 'self').
+# 3-10: 스킨 둘러보기 — 목록·미리보기 그림은 https(aimusiclist.com), 미리보기 창은 sandbox srcdoc iframe(frame-src 'self').
 #       http://localhost·127.0.0.1 은 내 컴퓨터 가짜 스킨 서버 시험용 (docs/설치와_시험.md 11장)
 # 3-11: 'wasm-unsafe-eval' = WAV→MP3 인코더(/_app/mp3enc/mp3.wasm, Web Worker)만을 위해 WebAssembly 컴파일 허용. 자바스크립트 eval 은 여전히 금지
 /admin/*

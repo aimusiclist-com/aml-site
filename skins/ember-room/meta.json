@@ -1,0 +1,25 @@
+{
+  "schema": "skin-1",
+  "id": "ember-room",
+  "version": "1.0.0",
+  "spec": "1.5",
+  "name": {
+    "en": "Ember Room",
+    "ko": "엠버 룸",
+    "ja": "エンバー・ルーム"
+  },
+  "description": {
+    "en": "A late-night listening room with warm cover light and a dedicated lyric spread.",
+    "ko": "따뜻한 표지의 빛과 가사에 집중하는 심야 음악 감상실.",
+    "ja": "温かなジャケットの光と歌詞を楽しむ深夜のリスニングルーム。"
+  },
+  "mode": "dark",
+  "tags": [
+    "rnb",
+    "soul",
+    "listening-room",
+    "lyrics"
+  ],
+  "author": "aimusiclist",
+  "license": "CC0-1.0"
+}

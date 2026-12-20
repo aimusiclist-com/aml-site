@@ -22,5 +22,9 @@
   "desc.albums": "Entdecke die Alben von {artist} auf {site}.",
   "nf.title": "Seite nicht gefunden",
   "nf.text": "Diese Seite existiert nicht oder wurde entfernt.",
-  "nf.home": "Zur Startseite"
+  "nf.home": "Zur Startseite",
+  "chips.label": "Genres",
+  "chips.all": "Alle",
+  "chips.sub_all": "Alle {genre}",
+  "nav.singles": "Singles"
 }

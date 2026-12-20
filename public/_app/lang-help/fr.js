@@ -374,7 +374,7 @@ AMLHelp.add('fr', {
     "what": "Une fenêtre circulaire permet d'insérer votre photo de profil. Votre photo de profil est votre visage ou votre logo, affiché en rond sur votre site et sur aimusiclist.com.",
     "when": "Elle s'ouvre automatiquement après que vous ayez choisi une photo de profil.",
     "click": "Le cercle reste au centre et vous déplacez la photo en dessous. Faites glisser la photo, utilisez la barre de zoom, la molette de la souris ou deux doigts, ou appuyez sur les touches fléchées et + / −. Appuyez sur [[Appliquer]] pour enregistrer, ou sur [[Annuler]] / Échap pour fermer sans modifier les modifications.",
-    "care": "Seule la partie entourée par le cercle est utilisée. Seule une petite copie de 400×400 pixels est téléchargée, et non votre photo originale.",
+    "care": "Seule la partie entourée par le cercle est utilisée. Seule une petite copie de 800×800 pixels est téléchargée, et non votre photo originale.",
     "like": "C'est comme déplacer une photo derrière une fenêtre ronde jusqu'à ce que votre visage soit pile au centre."
   },
   "help.img.crop_zoom": {
@@ -416,22 +416,6 @@ AMLHelp.add('fr', {
     "care": "Vous pouvez le modifier ou le supprimer ultérieurement dans les informations du site.",
     "like": "C'est comme confier la photo au fabricant d'enseignes."
   },
-  "help.tab.tracks": {
-    "t": "Pistes",
-    "what": "L'endroit idéal pour vos chansons. Vous les téléchargez, vous ajustez leurs détails (titre, genres, langue, image, paroles) et vous choisissez celles qui seront publiées sur aimusiclist.com.",
-    "when": "Venez ici pour ajouter de nouvelles chansons ou modifier les anciennes.",
-    "click": "Appuyer sur la touche Tab permet uniquement de changer d'affichage. À l'intérieur, la plupart des modifications sont enregistrées instantanément.",
-    "care": "Vous pouvez importer jusqu'à 20 chansons par envoi, de 15 Mo chacune et d'une durée de 30 secondes à 15 minutes. Chaque chanson doit avoir un genre principal et jusqu'à deux autres genres. Au moins 10 chansons doivent rester publiques (toutes si vous en avez moins). La suppression d'une chanson est irréversible.",
-    "like": "C'est la réserve où l'on réceptionne les nouveaux disques, où l'on colle les étiquettes et où l'on choisit ceux qui seront exposés en vitrine."
-  },
-  "help.tab.albums": {
-    "t": "Albums",
-    "what": "L'endroit idéal pour regrouper vos chansons en albums avec un titre, une image de couverture et une courte description.",
-    "when": "Venez ici si vous souhaitez présenter une série de chansons ensemble.",
-    "click": "Appuyer sur l'onglet permet uniquement de changer d'affichage. Un album contenant de 6 à 35 titres audio est publié sur aimusiclist.com dès son enregistrement, ou à la date de votre choix.",
-    "care": "Il est possible de créer un album de moins de 6 titres, mais celui-ci restera privé. La description est limitée à 200 caractères. Tant qu'un album est public, ses titres ne peuvent pas être rendus privés.",
-    "like": "C'est comme regrouper des disques dans un coffret, chacun avec sa propre pochette."
-  },
   "help.tab.skins": {
     "t": "Peaux",
     "what": "Choisissez l'apparence de votre site : couleurs, polices et mise en page. Vous pouvez utiliser un thème intégré, en installer un depuis la galerie ou importer le vôtre.",
@@ -463,22 +447,6 @@ AMLHelp.add('fr', {
     "click": "Appuyer sur la touche Tab permet uniquement de changer d'affichage. Le guide détaille les étapes (environ 10 minutes). Lors de la connexion, l'adresse est d'abord vérifiée, puis la nouvelle adresse est communiquée à aimusiclist.com.",
     "care": "Les visiteurs de l'ancienne adresse sont redirigés vers la nouvelle, et les morceaux déjà dans les playlists continuent d'être lus. Sur les sites meshmelo, vous connectez un domaine à votre compte meshmelo.",
     "like": "C'est comme donner à votre magasin une adresse courte et facile à retenir."
-  },
-  "help.tab.stats": {
-    "t": "Statistiques",
-    "what": "Statistiques concernant votre site : visites et écoutes par jour, titres populaires, albums, pays d’origine des visiteurs, appareils utilisés et langues parlées. Les statistiques de votre site aimusiclist.com sont également disponibles ici.",
-    "when": "Venez ici pour voir qui écoute quoi et si quelque chose que vous avez partagé a attiré des gens.",
-    "click": "Appuyer sur la touche Tab permet de charger les chiffres. Ils changent une fois par jour. [[Actualiser maintenant]] affiche immédiatement les chiffres du jour, une fois par minute.",
-    "care": "Vos propres visites lorsque vous êtes connecté ne sont pas comptabilisées. Les statistiques d'aimusiclist.com sont mises à jour une fois par jour, le matin. Sur certaines configurations, les visites ou les écoutes ne peuvent pas être comptabilisées ; l'onglet explique alors pourquoi et comment activer cette option.",
-    "like": "Il s'agit du livre d'or et du registre des ventes du magasin, compilés pour vous."
-  },
-  "help.tab.analysis": {
-    "t": "Analyse",
-    "what": "Analyse détaillée des performances de vos morceaux sur aimusiclist.com : évolution du classement, titres en progression, lancement des nouveaux morceaux, écart avec le Top 100, mentions « J’aime », ajouts aux playlists et votre position au sein de votre genre. Retrouvez également les actualités d’aimusiclist ici.",
-    "when": "Venez ici pour découvrir quelles chansons gagnent en popularité et ce que vous pourrez partager ensuite.",
-    "click": "Cliquer sur l'onglet ouvre les numéros enregistrés. Ils sont collectés une fois par jour ; les consulter fréquemment ne change donc rien. Un point sur l'onglet indique la présence de nouvelles informations sur aimusiclist ; il disparaît une fois l'onglet ouvert.",
-    "care": "Un site web tout neuf n'a pas grand-chose à montrer au premier abord. Les images se remplissent au fil des jours.",
-    "like": "C'est comme un rapport hebdomadaire du grand marché sur la façon dont vos disques se vendent dans sa vitrine."
   },
   "help.top.mm_two_screens": {
     "t": "Vous avez deux endroits à gérer",
@@ -689,12 +657,11 @@ AMLHelp.add('fr', {
     "like": "C'est comme poser le doigt sur les disques que l'on veut changer avant de prendre les autocollants."
   },
   "help.tracks.pub": {
-    "t": "Public sur aimusiclist",
-    "what": "Le bouton de chaque ligne détermine si le morceau est également disponible sur aimusiclist.com. Chaque morceau est toujours présent sur votre site, qu'il soit activé ou non.",
-    "when": "Activez cette option pour les chansons que vous souhaitez faire découvrir à un plus large public. Désactivez-la pour les chansons que vous souhaitez réserver à votre site.",
-    "click": "L'enregistrement se fait instantanément. Une fois activé, le morceau apparaît sur aimusiclist.com en 1 à 2 minutes. Désactivé, il est supprimé.",
-    "care": "Si vous avez 10 chansons ou plus, au moins 10 doivent rester publiques ; vous ne pouvez donc pas désactiver les autres. Avec moins de 10 chansons, toutes restent publiques (la petite ligne sous le titre indique la règle applicable). Un bouton grisé signifie que la chanson fait partie d'un album public ou d'un album configuré pour être ouvert ultérieurement. Rendez l'album privé au préalable.",
-    "like": "Parmi les disques de votre magasin, vous choisissez ceux qui seront également mis en rayon sur le grand marché (aimusiclist.com)."
+    "t": "Public / Privé",
+    "what": "La case de chaque ligne : Public = le titre est sur votre site et sur aimusiclist.com (et dans AIMusicList Player). Privé = il n’est visible nulle part.",
+    "when": "Rendez publics les titres que vous voulez faire écouter et qui peuvent entrer dans les classements. Passez en privé pour cacher un titre partout, par exemple pendant que vous le retouchez.",
+    "care": "Un titre d’un album public suit l’album : passez d’abord l’album en privé. « Mon site seulement » n’existe plus — ces titres sont devenus privés.",
+    "like": "Public met le disque à la fois dans votre vitrine et sur l’étagère du grand marché ; privé le garde en réserve."
   },
   "help.tracks.col_title": {
     "t": "Titre",
@@ -848,12 +815,11 @@ AMLHelp.add('fr', {
     "like": "C'est comme rassembler tous les disques sans étiquette sur une seule table, afin de pouvoir les étiqueter en une seule fois."
   },
   "help.tracks.aml_box": {
-    "t": "Publiez également sur aimusiclist.com",
-    "what": "Cela détermine si le morceau est également référencé sur aimusiclist.com. Votre propre site l'affiche systématiquement.",
-    "when": "Cochez cette case pour les chansons que vous souhaitez faire connaître au monde entier et qui ont une chance d'entrer dans le Top 100. Décochez-la pour les chansons que vous souhaitez diffuser uniquement sur votre site.",
-    "click": "L'enregistrement se fait automatiquement lorsque vous téléchargez le morceau ou appuyez sur [[Enregistrer le morceau]]. Les morceaux publiés apparaissent sur aimusiclist.com quelques minutes plus tard. Vous pouvez les modifier ultérieurement dans la liste des morceaux.",
-    "care": "Au moins 10 chansons doivent rester publiques (toutes les chansons si vous en avez moins de 10). Ainsi, une nouvelle chanson peut être publiée même si cette option est décochée, et son enregistrement peut être refusé si cette option est décochée. Pour une chanson figurant dans un album public, cette case reste cochée, et la décocher n'a aucun effet tant que l'album n'est pas rendu privé.",
-    "like": "Il s'agit de choisir quels disques de votre magasin se retrouvent également sur les rayons des grandes surfaces."
+    "t": "Public",
+    "what": "Coché = le titre est public sur votre site et sur aimusiclist.com (et dans AIMusicList Player). Décoché = privé, caché partout.",
+    "when": "Laissez coché pour les titres que vous voulez faire entendre au monde et qui peuvent entrer dans les classements.",
+    "care": "Pour un titre d’un album public, la case reste cochée tant que l’album n’est pas privé.",
+    "like": "Cocher place le disque dans votre vitrine et sur l’étagère du grand marché."
   },
   "help.tracks.upload": {
     "t": "Télécharger des chansons",
@@ -873,7 +839,7 @@ AMLHelp.add('fr', {
   },
   "help.tracks.name_tags": {
     "t": "Lisez le genre, l'ambiance et la langue à partir des parenthèses ( ) dans les noms de fichiers",
-    "what": "Lorsque cette option est activée, un nom de fichier comme « Midnight Rain (R&B, Neo Soul; Romantic, en) » remplit automatiquement les champs. Le titre devient alors « Midnight Rain ».",
+    "what": "Lorsque cette option est activée, un nom de fichier comme « Midnight Rain(rb ns,ro lo,en) » remplit automatiquement les champs. Le titre devient alors « Midnight Rain ».",
     "when": "Laissez cette option activée si vous nommez vos morceaux avec le guide de l'IA. Désactivez-la si vos noms de fichiers contiennent des parenthèses qui font partie du titre réel.",
     "click": "La liste est relue immédiatement. Seuls les fichiers dont vous n'avez pas modifié les cases manuellement sont remplis à nouveau. Ce navigateur mémorise votre choix.",
     "care": "Avant le point-virgule, on trouve les genres (le premier étant le genre principal). Viennent ensuite les ambiances et le code de langue. Les mots inconnus sont ignorés et affichés en gris. Les mentions telles que (Live) ou (feat. X) restent dans le titre.",
@@ -980,7 +946,7 @@ AMLHelp.add('fr', {
     "what": "Cela vous permet de choisir une image sur votre ordinateur et de l'utiliser comme image pour la chanson.",
     "when": "Utilisez-la pour donner à la chanson sa propre image, ou pour remplacer celle qu'elle possède déjà.",
     "click": "Une fenêtre s'ouvre vous permettant de recadrer ou de réduire l'image. Lorsque vous cliquez sur [[Enregistrer l'image]], elle est enregistrée immédiatement et s'affiche sur votre site. Les morceaux publics apparaissent sur aimusiclist.com un peu plus tard.",
-    "care": "JPG, PNG, WebP ou GIF, 2 Mo maximum. Seule l'image réduite sera téléchargée, pas le fichier original.",
+    "care": "JPG, PNG, WebP ou GIF, 10 Mo maximum. Seule l'image réduite sera téléchargée, pas le fichier original.",
     "like": "Cela donne une nouvelle pochette à l'album."
   },
   "help.tracks.image_reset": {
@@ -1231,12 +1197,11 @@ AMLHelp.add('fr', {
     "like": "C'est le rayon des disques vinyles de votre magasin. Le sélecteur détermine quels disques seront également mis en vente sur le marché principal."
   },
   "help.albums.pub_switch": {
-    "t": "Public sur aimusiclist",
-    "what": "Le bouton dans chaque ligne détermine si l'album est également disponible sur aimusiclist.com. L'album est de toute façon présent sur votre site.",
-    "when": "Activez cette option pour les albums que vous souhaitez faire découvrir à un plus large public. Désactivez-la pour retirer un album d'aimusiclist.com.",
-    "click": "L'enregistrement est instantané. Activé : l'album et tous ses titres apparaissent sur aimusiclist.com en une ou deux minutes. Désactivé : ils disparaissent. Les titres que vous avez rendus publics individuellement restent publics.",
-    "care": "Un bouton grisé indique que l'album doit contenir entre 6 et 35 titres, tous accompagnés de fichiers audio ; appuyez dessus pour en savoir plus. Vous pouvez refuser de le désactiver si moins de 10 titres resteraient publics sur votre site.",
-    "like": "C'est vous qui décidez quels disques de votre magasin seront également mis en vente sur les étagères des grandes surfaces."
+    "t": "Public / Privé",
+    "what": "La case de chaque ligne décide si l’album et tous ses titres sont publics (votre site + aimusiclist.com) ou privés (nulle part).",
+    "when": "Choisissez Public quand l’album est prêt à être écouté. Choisissez Privé pour le retirer partout.",
+    "care": "Tous les titres de l’album changent avec lui. Les albums publics apparaissent sur aimusiclist.com en une ou deux minutes.",
+    "like": "Vous décidez si toute la caisse de disques va en vitrine et au marché, ou retourne en réserve."
   },
   "help.albums.col_title": {
     "t": "Titre de l'album",
@@ -1328,7 +1293,7 @@ AMLHelp.add('fr', {
     "what": "Ouvre les photos de votre appareil pour vous permettre de choisir une coque. Une petite fenêtre vous permet ensuite de choisir la partie à conserver.",
     "when": "Appuyez dessus pour ajouter une couverture ou pour changer celle que vous avez.",
     "click": "Après avoir cliqué sur [[Enregistrer l'image]] dans la fenêtre, la nouvelle image de couverture s'affiche ici avec la mention « Nouvelle image de couverture ». Elle n'est pas encore enregistrée. L'enregistrement se fait lorsque vous cliquez sur [[Enregistrer l'album]]. Le bouton [[Annuler]] situé à côté permet de supprimer la nouvelle image.",
-    "care": "Vous pouvez choisir des images JPG, PNG, WebP ou GIF de 2 Mo maximum. Votre image originale ne sera pas téléchargée, seule une copie réduite le sera.",
+    "care": "Vous pouvez choisir des images JPG, PNG, WebP ou GIF de 10 Mo maximum. Votre image originale ne sera pas téléchargée, seule une copie réduite le sera.",
     "like": "Vous choisissez une photo et vous la recadrez pour qu'elle s'adapte à la pochette du disque."
   },
   "help.albums.cover_delete": {
@@ -1725,7 +1690,7 @@ AMLHelp.add('fr', {
     "what": "Deux images pour votre site : une large bannière tout en haut et une photo de profil ronde.",
     "when": "Ajoutez-les pour personnaliser votre site. Modifiez-les à votre guise.",
     "click": "Chaque image est enregistrée automatiquement après sa sélection et après avoir cliqué sur « Enregistrer » dans la fenêtre d'image. Il n'y a pas de bouton d'enregistrement distinct pour cette carte.",
-    "care": "Vous pouvez choisir une image de 2 Mo maximum (JPG, PNG, WebP ou GIF). Seule l'image redimensionnée sera téléchargée, pas l'original.",
+    "care": "Vous pouvez choisir une image de 10 Mo maximum (JPG, PNG, WebP ou GIF). Seule l'image redimensionnée sera téléchargée, pas l'original.",
     "like": "Il s'agit du store du magasin au-dessus de la porte et de la photo du propriétaire près du comptoir."
   },
   "help.site.banner": {
@@ -1741,7 +1706,7 @@ AMLHelp.add('fr', {
     "what": "Ouvre le sélecteur d'images de votre appareil pour la bannière ou l'image de profil.",
     "when": "Appuyez dessus pour ajouter une image pour la première fois, ou pour remplacer celle que vous avez.",
     "click": "Après avoir sélectionné une image, une fenêtre d'édition s'ouvre. Rien ne change tant que vous n'avez pas cliqué sur le bouton « Enregistrer » ([[Enregistrer l'image]] pour la bannière, [[Appliquer]] pour le profil). La nouvelle image remplace alors immédiatement l'ancienne.",
-    "care": "Choisissez un fichier JPG, PNG, WebP ou GIF de 2 Mo maximum. Les images animées (GIF) seront converties en image fixe. Utilisez Chrome, Edge ou Firefox si votre navigateur ne peut pas lire l'image.",
+    "care": "Choisissez un fichier JPG, PNG, WebP ou GIF de 10 Mo maximum. Les images animées (GIF) seront converties en image fixe. Utilisez Chrome, Edge ou Firefox si votre navigateur ne peut pas lire l'image.",
     "like": "C'est comme sortir une nouvelle photo de son sac pour la mettre dans le cadre du magasin."
   },
   "help.site.image_delete": {
@@ -1754,7 +1719,7 @@ AMLHelp.add('fr', {
   },
   "help.site.profile": {
     "t": "Image de profil",
-    "what": "Votre image ou logo (400×400 pixels) apparaît sous forme de cercle. aimusiclist.com le présente également dans la section « Nouveaux artistes » et à côté de votre site.",
+    "what": "Votre image ou logo (800×800 pixels) apparaît sous forme de cercle. aimusiclist.com le présente également dans la section « Nouveaux artistes » et à côté de votre site.",
     "when": "Ajoutez un visage ou un logo clair que les gens puissent reconnaître même en petit format.",
     "click": "Appuyez sur [[Choisir une image]]. Faites glisser l'image pour la positionner, zoomez ou faites-la pivoter, puis appuyez sur [[Appliquer]]. Elle est enregistrée immédiatement. Votre site choisit également une couleur d'arrière-plan assortie. aimusiclist.com reçoit la nouvelle image peu après.",
     "care": "Les coins sont coupés par le cercle ; veillez donc à conserver la partie importante au centre. L’image est enregistrée en tant qu’image légère de 100 Ko maximum.",
@@ -1887,12 +1852,12 @@ AMLHelp.add('fr', {
     "like": "Comme un carnet à l'entrée de votre magasin où les clients écrivent quelques mots gentils."
   },
   "help.guestbook.on": {
-    "t": "Ouvrez le livre d'or",
-    "what": "Permet d'activer ou de désactiver le livre d'or pour les visiteurs. Lorsqu'il est activé, l'option **Livre d'or** apparaît dans votre menu et un bouton 💬 est affiché sur chaque chanson.",
-    "when": "Activez-le pour recevoir les messages des auditeurs. Désactivez-le si vous recevez trop de messages indésirables ou si vous avez besoin d'une pause.",
-    "click": "La modification est enregistrée instantanément. Les visiteurs voient le changement en une trentaine de secondes. Vous pouvez revenir à la version précédente à tout moment.",
-    "care": "La désactiver ne fait que la masquer. Les anciens messages sont conservés et vous pouvez toujours les lire et les supprimer ici.",
-    "like": "Comme laisser le carnet à la porte de votre magasin, ou le rentrer à l'intérieur pendant un moment."
+    "t": "Qui peut écrire",
+    "what": "Choisissez le fonctionnement du livre d’or. **Tout le monde** : les visiteurs écrivent avec un simple nom. **Membres seulement** : seuls les membres aimusiclist peuvent écrire (depuis AIMusicList Player) ; tout le monde peut lire. **Privé** : personne ne peut écrire ni lire.",
+    "when": "Passez en Membres seulement si des messages indésirables arrivent. Passez en Privé pour faire une pause.",
+    "click": "C’est enregistré tout de suite. Les visiteurs le voient en 30 secondes environ. Vous pouvez revenir en arrière à tout moment.",
+    "care": "Privé ne fait que masquer. Les anciens messages sont conservés et vous pouvez toujours les lire, y répondre et les supprimer ici.",
+    "like": "Comme le carnet à la porte de votre boutique : pour tous, seulement pour les habitués avec une carte, ou rangé à l’intérieur un moment."
   },
   "help.guestbook.list": {
     "t": "Messages",
@@ -2029,630 +1994,6 @@ AMLHelp.add('fr', {
     "care": "Jusqu'à 30 menus. Choisissez d'abord un genre principal, puis un sous-genre si vous le souhaitez, et enfin un nom (30 caractères maximum, facultatif). L'utilisation des genres d'aimusiclist.com garantit la cohérence du classement entre votre site et aimusiclist.com.",
     "like": "Ce sont les étiquettes des rayons de votre magasin : « R&B ici, Hip-hop là »."
   },
-  "help.stats.title": {
-    "t": "Statistiques du site",
-    "what": "Cet onglet indique le nombre de visiteurs sur votre site et le nombre de chansons écoutées. Vous y trouverez également vos statistiques provenant d'aimusiclist.com.",
-    "when": "Ouvrez-le une fois par jour ou une fois par semaine. Vous pourrez ainsi voir quelles chansons plaisent aux visiteurs et si votre site progresse.",
-    "click": "Rien ne change sur votre site lorsque vous le consultez. Choisissez une période en haut, et chaque carte en dessous affichera cette période.",
-    "care": "La plupart des chiffres sont comptabilisés **une fois par jour** (tôt le matin, heure UTC). Une chanson que vous avez mise en ligne aujourd'hui apparaîtra dans les statistiques de demain.",
-    "like": "C'est comme le carnet d'un commerçant. Chaque matin, on y note le nombre de clients et les chansons qu'ils ont écoutées."
-  },
-  "help.stats.period": {
-    "t": "Période (7 / 30 / 90 jours)",
-    "what": "Ces boutons permettent de choisir la durée du calcul. Vous pouvez choisir 7 jours, 30 jours ou 90 jours.",
-    "when": "Choisissez 7 jours pour voir ce qui s'est passé cette semaine. Choisissez 90 jours pour avoir une vue d'ensemble sur environ trois mois.",
-    "click": "Les chiffres, graphiques et tableaux de cet onglet s'affichent instantanément. Le bouton coloré est celui qui est actif. Aucune donnée n'est enregistrée ni envoyée.",
-    "care": "La période se termine **hier** (UTC). La date du jour est affichée seule sur la petite ligne **Aujourd’hui** de chaque vignette. La flèche **Vs jours précédents** compare avec le même nombre de jours juste avant.",
-    "like": "C'est comme choisir combien de pages de son carnet d'atelier on lit à la fois : une semaine, un mois ou trois mois."
-  },
-  "help.stats.note.off": {
-    "t": "Les parties jouées sur mon site ne sont pas comptabilisées.",
-    "what": "Avec ce type d'hébergement, les écoutes sur votre propre site ne sont pas encore prises en compte. Le classement **Populaire** de votre site utilise donc les écoutes d'aimusiclist.",
-    "when": "Cela apparaît automatiquement. Si les chiffres d'aimusiclist vous conviennent, vous n'avez rien à faire.",
-    "click": "Lisez le message. S'il mentionne une étape de configuration (comme la connexion du module audio), effectuez cette étape pour activer le comptage. Ensuite, les numéros recommenceront le lendemain.",
-    "care": "Les nombres antérieurs à l'activation du comptage ne peuvent pas être saisis ultérieurement.",
-    "like": "C'est comme un magasin sans comptoir. Impossible de savoir combien de clients sont entrés, alors on se fie aux chiffres du marché."
-  },
-  "help.stats.note.dataset": {
-    "t": "L'enregistrement des statistiques est désactivé.",
-    "what": "Votre site n'enregistre pas encore les visites et les écoutes. Vous devez activer le comptage dans votre compte Cloudflare.",
-    "when": "Faites-le une seule fois, lorsque vous voudrez consulter les statistiques de votre propre site.",
-    "click": "Suivez les étapes indiquées dans le message : créez le stockage des statistiques dans Cloudflare en utilisant le nom exact affiché. Ensuite, sur la page GitHub de votre site, supprimez le symbole « # » au début des trois lignes affichées dans le message et cliquez sur [[Commit changes]]. Votre site sera mis à jour en 1 à 3 minutes. Les chiffres du prochain relevé quotidien s’afficheront.",
-    "care": "Le nom doit être exactement **aml_site_stats**. Si vous ignorez l'étape Cloudflare et ne modifiez que les trois lignes, la mise à jour du site échouera. Dans ce cas, remettez le « # ».",
-    "like": "C'est comme installer un comptoir d'accueil à l'entrée de votre magasin. Tant qu'il n'est pas installé, personne n'est comptabilisé."
-  },
-  "help.stats.note.token": {
-    "t": "La clé d'utilisation est manquante.",
-    "what": "Pour consulter vos propres statistiques, votre site a besoin d'une clé d'utilisation de Cloudflare. Elle n'est pas encore disponible.",
-    "when": "Ajoutez-le une seule fois. Cette même clé permet également d'afficher votre espace gratuit en haut de l'écran d'administration.",
-    "click": "Rendez-vous dans l'onglet **Informations sur le site** et collez-y la clé. Cette clé nécessite l'autorisation indiquée dans le message. Vos données s'afficheront à partir du prochain comptage quotidien.",
-    "care": "Générez la clé sur le **même compte Cloudflare** que ce site. Gardez cette clé secrète. Ne la publiez nulle part.",
-    "like": "C'est comme la clé du local des compteurs. Sans cette clé, impossible de relever le compteur, même s'il fonctionne."
-  },
-  "help.stats.note.no_visits": {
-    "t": "Les visites ne sont pas comptabilisées.",
-    "what": "Avec cet hébergement, les pages sont envoyées sous forme de fichiers prêts à l'emploi. Les visites ne sont donc pas comptabilisées, mais les lectures le sont.",
-    "when": "Cela apparaît automatiquement. C'est normal pour cet hébergement.",
-    "click": "Rien à faire. La vignette et le graphique **Visites** sont masqués. Le nombre de parties jouées est comptabilisé par pays, appareil et langue.",
-    "like": "C'est comme un magasin qui ne peut pas compter les clients qui entrent, mais qui peut compter chaque chanson passée sur le tourne-disque."
-  },
-  "help.stats.note.error": {
-    "t": "Impossible de lire les statistiques",
-    "what": "Le dernier comptage a échoué. La raison est indiquée dans le message.",
-    "when": "Cela se manifeste de soi-même lorsqu'un problème survient.",
-    "click": "Si le message **Affichage des derniers numéros enregistrés** s'affiche, cela signifie que vous voyez les derniers numéros valides. Le prochain comptage quotidien corrige généralement le problème. Si le même message persiste pendant plusieurs jours, consultez la section « Utilisation » dans les **Informations du site**.",
-    "care": "Les jours perdus ne sont pas vains si le décompte reprend bientôt. Les jours très anciens, en revanche, ne reviendront peut-être jamais.",
-    "like": "C'est comme un matin où le releveur de compteurs n'a pas pu passer. Le relevé de la veille reste affiché jusqu'à sa prochaine visite."
-  },
-  "help.stats.updated": {
-    "t": "Lorsque les chiffres ont été établis",
-    "what": "Cette ligne indique la date du dernier comptage. Elle précise également que les chiffres sont approximatifs, mais pas exacts.",
-    "when": "Consultez cette page si un nombre semble ancien. Si la date date d'hier, le prochain comptage n'a pas encore eu lieu.",
-    "care": "Le nombre de visites est comptabilisé une fois par jour, peu après minuit UTC. Chaque site dispose de sa propre minute, comme indiqué ici. Les **bots** (programmes automatisés) et **vos propres visites lorsque vous êtes connecté(e)** ne sont pas comptabilisés ; le nombre total est donc légèrement inférieur au nombre de clics.",
-    "like": "C'est comme la date imprimée sur un reçu. Elle indique quand le comptage a été effectué."
-  },
-  "help.stats.csv.days": {
-    "t": "Télécharger quotidiennement le fichier CSV",
-    "what": "Cela enregistre un fichier contenant une ligne pour chaque jour de la période choisie : visites, écoutes, écoutes depuis aimusiclist, messages du livre d’or et numéros aimusiclist.",
-    "when": "Utilisez-le pour conserver vos chiffres ou pour créer vos propres graphiques dans un tableur comme Excel ou Google Sheets.",
-    "click": "Le fichier est créé directement dans votre navigateur et enregistré dans vos téléchargements. Rien ne change sur votre site.",
-    "care": "Les jours sont en UTC. Choisissez d'abord la période (7, 30 ou 90 jours), car le fichier s'y conforme.",
-    "like": "C'est comme photocopier des pages de son carnet d'atelier pour les garder chez soi."
-  },
-  "help.stats.csv.tracks": {
-    "t": "Télécharger les chansons au format CSV",
-    "what": "Cela enregistre un fichier avec une ligne pour chaque chanson : classement, changement de classement, nombre de lectures, nombre de lectures depuis aimusiclist, et numéros et classements aimusiclist.",
-    "when": "Utilisez-le pour comparer des chansons dans un tableur ou pour garder une trace des performances de chaque chanson.",
-    "click": "Le fichier est créé directement dans votre navigateur et enregistré dans vos téléchargements. Rien ne change sur votre site.",
-    "care": "Les morceaux sont joués pendant la période que vous avez choisie. Les numéros d'aimusiclist correspondent toujours aux 7 derniers jours. Les cellules vides indiquent l'absence de morceau.",
-    "like": "C'est comme recopier la liste des meilleures ventes de votre magasin dans votre propre carnet."
-  },
-  "help.stats.refresh": {
-    "t": "Actualiser maintenant",
-    "what": "Ce bouton comptabilise les visites de votre site et se relance immédiatement, y compris aujourd'hui.",
-    "when": "Utilisez-le lorsque vous venez de partager une chanson et que vous voulez voir si des gens l'écoutent. Sans cela, les statistiques ne changent qu'une fois par jour.",
-    "click": "Après quelques secondes, les chiffres de cet onglet changent. Le nombre de lectures dans votre liste de lecture et sur votre site change également. Ensuite, le bouton attend **1 minute** avant que vous puissiez appuyer à nouveau dessus.",
-    "care": "Il y a une limite quotidienne : **200 fois** par jour pour un site que vous avez installé vous-même, **30 fois** par jour sur meshmelo. Le nombre de visites sur aimusiclist reste inchangé. Elles sont toujours comptabilisées une fois par jour. Si vous ne voyez pas ce bouton, votre hébergement ne peut pas effectuer le comptage pour le moment.",
-    "like": "C'est comme relever soi-même son compteur électrique en milieu de journée, au lieu d'attendre le relevé du lendemain matin."
-  },
-  "help.stats.tile.visits": {
-    "t": "Visites",
-    "what": "Nombre de fois où votre site a été ouvert pendant la période sélectionnée. Ce nombre est indiqué comme **une approximation**, et non une valeur exacte.",
-    "when": "Analysez vos publications sur les réseaux sociaux pour voir si elles attirent du monde.",
-    "click": "Sous le grand nombre, vous voyez une flèche : vers le haut (▲) indique une valeur supérieure à celle des jours précédents, vers le bas (▼) une valeur inférieure. **Aujourd'hui** affiche le nombre du jour après [[Actualiser maintenant]], ou – s'il n'a pas encore été comptabilisé.",
-    "care": "Plus c'est gros, mieux c'est. Les visites des robots et les vôtres ne sont pas comptabilisées. Si le nombre de visiteurs augmente soudainement de façon spectaculaire en une seule journée, consultez la section **D'où viennent les visiteurs** ci-dessous pour en comprendre la raison.",
-    "like": "Il s'agit du nombre de clients qui ont franchi la porte de votre magasin."
-  },
-  "help.stats.tile.plays": {
-    "t": "Le jeu a commencé",
-    "what": "Combien de fois une chanson a-t-elle été lue depuis le début sur votre site pendant la période choisie ?",
-    "when": "C'est le chiffre le plus important pour votre musique. Surveillez-le après avoir mis en ligne une nouvelle chanson.",
-    "click": "La flèche compare avec les jours précédents. **Aujourd'hui** affiche le nombre d'aujourd'hui après [[Actualiser maintenant]].",
-    "care": "Plus c'est gros, mieux c'est. Une écoute est comptabilisée dès que la chanson **commence**, même si l'auditeur arrête avant. Vos propres écoutes lorsque vous êtes connecté ne sont pas comptabilisées. Si le nombre d'écoutes est à 0 pendant plusieurs jours, consultez les notifications en haut de cette page.",
-    "like": "Cela correspond au nombre de fois où un disque a été mis sur le tourne-disque de votre magasin."
-  },
-  "help.stats.tile.plays_aml": {
-    "t": "Pièces de la liste de lecture aimusiclist",
-    "what": "Les titres diffusés sur aimusiclist.com proviennent de votre site. Ce chiffre correspond au nombre de ces écoutes.",
-    "when": "Regardez cela pour voir à quel point le marché important contribue à faire connaître votre musique.",
-    "click": "Rien ne change quand on regarde. La flèche se compare à celle des jours précédents.",
-    "care": "Plus c'est gros, mieux c'est. Ces écoutes ne sont **pas** prises en compte pour le classement **populaire** de votre site. aimusiclist a son propre classement. Ce nombre peut être légèrement différent de celui indiqué sur la fiche aimusiclist ci-dessous, car les deux systèmes de comptage diffèrent.",
-    "like": "Vos disques sont diffusés sur un étal du grand marché, mais la musique provient de votre propre entrepôt. Ce compteur enregistre la fréquence de cet événement."
-  },
-  "help.stats.tile.gb": {
-    "t": "Messages du livre d'or",
-    "what": "Combien de nouveaux messages les gens ont-ils écrits dans votre livre d'or pendant la période choisie ?",
-    "when": "Regardez combien de fans vous contactent.",
-    "click": "Rien ne change quand on regarde. La flèche se compare à celle des jours précédents.",
-    "care": "Plus le nombre de publications est élevé, plus le nombre de fans est important. Vos propres publications ne sont pas comptabilisées. Si le nombre de publications augmente fortement, vérifiez le livre d'or pour détecter d'éventuels spams (messages indésirables).",
-    "like": "Cela correspond au nombre de petits mots laissés par les visiteurs dans le livre d'or de votre magasin."
-  },
-  "help.stats.trend": {
-    "t": "Graphique journalier",
-    "what": "Chaque barre représente une journée. Une barre plus haute signifie plus de parties (ou de visites) ce jour-là.",
-    "when": "Utilisez-le pour trouver les bons jours. Par exemple, le jour où vous avez partagé une chanson sur les réseaux sociaux.",
-    "click": "Placez votre souris sur une barre (ou appuyez dessus) pour afficher la date et le nombre. L'échelle est affichée à gauche.",
-    "care": "Les jours sont indiqués en temps UTC, donc une journée peut commencer le matin ou le soir selon votre fuseau horaire. Un emplacement vide signifie 0 ou que le jour n'est pas comptabilisé.",
-    "like": "C'est comme une rangée de pièces empilées, une pile pour chaque jour. Les piles les plus hautes correspondent aux jours les plus chargés."
-  },
-  "help.stats.table_view": {
-    "t": "Afficher sous forme de tableau",
-    "what": "Cela ouvre les mêmes chiffres sous forme de tableau : une ligne pour chaque jour, le jour le plus récent en premier.",
-    "when": "Utilisez-le lorsque vous souhaitez obtenir le chiffre exact pour une journée, ou lorsqu'un graphique est difficile à lire.",
-    "click": "Appuyez dessus pour ouvrir ou fermer le tableau. Aucune donnée n'est enregistrée.",
-    "care": "Seule la période sélectionnée est affichée. Pour conserver les données, utilisez l'option [[Télécharger le fichier CSV quotidien]] en bas de page.",
-    "like": "C'est le même carnet d'atelier, mais avec les images remplacées par de simples lignes de chiffres."
-  },
-  "help.stats.col.date": {
-    "t": "Date (UTC)",
-    "what": "Le jour auquel correspond chaque ligne est comptabilisé. Les jours sont exprimés en **UTC**, heure standard mondiale.",
-    "when": "Utilisez-le pour associer une journée à une activité que vous avez réalisée, comme partager une chanson.",
-    "care": "L'heure UTC n'est pas votre heure locale. En Corée, une journée UTC commence à 9 h. Par conséquent, une chanson partagée tard dans la nuit peut être comptabilisée le lendemain ou le jour précédent.",
-    "like": "C'est comme un registre de magasin qui utilise toujours la même horloge mondiale, de sorte que chaque magasin du grand marché inscrit la même date."
-  },
-  "help.stats.col.rank": {
-    "t": "Rang",
-    "what": "Le classement de la chanson dans l'ordre **Populaire** de votre site. À côté, vous pouvez voir son évolution depuis la veille.",
-    "when": "Consultez-le pour trouver vos chansons préférées.",
-    "click": "Rien à sélectionner. ▲ indique une hausse, ▼ une baisse, – aucune modification. **NOUVEAU** : nouvelle entrée. **RÉ** : réapparition après une sortie de la liste.",
-    "care": "Plus le nombre est petit, mieux c'est (1 étant le meilleur). – signifie que le morceau n'a pas de classement car personne ne l'a écouté ces 7 derniers jours.",
-    "like": "C'est le numéro figurant sur la liste des meilleures ventes dans votre vitrine."
-  },
-  "help.stats.col.plays": {
-    "t": "Pièces de théâtre (jours choisis)",
-    "what": "Combien de fois cette chanson a-t-elle été diffusée sur votre site pendant la période choisie ?",
-    "when": "Utilisez-le pour comparer les chansons entre elles.",
-    "care": "Plus c'est gros, mieux c'est. Les écoutes enregistrées via aimusiclist se trouvent dans la colonne suivante, et non ici. Si le nombre d'écoutes d'un nouveau morceau est de 0, veuillez patienter jusqu'au prochain décompte quotidien.",
-    "like": "Cela correspond au nombre de fois où ce disque a été passé sur la platine de votre magasin."
-  },
-  "help.stats.col.plays_aml": {
-    "t": "De la liste de musique aimusiclist",
-    "what": "Combien de fois ce morceau a-t-il été joué sur aimusiclist.com pendant la période choisie, d'après les données envoyées par votre site ?",
-    "when": "Utilisez-le pour voir quelles chansons les gens trouvent sur le marché.",
-    "care": "Plus c'est gros, mieux c'est. Ces écoutes n'ont aucune incidence sur le classement des écoutes populaires de votre site. Le résultat peut différer légèrement du classement **aimusiclist (7 jours)**, car les deux plateformes utilisent des méthodes de calcul différentes.",
-    "like": "Cela correspond au nombre de fois où ce disque a quitté votre entrepôt pour être diffusé sur le marché principal."
-  },
-  "help.stats.col.likes": {
-    "t": "J'aime ♥",
-    "what": "Combien de « j’aime » cette chanson a-t-elle reçus sur votre site, depuis le tout début jusqu’à maintenant ?",
-    "when": "Utilisez-le pour voir quelles sont les chansons préférées de vos fans.",
-    "care": "Il s'agit du **total total**, et non du total pour la période sélectionnée. Le calcul est effectué une fois par jour. Les mentions « J'aime » sur aimusiclist sont comptabilisées séparément, dans la fiche aimusiclist.",
-    "like": "C'est comme compter les cœurs que les fans ont dessinés sur les cartes d'une chanson dans votre magasin."
-  },
-  "help.stats.col.aml_plays7": {
-    "t": "aimusiclist joue (7 jours)",
-    "what": "Combien de fois ce morceau a-t-il été joué sur aimusiclist.com au cours des 7 derniers jours, selon le comptage d'aimusiclist ?",
-    "when": "Utilisez-le pour voir comment votre chanson se porte sur le marché principal cette semaine.",
-    "care": "La durée est toujours de **7 jours**, quelle que soit la période choisie. Le nombre est indiqué une fois par jour. Plus il est élevé, mieux c'est.",
-    "like": "Il s'agit de la propre évaluation du marché principal indiquant la fréquence à laquelle votre disque a été diffusé cette semaine."
-  },
-  "help.stats.col.aml_valid7": {
-    "t": "Parties valides (7 jours)",
-    "what": "Nombre de titres écoutés sur aimusiclist au cours des 7 derniers jours pendant **30 secondes ou plus**.",
-    "when": "Utilisez-le pour observer une véritable écoute. Un passage rapide n'est pas une écoute valable.",
-    "care": "Plus c'est gros, mieux c'est. C'est toujours un peu moins que le nombre total de lectures. Si c'est beaucoup moins gros, les gens risquent de passer au morceau suivant. Essayez un début de chanson plus percutant ou une meilleure reprise. aimusiclist utilise les lectures valides pour établir son classement équitable.",
-    "like": "Ce sont les clients qui sont restés assez longtemps à votre stand pour vraiment entendre la chanson, et non ceux qui sont simplement passés devant."
-  },
-  "help.stats.col.chart": {
-    "t": "classement graphique",
-    "what": "Le classement de la chanson dans le palmarès hebdomadaire d'aimusiclist (le Top 100). À côté, vous pouvez voir son évolution depuis le dernier classement.",
-    "when": "Consultez-le pour savoir si votre chanson a figuré dans le classement principal.",
-    "care": "Plus le chiffre est petit, mieux c'est. **NOUVEAU** signifie que le titre vient d'entrer dans le classement. – signifie qu'il n'y figure pas encore. C'est normal pour la plupart des chansons.",
-    "like": "Il s'agit de la place de votre disque dans le classement des meilleures ventes du marché principal."
-  },
-  "help.stats.col.genre_rank": {
-    "t": "Classement par genre",
-    "what": "Le classement de la chanson sur le palmarès aimusiclist pour son propre genre (comme le R&B ou le hip-hop).",
-    "when": "Utilisez-le pour voir comment votre chanson se compare aux chansons du même style.",
-    "care": "Plus le nombre est petit, mieux c'est. Un classement par genre est plus petit que le classement principal ; il est donc plus facile d'y obtenir un rang. – signifie qu'aucun classement par genre n'est encore disponible.",
-    "like": "C'est votre place sur un rayon du grand magasin, par exemple le rayon R&B."
-  },
-  "help.stats.col.all_rank": {
-    "t": "Classement de toutes les chansons",
-    "what": "Voici le classement de ce morceau parmi **tous les titres** écoutés sur aimusiclist cette semaine (du vendredi au jeudi). Vous trouverez ci-dessous son meilleur classement historique.",
-    "when": "Utilisez-le même si votre chanson ne figure pas dans le Top 100. Vous pourrez quand même voir son classement progresser.",
-    "click": "Rien à signaler. ▲ et un chiffre indiquent le nombre de places gagnées depuis la semaine dernière. ▼ indique le nombre de places perdues.",
-    "care": "Un nombre plus petit est préférable. Il change **tous les vendredis**. Une chanson que personne n'a écoutée cette semaine le prouve.",
-    "like": "Même si votre record ne figure pas sur le tableau principal, vous pouvez toujours voir son numéro dans la liste complète du grand marché."
-  },
-  "help.stats.tracks": {
-    "t": "chansons populaires",
-    "what": "Un tableau de vos chansons avec leur nombre d'écoutes et leur classement. Il affiche jusqu'à 100 chansons, les mieux classées en premier.",
-    "when": "Utilisez-le pour voir quelle chanson est votre tube du moment et quelles chansons méritent plus d'attention.",
-    "click": "Rien ne change lorsque vous consultez la page. La colonne **Écoutes** correspond à la période que vous avez sélectionnée en haut. Les colonnes aimusiclist affichent toujours les 7 derniers jours.",
-    "care": "Le classement ici correspond à l'ordre du bouton **Populaire** de votre site. Il change une fois par jour. Les colonnes d'aimusiclist s'affichent uniquement lorsque aimusiclist.com envoie vos données.",
-    "like": "C'est la liste des meilleures ventes que vous affichez au mur de votre magasin."
-  },
-  "help.stats.rank_basis": {
-    "t": "Comment est fabriquée la commande populaire",
-    "what": "Cette ligne indique ce qui détermine le classement **Populaire** de votre site. Il s'agit soit du nombre de vues sur votre site, soit du nombre de vues comptabilisées par aimusiclist si votre site ne peut pas les comptabiliser.",
-    "when": "Lisez ceci lorsque vous vous demandez pourquoi une chanson est placée au-dessus d'une autre.",
-    "care": "Seuls les **7 derniers jours** sont pris en compte, et seuls les morceaux écoutés sont classés (jusqu'à 100). En cas d'égalité, le nombre d'écoutes validées par aimusiclist est prioritaire, suivi du morceau le plus récent. Les écoutes enregistrées via aimusiclist ne sont pas prises en compte.",
-    "like": "C'est la fiche explicative qui se trouve à côté de la liste des meilleures ventes, indiquant à tous comment cette liste est établie."
-  },
-  "help.stats.albums": {
-    "t": "Albums",
-    "what": "Un tableau de vos albums. Chaque ligne additionne le nombre d'écoutes de tous les morceaux de cet album.",
-    "when": "Utilisez-le pour voir quel album les gens écoutent le plus.",
-    "care": "Le tableau est trié par album, du plus écouté au moins écouté. Une chanson présente sur deux albums est comptabilisée dans les deux.",
-    "like": "C'est comme compter les ventes par coffret plutôt que par disque individuel."
-  },
-  "help.stats.album.plays": {
-    "t": "Lectures de l'album (jours choisis)",
-    "what": "Toutes les écoutes des titres de cet album pendant la période sélectionnée. Cela inclut les écoutes sur votre site **et** celles provenant d'aimusiclist.",
-    "when": "Utilisez-le pour comparer les albums.",
-    "care": "Plus c'est long, mieux c'est. Un album avec de nombreuses chansons peut paraître long simplement parce qu'il contient plus de titres. Regardez aussi la colonne **Chansons**.",
-    "like": "Il s'agit du total des disques d'un même coffret qui ont été passés, à la fois dans votre magasin et sur le grand étal du marché."
-  },
-  "help.stats.album.aml_plays7": {
-    "t": "Album aimusiclist écoute (7 jours)",
-    "what": "Toutes les écoutes des chansons de cet album recensées par aimusiclist au cours des 7 derniers jours, selon le décompte d'aimusiclist.",
-    "when": "Utilisez-le pour voir quel album est populaire sur le marché cette semaine.",
-    "care": "La durée est toujours de **7 jours**, quelle que soit la période choisie. Plus c'est long, mieux c'est.",
-    "like": "Il s'agit du décompte propre au marché pour votre coffret complet cette semaine."
-  },
-  "help.stats.listeners": {
-    "t": "Auditeurs (par pièces de théâtre)",
-    "what": "Cette fiche indique qui écoute vos chansons : son pays, son appareil, sa langue et l’heure de la journée.",
-    "when": "Utilisez-le pour décider où diffuser votre musique et dans quelle langue écrire.",
-    "care": "Votre hébergement ne comptabilise pas les visites ; cette carte est donc établie à partir des **écoutes**, et non des visites. Aucune information personnelle n'est conservée. Le pourcentage correspond à la part de chaque écoute dans la liste affichée.",
-    "like": "C'est comme remarquer de quelles villes viennent les gens qui ont mis vos disques sur le marché."
-  },
-  "help.stats.countries": {
-    "t": "Pays",
-    "what": "Les pays d'origine de vos auditeurs ou visiteurs. Le top 10 est affiché, du plus important au moins important.",
-    "when": "Utilisez-le pour choisir les langues des titres de chansons ou pour planifier leur diffusion dans un pays spécifique.",
-    "care": "**Inconnu** signifie que le pays n'a pas pu être trouvé. Un faible pourcentage d'inconnu est normal.",
-    "like": "C'est comme des épingles sur une carte du monde dans votre boutique, une pour le pays d'origine de chaque client."
-  },
-  "help.stats.devices": {
-    "t": "Appareils",
-    "what": "Quel appareil les internautes ont-ils utilisé pour accéder à votre site : téléphone ou tablette ?",
-    "when": "Utilisez-le lors du choix de l'apparence de votre site. Si la plupart des visiteurs utilisent un téléphone, vérifiez l'affichage de votre site sur mobile.",
-    "care": "Les appareils impossibles à distinguer ne sont pas représentés.",
-    "like": "C'est comme remarquer si les invités sont arrivés à pied, à vélo ou en voiture."
-  },
-  "help.stats.langs": {
-    "t": "Langues",
-    "what": "La langue configurée sur les téléphones ou ordinateurs de vos visiteurs. Les 10 langues les plus utilisées sont affichées.",
-    "when": "Utilisez-le pour décider dans quelles langues rédiger les textes de votre site et les titres de vos chansons.",
-    "care": "Il s'agit du langage de leur appareil, pas forcément celui qu'ils maîtrisent le mieux. **Inconnu** signifie que l'appareil n'a pas pu répondre.",
-    "like": "C'est comme entendre les langues parlées par vos invités lorsqu'ils entrent."
-  },
-  "help.stats.audience": {
-    "t": "Public",
-    "what": "Cette fiche indique qui sont vos visiteurs : leur pays, leur lieu de provenance, leur appareil, leur langue et l’heure de la journée.",
-    "when": "Utilisez-le pour décider où diffuser votre musique et dans quelle langue écrire.",
-    "click": "Rien ne change lorsque vous consultez la liste. Chaque liste correspond à la période que vous avez choisie.",
-    "care": "Aucune information personnelle n'est conservée. Seuls les grands groupes sont comptabilisés, comme « Corée » ou « Téléphone ». Le pourcentage affiché correspond à la part de chaque élément dans la liste.",
-    "like": "C'est comme si un commerçant remarquait : « Aujourd'hui, de nombreux clients sont venus à pied de la ville voisine, en soirée. »"
-  },
-  "help.stats.refs": {
-    "t": "D'où venaient les visiteurs",
-    "what": "Comment les internautes ont trouvé votre site, en grande partie : ils ont saisi l’adresse ou ajouté votre site à leurs favoris, utilisé la recherche, les applications sociales et musicales, aimusiclist.com, d’autres sites, et ont navigué à l’intérieur de votre site.",
-    "when": "Utilisez-le pour voir quel mode de partage vous convient le mieux.",
-    "care": "**Accès direct / favoris** inclut également les liens ouverts depuis des applications de messagerie instantanée qui n'indiquent pas leur provenance. **À l'intérieur de votre site** signifie passer d'une page à l'autre de votre site.",
-    "like": "C'est comme demander à chaque client à la porte : « Comment avez-vous entendu parler de ma boutique ? »"
-  },
-  "help.stats.domains": {
-    "t": "Principaux sites référents",
-    "what": "Les noms des sites web qui ont généré le plus de visites sur votre site. Jusqu'à 10 sites sont affichés.",
-    "when": "Utilisez-le pour identifier les publications ou pages qui génèrent du trafic. Vous pourrez ensuite les remercier ou partager à nouveau sur ces mêmes pages.",
-    "care": "Seul le nom du site est affiché, et non la page exacte. Les visites provenant de votre propre site ne figurent pas dans cette liste.",
-    "like": "C'est comme une liste des commerces voisins dont les enseignes indiquent le chemin vers votre boutique."
-  },
-  "help.stats.hours": {
-    "t": "Heure de la journée",
-    "what": "Chaque barre représente une heure de la journée (de 0h00 à 23h00). Une barre plus haute indique un plus grand nombre de parties ou de visites pendant cette heure, cumulées sur la période choisie.",
-    "when": "Utilisez-le pour choisir le bon moment pour partager une nouvelle chanson. Partagez-la un peu avant les heures de pointe.",
-    "click": "Placez votre souris sur une barre (ou appuyez dessus) pour afficher l'heure et le chiffre.",
-    "care": "L'heure est affichée selon le **fuseau horaire de votre ordinateur**. Le titre indique le décalage par rapport à UTC. Dans certains pays utilisant des fuseaux horaires avec des demi-heures, l'heure reste en UTC.",
-    "like": "C'est comme savoir que votre magasin est le plus fréquenté à l'heure du déjeuner et après l'école."
-  },
-  "help.stats.aml.title": {
-    "t": "Sur aimusiclist.com",
-    "what": "Cette carte affiche vos statistiques sur aimusiclist.com : écoutes, écoutes valides, mentions « J’aime » et ajouts à des playlists, avec un graphique quotidien et les pays.",
-    "when": "Utilisez-le pour voir comment vos chansons publiques se comportent sur le marché principal.",
-    "click": "Rien ne change lorsque vous regardez. Les carreaux suivent la période que vous avez choisie en haut.",
-    "care": "Ces chiffres sont disponibles **une fois par jour** (le matin). [[Actualiser maintenant]] ne les modifie pas. Si le message « Non connecté » s'affiche, connectez d'abord votre site à aimusiclist.com. Seuls les morceaux que vous avez rendus publics sur aimusiclist sont comptabilisés.",
-    "like": "C'est le rapport que le grand marché vous envoie chaque matin concernant votre étal."
-  },
-  "help.stats.aml.plays": {
-    "t": "aimusiclist joue",
-    "what": "Combien de fois vos chansons ont-elles été jouées sur aimusiclist.com pendant la période choisie ?",
-    "when": "Utilisez-le pour voir si vous gagnez en visibilité sur le marché principal.",
-    "care": "Plus c'est gros, mieux c'est. La flèche compare avec les jours précédents. Ce chiffre ne prend en compte que les morceaux que vous avez rendus publics sur aimusiclist. Si le nombre tombe soudainement à 0, vérifiez que vos morceaux sont toujours publics et que votre site est toujours connecté.",
-    "like": "Cela correspond au nombre de fois où vos disques ont été passés à votre stand sur le grand marché."
-  },
-  "help.stats.aml.valid": {
-    "t": "Parties valides (30 s+)",
-    "what": "aimusiclist diffuse les morceaux que les gens ont écoutés pendant 30 secondes ou plus, durant la période choisie.",
-    "when": "Utilisez-le pour une écoute réelle, et non pour des sauts rapides.",
-    "care": "Plus c'est gros, mieux c'est. Si le nombre d'écoutes est bien inférieur à **Écoutes**, beaucoup de gens passent leur chemin rapidement. aimusiclist utilise les écoutes valides pour établir son classement équitable ; ce chiffre est donc primordial pour votre position dans les classements.",
-    "like": "Ce sont les clients qui sont restés suffisamment longtemps à votre stand pour vraiment entendre la chanson."
-  },
-  "help.stats.aml.likes": {
-    "t": "aimusiclist aime",
-    "what": "Combien de « j’aime » vos chansons ont-elles reçus sur aimusiclist.com pendant la période choisie ?",
-    "when": "Utilisez-le pour savoir ce que vos fans pensent de vos nouvelles chansons.",
-    "care": "Plus c'est gros, mieux c'est. Ces mentions « J'aime » proviennent d'aimusiclist, pas de votre site. Les mentions « J'aime » de votre site se trouvent dans la colonne **J'aime ♥** du tableau « Chansons populaires ».",
-    "like": "C'est comme les cœurs laissés sur le panneau de votre étal au grand marché."
-  },
-  "help.stats.aml.adds": {
-    "t": "Ajouté aux listes de lecture",
-    "what": "Combien de fois vos chansons ont-elles été ajoutées aux playlists sur aimusiclist.com pendant la période choisie ?",
-    "when": "Utilisez-le pour voir si les gens ont envie d'écouter vos chansons encore et encore.",
-    "care": "Plus c'est gros, mieux c'est. L'ajout à une playlist est un signe fort : la personne prévoit de réécouter le morceau.",
-    "like": "C'est comme si un client achetait votre disque pour l'emporter chez lui, au lieu de l'écouter une seule fois sur le stand."
-  },
-  "help.stats.aml.trend": {
-    "t": "aimusiclist écoute par jour",
-    "what": "Chaque barre représente une journée d'écoutes sur aimusiclist.com. Plus la barre est haute, plus le nombre d'écoutes ce jour-là est élevé.",
-    "when": "Utilisez-le pour voir à quelle période vos chansons étaient populaires sur le marché principal, par exemple la semaine où une chanson est entrée dans un classement.",
-    "click": "Placez votre souris sur une barre (ou appuyez dessus) pour afficher la date et le nombre.",
-    "care": "Le graphique s'arrête le même jour que les données de votre site (hier, UTC). Les cases vides indiquent l'absence de données ce jour-là.",
-    "like": "Il s'agit d'une rangée de piles de pièces pour votre étal au grand marché, une pile par jour."
-  },
-  "help.stats.aml.countries": {
-    "t": "pays auditeurs d'aimusiclist",
-    "what": "Pays d'origine des personnes ayant écouté vos chansons sur aimusiclist.com. Jusqu'à 10 pays sont affichés, du plus grand au plus petit.",
-    "when": "Utilisez-le pour trouver les pays où votre musique se développe sur le marché international.",
-    "care": "Cette liste, générée par aimusiclist, est mise à jour quotidiennement. Elle peut différer des listes de pays de votre site.",
-    "like": "C'est le grand marché qui vous indique de quels pays viennent les clients de votre stand."
-  },
-  "help.stats.free.r2_storage": {
-    "t": "Espace de stockage",
-    "what": "L'espace occupé par vos chansons et vos photos dans votre espace de stockage Cloudflare. Le forfait gratuit vous offre **10 Go**.",
-    "when": "Vérifiez-le avant de télécharger de nombreuses chansons ou des fichiers très volumineux.",
-    "care": "Si vous dépassez votre quota gratuit, Cloudflare vous facturera des frais. Supprimer les morceaux dont vous n'avez pas besoin libère de l'espace. Les fichiers WAV sont beaucoup plus volumineux que les fichiers MP3.",
-    "like": "Cela dépend du niveau de remplissage de votre entrepôt."
-  },
-  "help.stats.free.workers": {
-    "t": "Demandes de site aujourd'hui",
-    "what": "Combien de fois votre site a-t-il été sollicité aujourd'hui pour des pages, des chansons ou des images ? Le forfait gratuit autorise **100 000 requêtes par jour**.",
-    "when": "Vérifiez-le un jour de forte affluence, par exemple après un gros partage.",
-    "care": "Si votre trafic dépasse les 100 000 visites par jour, votre site **sera mis hors service pour le reste de la journée** (sans frais). Il redémarrera à 00h00 UTC (9h00 heure coréenne).",
-    "like": "C'est comme une porte de magasin qui ne peut s'ouvrir qu'un certain nombre de fois par jour. Après cela, elle reste fermée jusqu'au lendemain."
-  },
-  "help.stats.free.r2_class_a": {
-    "t": "Storage écrit ce mois-ci",
-    "what": "Combien de fois avez-vous enregistré des éléments dans votre espace de stockage ce mois-ci, comme le chargement d'une chanson ou la modification de paramètres ? Le forfait gratuit autorise **1 million d'enregistrements par mois**.",
-    "when": "Vérifiez-le si vous téléchargez ou modifiez beaucoup de choses.",
-    "care": "En utilisation normale, le débit reste largement inférieur à la limite. Si vous la dépassez, Cloudflare vous facturera des frais. Le compteur est remis à zéro chaque mois.",
-    "like": "Cela correspond au nombre de fois où des cartons ont été déposés dans votre entrepôt ce mois-ci."
-  },
-  "help.stats.free.r2_class_b": {
-    "t": "Lectures sur le stockage ce mois-ci",
-    "what": "Combien de fois des fichiers ont été retirés de votre espace de stockage ce mois-ci ? Il s’agissait principalement de chansons écoutées. Le forfait gratuit autorise **10 millions de fichiers par mois**.",
-    "when": "Vérifiez-le lorsque vos chansons sont beaucoup écoutées.",
-    "care": "Si vous dépassez ce seuil, Cloudflare vous facturera. Le compteur est remis à zéro chaque mois. Plus vous êtes populaire, plus cette barre se remplit.",
-    "like": "Cela correspond au nombre de fois où des disques ont été sortis de votre entrepôt ce mois-ci."
-  },
-  "help.stats.free.ae": {
-    "t": "Records statistiques d'aujourd'hui",
-    "what": "Nombre de lignes enregistrées aujourd'hui par votre site dans son journal de statistiques (une ligne par visite, lecture ou message dans le livre d'or). Le quota gratuit est de **100 000 lignes par jour**.",
-    "when": "Vérifiez-le un jour de forte affluence.",
-    "care": "Cette barre s'affiche uniquement lorsque les données du jour ont été comptabilisées, par exemple après avoir cliqué sur [[Actualiser maintenant]]. Un site web classique affiche généralement un trafic bien inférieur au seuil gratuit. Vos pages invitées et vos morceaux ne sont pas affectés par cette barre.",
-    "like": "C'est le nombre de lignes que le compteur de clients a inscrites aujourd'hui dans son carnet."
-  },
-  "help.stats.free.title": {
-    "t": "Plan de salle gratuit",
-    "what": "Ces barres indiquent la part du forfait gratuit de Cloudflare utilisée par votre site. Votre site reste gratuit tant que chaque barre reste inférieure à 100 %.",
-    "when": "Jetez-y un œil de temps en temps, et toujours après avoir mis en ligne plusieurs chansons.",
-    "click": "Rien ne change lorsque vous regardez. Une barre prend une couleur d'avertissement à **70 %** et une couleur de danger à **90 %**.",
-    "care": "Si une barre de chargement approche les 100 %, arrêtez d'envoyer des fichiers volumineux et vérifiez quelle barre est pleine. Le forfait gratuit est suffisant pour environ 1 000 chansons (d'environ 10 Mo chacune) et quelques milliers de visiteurs par jour.",
-    "like": "C'est comme les compteurs d'eau et d'électricité de votre magasin. Tant que vous restez en dessous du seuil de gratuité, vous ne payez rien."
-  },
-  "help.an.title": {
-    "t": "Analyse",
-    "what": "Cet onglet vous permet de suivre l'évolution de vos chansons au fil du temps : les classements qui montent et qui descendent, les chansons qui gagnent en popularité et les actualités de aimusiclist.com.",
-    "when": "Ouvrez-le une fois par semaine pour observer les tendances. L'onglet **Statistiques** indique le nombre de valeurs. Cet onglet indique si la tendance est à la hausse ou à la baisse.",
-    "click": "L'affichage ne change rien sur votre site. Choisissez une période en haut, et les graphiques et le tableau s'adapteront en conséquence.",
-    "care": "Votre site enregistre une ligne par jour. Le premier jour, il n'y a donc rien à tracer. Dès le lendemain matin, les graphiques se remplissent jour après jour. Les enregistrements de plus de deux ans sont supprimés.",
-    "like": "C'est comme un journal intime que votre magasin tient au quotidien. Après quelques semaines, vous pouvez le consulter et voir comment les choses ont évolué."
-  },
-  "help.an.period": {
-    "t": "Période (7 / 30 / 90 jours / Toutes)",
-    "what": "Ces boutons permettent de choisir le nombre de jours affichés dans les graphiques et le tableau. L'option **Tous** affiche tous les jours enregistrés jusqu'à présent.",
-    "when": "Utilisez 7 jours pour cette semaine, 30 ou 90 jours pour une vue d'ensemble plus longue, et **Tout** pour voir l'histoire complète d'une chanson.",
-    "click": "Les graphiques et le tableau se mettent à jour instantanément. **L'affichage de l'ensemble** peut prendre quelques secondes la première fois, car les enregistrements plus anciens sont également ouverts.",
-    "care": "Certaines catégories analysent systématiquement les 7 derniers jours, quel que soit votre choix : **Mes titres en progression**, la colonne **Évolution sur 7 jours** et les statistiques aimusiclist. **Les mentions « J’aime » et les ajouts aux playlists** affichent au maximum 90 jours.",
-    "like": "C'est comme choisir combien de pages de son journal de bord de boutique lire à la fois."
-  },
-  "help.an.note.start": {
-    "t": "Les enregistrements commencent aujourd'hui",
-    "what": "Votre site vient de commencer à enregistrer son journal quotidien. Aucun jour précédent n'est encore disponible.",
-    "when": "Cela s'affiche le premier jour suivant l'activation de cette fonctionnalité.",
-    "click": "Rien à faire. Revenez demain. Chaque matin, un jour de plus est ajouté aux graphiques.",
-    "care": "Les jours antérieurs à aujourd'hui ne peuvent pas être complétés ultérieurement, les graphiques commencent donc à partir d'aujourd'hui.",
-    "like": "C'est la première page d'un agenda tout neuf. Demain, il n'y aura qu'une seule ligne."
-  },
-  "help.an.note.since": {
-    "t": "Enregistrement depuis",
-    "what": "Le premier jour où votre site a commencé à enregistrer ses données quotidiennes. Les graphiques ne peuvent pas remonter au-delà de cette date.",
-    "when": "Observez lorsqu'un graphique semble démarrer en retard.",
-    "care": "Les données sont conservées pendant environ 2 ans. Les mois les plus anciens sont supprimés automatiquement.",
-    "like": "Il s'agit de la date inscrite sur la première page de votre carnet de magasin."
-  },
-  "help.an.note.feed": {
-    "t": "données aimusiclist",
-    "what": "Votre site reçoit quotidiennement un bref rapport d'aimusiclist.com : titres en vogue, classements et actualités. Cette ligne indique la date du rapport.",
-    "when": "Consultez-le lorsque la liste des tendances ou les actualités semblent dépassées.",
-    "click": "Rien à signaler. Le rapport est envoyé automatiquement une fois par jour. S'il indique que les données ne sont pas encore disponibles, veuillez réessayer demain.",
-    "care": "Ouvrir cet onglet plusieurs fois n'entraîne pas une nouvelle requête à aimusiclist. Seul le rapport enregistré s'affiche. C'est donc gratuit.",
-    "like": "C'est comme le journal que le grand marché dépose chaque matin devant votre magasin."
-  },
-  "help.an.note.feed_old": {
-    "t": "Les données d'aujourd'hui ne sont pas arrivées.",
-    "what": "Votre site a tenté de récupérer le rapport d'aujourd'hui provenant d'aimusiclist.com, mais celui-ci n'est pas arrivé. Vous consultez donc le dernier rapport affiché.",
-    "when": "Cela apparaît de soi-même.",
-    "click": "Rien à faire. Votre site réessayera automatiquement demain.",
-    "care": "Vos propres données ne sont pas affectées. Seules les données d'aimusiclist peuvent dater d'un jour. Si le problème persiste plusieurs jours, vérifiez la connexion de votre site à aimusiclist.com.",
-    "like": "C'est un matin où le journal n'est pas arrivé. Celui d'hier est encore sur la table."
-  },
-  "help.an.news": {
-    "t": "Actualités d'aimusiclist",
-    "what": "Les 5 derniers messages d'aimusiclist.com. **Rapport des classements** vous informe sur les classements. **Avis** vous informe des modifications apportées au service.",
-    "when": "Lisez-le lorsque vous voyez un point dans l'onglet **Analyse**. Ce point indique la présence de nouvelles informations.",
-    "click": "Appuyez sur **Lire la suite** pour ouvrir l'article complet sur aimusiclist.com dans un nouvel onglet. L'ouverture de cet onglet fait disparaître le point.",
-    "care": "Les actualités sont publiées une fois par jour avec les données d'aimusiclist. Les images ne sont pas affichées ici afin d'alléger l'écran.",
-    "like": "C'est le panneau d'affichage du grand marché, avec les cinq dernières affiches."
-  },
-  "help.an.rank.basis": {
-    "t": "Quel rang tirer",
-    "what": "Choisissez le classement à afficher sur le graphique. **Classement aimusiclist** correspond à la position des chansons parmi toutes les chansons sur aimusiclist. **Classement de mon site** correspond au classement de popularité de votre site. **Les deux** affiche deux graphiques.",
-    "when": "Utilisez le classement aimusiclist pour voir votre performance sur le marché global, et le classement de mon site pour voir ce que vos visiteurs apprécient.",
-    "click": "Le graphique se modifie immédiatement. Vos choix musicaux reviennent à vos 3 titres préférés. Ce choix modifie également la colonne **Mes titres en progression** et la colonne **Évolution sur 7 jours**.",
-    "care": "Dans un premier temps, le graphique utilise le classement d'aimusiclist s'il existe. Une chanson qui n'a jamais été classée n'apparaît pas dans la liste de sélection.",
-    "like": "C'est comme choisir entre le tableau d'affichage du grand marché et celui de votre propre magasin."
-  },
-  "help.an.rank": {
-    "t": "Changements de rang",
-    "what": "Graphique linéaire du classement de vos chansons, jour après jour. Chaque chanson a sa propre couleur, son propre style de ligne et la forme de ses points.",
-    "when": "Utilisez-le pour voir si une chanson monte, descend ou reste stable, et pour comparer quelques chansons.",
-    "click": "Sélectionnez les chansons sous le titre. Placez votre curseur sur un point (ou appuyez dessus) pour afficher le titre, la date et le classement.",
-    "care": "**Plus la valeur est élevée sur le graphique, mieux c'est** (1 étant en haut). Si les rangs sont très éloignés les uns des autres, l'échelle est réduite pour que toutes les lignes tiennent. L'espacement entre les graduations n'est alors plus égal.",
-    "like": "C'est comme une carte d'alpinisme. Chaque chanson représente un alpiniste, et le sommet de la carte, le pic."
-  },
-  "help.an.rank.pick": {
-    "t": "Choisir des chansons",
-    "what": "Les noms des chansons sous cette ligne sont des commutateurs. Une chanson cochée se voit attribuer une ligne sur le graphique.",
-    "when": "Choisissez quelques chansons que vous souhaitez comparer, comme votre chanson la plus récente et votre meilleure chanson.",
-    "click": "Touchez le nom d'une chanson pour l'ajouter ou la retirer. Le graphique se met à jour instantanément. Au départ, vos 3 chansons les mieux classées sont affichées.",
-    "care": "Vous pouvez sélectionner **jusqu'à 8 chansons**. Au-delà de 8, les autres titres ne seront plus disponibles tant que vous n'en aurez pas supprimé un. Vos sélections ne sont pas sauvegardées. Elles sont réinitialisées lorsque vous modifiez le type de classement.",
-    "like": "C'est comme choisir quels alpinistes suivre sur une carte de la montagne."
-  },
-  "help.an.rank.gap": {
-    "t": "Ruptures dans une ligne",
-    "what": "Une interruption signifie que cette chanson n'avait aucun classement ce jour-là.",
-    "when": "Lisez-le lorsqu'une ligne s'arrête et reprend.",
-    "care": "C'est normal. Un morceau n'est pas classé si personne ne l'a joué ces 7 derniers jours, ou si les chiffres du jour ne sont pas disponibles. Un point sans ligne signifie qu'un seul jour a été classé.",
-    "like": "C'est comme un alpiniste qui s'écarte du sentier pendant un moment, puis qui y revient."
-  },
-  "help.an.sort": {
-    "t": "Trier",
-    "what": "Choisissez l'ordre du tableau : **Les plus écoutés**, **Temps d'écoute**, **En hausse** (plus forte progression de la semaine) ou **Les plus récents** (du dernier titre mis en ligne au plus récent).",
-    "when": "Utilisez Rising pour trouver des chansons à partager dès maintenant. Utilisez Newest pour voir comment les nouvelles chansons se portent.",
-    "click": "L'ordre du tableau est immédiatement modifié. Aucune sauvegarde n'est effectuée.",
-    "care": "Les chansons de même valeur sont triées par titre. Dans **Rising**, les chansons qui viennent d'obtenir un classement (NOUVEAU) apparaissent après chaque chanson ayant connu une véritable évolution, et les chansons sans classement apparaissent en dernier.",
-    "like": "C'est comme ranger les disques sur une étagère par ventes, par durée d'écoute, par tendance ou par date d'arrivée."
-  },
-  "help.an.table": {
-    "t": "Mes chansons en bref",
-    "what": "Un tableau récapitulant toutes vos chansons avec le nombre de lectures, la durée d'écoute, le classement aimusiclist, la variation sur 7 jours et la date de mise en ligne.",
-    "when": "Utilisez-le pour trouver vos chansons les plus performantes et celles qui commencent tout juste à percer.",
-    "click": "Utilisez les boutons de tri situés à côté du titre pour modifier l'ordre. Jusqu'à 200 chansons sont affichées.",
-    "care": "Seuls les morceaux disposant d'un fichier audio sont affichés. Sur un petit écran de téléphone, la colonne **Téléchargée** est masquée pour gagner de la place.",
-    "like": "Voici la liste complète des prix de tous les disques disponibles dans votre magasin."
-  },
-  "help.an.own_off": {
-    "t": "Les parties jouées sur mon site ne sont pas comptabilisées.",
-    "what": "Votre site ne peut pas encore comptabiliser ses propres écoutes. La colonne **Écoutes** affiche donc les écoutes d'aimusiclist des 7 derniers jours.",
-    "when": "Cela apparaît de soi-même.",
-    "click": "Rien à faire. Si vous activez le comptage des actions (voir les notifications dans l'onglet **Statistiques**), cette colonne affichera vos propres actions.",
-    "care": "Dans ce cas précis, Plays ne tient pas compte des boutons de période. L'affichage porte toujours sur les 7 derniers jours.",
-    "like": "Votre magasin n'a pas de comptoir à l'entrée, vous empruntez donc pour le moment les chiffres du grand supermarché."
-  },
-  "help.an.col.plays": {
-    "t": "Pièces de théâtre",
-    "what": "Combien de fois la chanson a-t-elle été diffusée sur votre site pendant la période choisie ?",
-    "when": "Utilisez-le pour trouver vos chansons les plus écoutées.",
-    "care": "Plus c'est gros, mieux c'est. Les écoutes provenant d'aimusiclist ne sont pas incluses ici. – signifie qu'il n'y a pas de numéro pour ce morceau.",
-    "like": "Cela correspond au nombre de fois où ce disque a été passé sur la platine de votre magasin."
-  },
-  "help.an.col.time": {
-    "t": "Temps d'écoute",
-    "what": "Durée totale d'écoute de cette chanson : **nombre d'écoutes × durée de la chanson**.",
-    "when": "Utilisez-le pour comparer plus équitablement une chanson courte et une chanson longue.",
-    "care": "Ceci est une **estimation**. Votre site ne peut pas savoir si un auditeur s'est arrêté en cours d'écoute ; la durée réelle peut donc être inférieure. Les chansons dont la durée n'est pas enregistrée affichent un tiret (–).",
-    "like": "C'est comme deviner combien de temps le tourne-disque a fonctionné : nombre de tours multiplié par la longueur d'une face."
-  },
-  "help.an.col.rank": {
-    "t": "classement aimusiclist",
-    "what": "Le classement actuel de la chanson parmi toutes les chansons sur aimusiclist.",
-    "when": "Utilisez-le pour voir lesquelles de vos chansons fonctionnent le mieux sur le marché principal.",
-    "care": "Plus le nombre est petit, mieux c'est. Il change une fois par semaine (le vendredi). – signifie qu'il n'y a pas encore de classement, ce qui est normal pour une chanson qui n'a pas été jouée cette semaine.",
-    "like": "Il s'agit du numéro de votre disque dans la liste complète du grand marché."
-  },
-  "help.an.col.rise": {
-    "t": "changement en 7 jours",
-    "what": "De combien de places le classement de la chanson a-t-il progressé par rapport à il y a 7 jours ?",
-    "when": "Utilisez-le pour repérer les chansons qui commencent à gagner en popularité.",
-    "click": "Rien à signaler. ▲ indique une hausse, ▼ une baisse, – aucune modification. **NOUVEAU** signifie que le classement n'existait pas il y a 7 jours.",
-    "care": "▲ est correct. Il utilise le type de classement que vous avez choisi dans **Modifications de classement** (aimusiclist ou mon site). S'il manque une date, la plus proche des 3 dates précédentes est utilisée.",
-    "like": "C'est comme vérifier combien de marches un alpiniste a gravies cette semaine."
-  },
-  "help.an.col.uploaded": {
-    "t": "Téléchargé",
-    "what": "Le jour où vous avez mis en ligne la chanson sur votre site.",
-    "when": "Utilisez-le pour comparer les nouvelles chansons avec les anciennes.",
-    "care": "Sur les petits écrans de téléphone, cette colonne est masquée. Tournez votre téléphone à l'horizontale ou utilisez un ordinateur pour la voir.",
-    "like": "Il s'agit de la date imprimée sur la boîte à laquelle le disque est arrivé dans votre magasin."
-  },
-  "help.an.mine": {
-    "t": "Mes chansons montantes",
-    "what": "Jusqu'à 5 de vos chansons dont le classement a le plus progressé cette semaine, avec une petite sélection des 14 derniers jours.",
-    "when": "Utilisez-le pour choisir la chanson à partager maintenant. Une chanson qui commence à gagner en popularité grimpe encore plus vite avec un petit coup de pouce.",
-    "click": "Rien à signaler. Chaque carte indique le nombre de places gagnées et son classement d'il y a 7 jours à aujourd'hui.",
-    "care": "Il prend toujours en compte les **7 derniers jours**. Il suit le type de classement que vous avez choisi dans **Évolution du classement**, indiqué à la fin de la petite ligne sous le titre. Seuls les morceaux ayant réellement progressé sont affichés.",
-    "like": "C'est le rayon « tendance de la semaine » de votre boutique."
-  },
-  "help.an.aml.genre": {
-    "t": "Genre",
-    "what": "Choisissez un genre pour voir uniquement les titres en progression de ce genre. **Tous les genres** affiche la liste complète.",
-    "when": "Choisissez votre propre genre pour voir qui sont vos adversaires.",
-    "click": "La liste change immédiatement. Rien n'est enregistré.",
-    "care": "Seuls les genres musicaux qui connaissent actuellement un regain de popularité figurent dans cette liste.",
-    "like": "C'est comme ne parcourir que le rayon R&B du grand magasin."
-  },
-  "help.an.aml": {
-    "t": "En hausse sur aimusiclist",
-    "what": "Voici des morceaux de tous les membres d'aimusiclist qui gagnent rapidement en popularité en ce moment. Vos propres morceaux sont marqués **Ma chanson**.",
-    "when": "Utilisez-le pour voir quel genre de musique est populaire actuellement et pour trouver des artistes dont vous pouvez vous inspirer.",
-    "click": "Cliquez sur un titre pour ouvrir la page du morceau sur aimusiclist dans un nouvel onglet. Vous pourrez l'écouter là-bas. Les morceaux ne sont pas lus sur cet écran.",
-    "care": "Cette liste est mise à jour quotidiennement avec les données d'aimusiclist. Le symbole ▲ indique le nombre de places gagnées, et **NOUVEAU** signale une nouvelle entrée. Le nombre d'auditeurs correspond au nombre de personnes ayant écouté le titre.",
-    "like": "C'est comme se promener dans un grand marché pour voir quels stands ont de longues files d'attente aujourd'hui."
-  },
-  "help.an.s1": {
-    "t": "Nouvelle chanson commence",
-    "what": "Graphique illustrant le nombre total d'écoutes sur votre site au cours des 7 premiers jours suivant la mise en ligne de chaque nouveau morceau. Jusqu'à 6 de vos titres les plus récents sont affichés.",
-    "when": "Utilisez cet outil pour comparer le début de votre nouvelle chanson avec celui de vos chansons précédentes. Celle-ci démarre-t-elle mieux ?",
-    "click": "Placez votre curseur sur un point (ou appuyez dessus) pour afficher le titre, la date et le nombre total d'écoutes. La liste sous le graphique indique à quel titre correspond chaque ligne.",
-    "care": "Seuls les morceaux mis en ligne **après le début de l'enregistrement** apparaissent. Si votre site ne peut pas comptabiliser ses propres écoutes, cette case restera vide.",
-    "like": "C'est comme une course où chaque nouveau record commence à zéro, et on regarde qui parcourt la plus grande distance la première semaine."
-  },
-  "help.an.s2": {
-    "t": "Distance jusqu'au Top 100",
-    "what": "Pour un maximum de 5 de vos chansons, cela vous indique à quel point elles sont éloignées du classement Top 100 d'aimusiclist.",
-    "when": "Utilisez-le pour vous fixer un objectif, comme « environ 20 auditeurs de plus cette semaine ».",
-    "click": "Rien à sélectionner. Chaque ligne indique si la chanson figure déjà dans le Top 100, le nombre d'auditeurs supplémentaires dont elle pourrait avoir besoin, ou qu'elle pourrait s'en approcher.",
-    "care": "Il s'agit d'une **estimation**, pas d'une promesse. Le classement officiel prend également en compte d'autres critères ; une chanson peut donc être proche du classement sans pour autant y figurer. Si le Top 100 n'est pas encore complet, les chansons qui remplissent les conditions d'admission y sont intégrées.",
-    "like": "C'est comme un panneau sur un sentier de montagne : « environ 200 marches jusqu'au sommet »."
-  },
-  "help.an.s2.note": {
-    "t": "Pourquoi il s'agit d'une estimation",
-    "what": "aimusiclist ne fournit pas à votre site le nombre exact d'auditeurs. Ce champ se base donc sur le nombre de **lectures valides** des 7 derniers jours indiqué par aimusiclist.",
-    "when": "Lisez ceci si les chiffres de cet encadré vous semblent étranges.",
-    "care": "aimusiclist comptabilise **une écoute par personne et par jour**. Le nombre réel d'auditeurs différents peut donc être inférieur au nombre d'écoutes. Ce résultat n'est qu'indicatif.",
-    "like": "C'est comme deviner le nombre de visiteurs d'après le nombre d'empreintes. Certaines personnes sont passées deux fois."
-  },
-  "help.an.s3": {
-    "t": "J'aime et ajouts à la playlist",
-    "what": "Combien de « j’aime » et d’ajouts à des playlists vos chansons ont-elles obtenus sur aimusiclist, jour après jour, et quelles chansons en ont obtenu le plus ?",
-    "when": "Utilisez-le pour voir quelles chansons les gens aiment vraiment, et pas seulement celles qu'ils écoutent une seule fois.",
-    "click": "Placez votre souris sur une barre (ou appuyez dessus) pour afficher la date et le nombre.",
-    "care": "Plus c'est grand, mieux c'est. L'affichage ne couvre que les **90 derniers jours**, même si vous sélectionnez **Tout**. Les données sont mises à jour quotidiennement par aimusiclist.",
-    "like": "C'est comme compter les cœurs et les autocollants « à emporter » sur votre étal au grand marché."
-  },
-  "help.an.s3.likes": {
-    "t": "J'aime sur aimusiclist",
-    "what": "Chaque barre représente une journée. Elle indique le nombre de « j'aime » obtenus par vos chansons sur aimusiclist ce jour-là.",
-    "when": "Utilisez-le pour voir si le nombre de « j’aime » augmente après la sortie ou le partage d’une chanson.",
-    "care": "Plus c'est gros, mieux c'est. Ces mentions « J'aime » proviennent uniquement d'aimusiclist. Les mentions « J'aime » sur votre propre site se trouvent dans l'onglet **Statistiques**.",
-    "like": "C'est comme un décompte quotidien des cœurs sur le tableau de votre stand."
-  },
-  "help.an.s3.adds": {
-    "t": "Ajouté aux listes de lecture",
-    "what": "Chaque barre représente une journée. Elle indique le nombre de fois où vos chansons ont été ajoutées aux playlists sur aimusiclist ce jour-là.",
-    "when": "Utilisez-le pour voir si les gens veulent conserver vos chansons et les réécouter.",
-    "care": "Plus c'est gros, mieux c'est. L'ajout à une playlist est l'un des signes les plus clairs qu'une chanson plaît à quelqu'un.",
-    "like": "C'est comme compter chaque jour les invités qui ont acheté votre disque pour l'emporter chez eux."
-  },
-  "help.an.s3.top": {
-    "t": "Les plus appréciés et ajoutés",
-    "what": "Jusqu'à 5 de vos chansons qui ont reçu le plus de likes (♥) et d'ajouts à la playlist (+) sur aimusiclist au cours des 7 derniers jours.",
-    "when": "Utilisez-le pour choisir une chanson pour votre prochain article ou pour la placer en première position sur un album.",
-    "care": "Il s'agit toujours des **7 derniers jours**. Les chansons sont classées par nombre de « j'aime » et les ajouts sont additionnés.",
-    "like": "C'est le rayon « coups de cœur des fans » de votre magasin."
-  },
-  "help.an.s4": {
-    "t": "Ma place dans mon genre",
-    "what": "Pour un maximum de 6 de vos chansons, ceci affiche le classement sur le graphique aimusiclist du genre de cette chanson, et le top % parmi les chansons.",
-    "when": "Utilisez-le pour voir comment votre chanson se positionne par rapport à des chansons du même style.",
-    "click": "Rien à sélectionner. **Dans le Top 20** est ajouté lorsque la chanson figure parmi les 20 meilleures de son genre.",
-    "care": "Un classement et un pourcentage plus faibles sont préférables (être dans le top 1 % est excellent). Si la taille du genre est inconnue, le pourcentage est calculé parmi toutes les chansons répertoriées sur aimusiclist. Une chanson sans classement de genre l'indique.",
-    "like": "C'est comme connaître sa place sur le rayon R&B d'un grand marché, et non sur l'ensemble du marché."
-  },
   "help.site.seo": {
     "t": "Apparaître dans les résultats de recherche (Google)",
     "what": "Ces réglages concernent les moteurs de recherche comme Google. Chaque chanson et chaque album de votre site a sa propre page, que les moteurs de recherche peuvent trouver.",
@@ -2705,5 +2046,18 @@ AMLHelp.add('fr', {
     "when": "Cliquez après avoir collé le texte et avant de cliquer sur [[Verify]] dans Search Console.",
     "click": "Une coche apparaît au bout d’un instant. Revenez ensuite dans Search Console et cliquez sur [[Verify]].",
     "care": "Si un message rouge s’affiche, recopiez le texte de [[HTML tag]] en entier et collez-le ici."
+  },
+  "help.site.games": {
+    "t": "Jeux",
+    "what": "Réglages du bouton 🎮 du grand lecteur. Les auditeurs peuvent jouer à un petit jeu en écoutant vos morceaux.",
+    "when": "Venez ici pour afficher ou masquer le bouton de jeu."
+  },
+  "help.site.games_switch": {
+    "t": "Afficher le bouton de jeu 🎮",
+    "what": "Affiche ou masque le bouton 🎮 sur l'image du morceau dans le grand lecteur (et dans la barre du lecteur sur grand écran). Activé au départ.",
+    "when": "Laissez-le activé pour que les gens restent plus longtemps avec votre musique. Désactivez-le si vous ne voulez pas de jeux sur votre site.",
+    "click": "C'est enregistré dès le clic. Les pages changent tout de suite.",
+    "care": "Les jeux viennent d'un serveur de jeux AIMusicList séparé, pas de votre compte Cloudflare : aucune requête ni espace en plus. Tous les morceaux ont les mêmes jeux au hasard, donc aucun n'est avantagé dans les classements.",
+    "like": "C'est comme une petite borne d'arcade dans un coin d'un disquaire : la musique continue pendant qu'on joue."
   }
 });

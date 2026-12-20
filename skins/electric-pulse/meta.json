@@ -1,7 +1,7 @@
 {
   "schema": "skin-1",
   "id": "electric-pulse",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "spec": "1.5",
   "name": {
     "en": "Electric Pulse",
@@ -14,7 +14,12 @@
     "ja": "ミニマルな深夜のダンスフロアに、控えめなネオンの光を添えるスキン。"
   },
   "mode": "dark",
-  "tags": ["dark", "edm", "neon", "minimal"],
+  "tags": [
+    "dark",
+    "edm",
+    "neon",
+    "minimal"
+  ],
   "author": "aimusiclist",
   "license": "CC0-1.0"
 }

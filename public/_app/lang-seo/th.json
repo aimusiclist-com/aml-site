@@ -22,5 +22,9 @@
   "desc.albums": "อัลบั้มของ {artist} ฟังได้ที่ {site}",
   "nf.title": "ไม่พบหน้านี้",
   "nf.text": "หน้านี้ไม่มีอยู่หรือถูกลบไปแล้ว",
-  "nf.home": "กลับไปหน้าแรก"
+  "nf.home": "กลับไปหน้าแรก",
+  "chips.label": "แนวเพลง",
+  "chips.all": "ทั้งหมด",
+  "chips.sub_all": "{genre} ทั้งหมด",
+  "nav.singles": "ซิงเกิล"
 }

@@ -1,6 +1,6 @@
 {
   "name": "aml-site",
-  "version": "3.31.0",
+  "version": "3.79.1",
   "private": true,
   "description": "aimusiclist personal music site (Cloudflare Workers + R2)",
   "scripts": {
@@ -9,7 +9,7 @@
     "lang-check": "node tools/lang-check.js"
   },
   "devDependencies": {
-    "wrangler": "^4.50.0"
+    "wrangler": "^4.173.1"
   },
   "cloudflare": {
     "bindings": {

@@ -29,7 +29,7 @@
 // [3-15] 하루 집계 끝에 분석 탭 기록(곡별 하루 1줄, src/insights.js histWrite) — 누적용 질문을 날짜별로 받아 그날 곡별 재생으로도 쓴다.
 //        처음 하루 집계에만 어제 곡별 1문이 더 있다 (그래서 하루 AE 질문 = 9번, 첫날부터).
 // -----------------------------------------------------------------------------
-import { KEY, apiBase, nowIso, ALLOWED_ORIGINS, fail, json, PAGE_GEN, readJson } from './common.js';
+import { KEY, apiBase, nowIso, ALLOWED_ORIGINS, fail, json, PAGE_GEN, readJson, siteBox } from './common.js';
 import { loadAdmin } from './auth.js';
 import { loadAml, effective } from './aml.js';
 import { loadDb } from './db.js';
@@ -52,7 +52,7 @@ const cfBase = (env) => String(env.AML_CF_API_BASE || 'https://api.cloudflare.co
 // ── 1. 세기 (방문자 요청 안 — 실패해도 응답에 영향 없음) ────────────────────────────
 function write(env, ctx, host, blobs, doubles) {
   if (!blobs) return;
-  const point = { indexes: [String(host || '').slice(0, 96)], blobs, doubles: doubles || [1] };
+  const point = { indexes: [String(env.AML_STAT_HOST || host || '').slice(0, 96)], blobs, doubles: doubles || [1] };   // MS-1 여러 사이트 Worker = 사이트마다 색인
   try { if (env.AML_STATS) env.AML_STATS.writeDataPoint(point); } catch (_) { /* 기록 실패는 무시 (재생이 먼저) */ }
   // 내 컴퓨터 시험 전용: 가짜 AE 로 같은 줄을 보낸다 (127.0.0.1·localhost 주소만)
   const tee = String(env.AML_STATS_TEE || '');
@@ -417,31 +417,33 @@ export function amlRankInput(amlSt) {
 // ── 5. cron (1분마다 부름 — 거의 항상 바로 끝난다) ─────────────────────────────────
 const ymd = (d) => d.toISOString().slice(0, 10);
 export function addDays(day, n) { const t = new Date(day + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return ymd(t); }
-let mem = { done: '', slot: null, slotAt: 0 };
+const SB = (env) => siteBox(env, 'stats', () => ({ mem: { done: '', slot: null, slotAt: 0 }, todayMemo: null }));   // MS-1 사이트마다
+export const statsSlotOf = (seed) => 5 + (slotOf(String(seed) + ':stats') % 55);   // 00:05 ~ 00:59 UTC (사이트마다 다른 분)
 async function statsSlot(env) {
-  if (mem.slot !== null && Date.now() - mem.slotAt < 6 * 3600 * 1000) return mem.slot;
+  if (SB(env).mem.slot !== null && Date.now() - SB(env).mem.slotAt < 6 * 3600 * 1000) return SB(env).mem.slot;
   const { data } = await loadAml(env);
-  const seed = env.AML_SITE_ID || (data && (data.site_id || data.origin)) || 'aml';
-  mem.slot = 5 + (slotOf(seed + ':stats') % 55);   // 00:05 ~ 00:59 UTC (사이트마다 다른 분)
-  mem.slotAt = Date.now();
-  return mem.slot;
+  const seed = env.AML_SLOT_SEED || env.AML_SITE_ID || (data && (data.site_id || data.origin)) || 'aml';
+  SB(env).mem.slot = statsSlotOf(seed);   // 00:05 ~ 00:59 UTC (사이트마다 다른 분)
+  SB(env).mem.slotAt = Date.now();
+  return SB(env).mem.slot;
 }
 export async function cronStats(env, ctx, scheduledTime) {
   const now = new Date(scheduledTime || Date.now());
   const today = ymd(now);
-  if (mem.done === today) return null;
+  if (SB(env).mem.done === today) return null;
   const minute = now.getUTCHours() * 60 + now.getUTCMinutes();
   const slot = await statsSlot(env);
   if (minute < slot || (minute - slot) % 60 !== 0) return null;   // 내 분, 실패했으면 매시 같은 분
   const head = await env.BUCKET.head(SK.sum);
-  if (head && head.customMetadata && head.customMetadata.d >= today) { mem.done = today; return null; }   // 오늘 했음 (옛날 날짜로 다시 하지 않는다)
+  if (head && head.customMetadata && head.customMetadata.d >= today) { SB(env).mem.done = today; return null; }   // 오늘 했음 (옛날 날짜로 다시 하지 않는다)
   const r = await rollup(env, ctx, today);
-  if (r.complete) mem.done = today;
+  if (r.complete) SB(env).mem.done = today;
   return r;
 }
 
 // 이 사이트가 남긴 줄의 색인(host) 목록: 등록 주소·내 도메인·옛 주소·SITE_URL
 export function hostsOf(env, aml) {
+  if (env.AML_STAT_HOST) return [env.AML_STAT_HOST];   // MS-1
   const out = new Set();
   const add = (u) => { try { if (u) out.add(new URL(/^https?:\/\//.test(u) ? u : 'https://' + u).hostname.toLowerCase()); } catch (_) { /* */ } };
   add(env.SITE_URL);
@@ -552,7 +554,6 @@ export async function aeOn(env) {
 }
 
 // ── 6. 관리 API: GET /api/admin/stats (저장본 + 오늘) ───────────────────────────────
-let todayMemo = null;   // { at, value }
 function refreshInfo(env, cf, hosts, snap) {
   const on = aeReady(env) && !!(cf.token && cf.account_id) && hosts.length > 0;
   const rf = snap && snap.rf || {};
@@ -573,10 +574,10 @@ export async function adminStats(env, extra) {
   if (aeReady(env) && cf.token && cf.account_id && hosts.length) {
     // 3-14: [지금 새로 고침] 저장본이 5분 안이면 그 숫자(모든 화면이 같은 숫자)
     if (snap && snap.d === ymd(new Date()) && snap.today && Date.now() - Date.parse(snap.at) < TODAY_MS) { today = snap.today; todayAt = snap.at; }
-    else if (todayMemo && Date.now() - todayMemo.at < TODAY_MS) ({ today, todayErr, todayAt } = todayMemo.value);
+    else if (SB(env).todayMemo && Date.now() - SB(env).todayMemo.at < TODAY_MS) ({ today, todayErr, todayAt } = SB(env).todayMemo.value);
     else {
       try { today = todayFromRows(await aeSql(env, cf, todayQuery(hosts))); todayAt = nowIso(); } catch (e) { todayErr = { code: e.code || 'err.stats.query' }; }
-      todayMemo = { at: Date.now(), value: { today, todayErr, todayAt } };
+      SB(env).todayMemo = { at: Date.now(), value: { today, todayErr, todayAt } };
     }
   }
   const slot = await statsSlot(env);
@@ -603,14 +604,14 @@ export async function adminStatsRefresh(env, ctx) {
   const meta = { httpMetadata: { contentType: 'application/json' } };
   await env.BUCKET.put(SK.now, JSON.stringify({ ...(old || {}), rf }), meta);   // 먼저 자리를 잡는다 (두 번 눌러도 1번)
   const head = await env.BUCKET.head(SK.sum);
-  if (!(head && head.customMetadata && head.customMetadata.d >= today)) { const r = await rollup(env, ctx, today); if (r.complete) mem.done = today; }
+  if (!(head && head.customMetadata && head.customMetadata.d >= today)) { const r = await rollup(env, ctx, today); if (r.complete) SB(env).mem.done = today; }
   const [rowsToday, rowsTracks] = [await aeSql(env, cf, todayQuery(hosts)), await aeSql(env, cf, playsTodayQuery(hosts))];
   const snap = { schema: 'site-now-1', d: today, at: nowIso(), today: todayFromRows(rowsToday), t: playsFromRows(rowsTracks), rf };
   const [plays, { db }] = await Promise.all([getJson(env, SK.plays), loadDb(env)]);
   const ta = playTotals(plays, old, today), tb = playTotals(plays, snap, today);
   const changed = !sameMap(pubPlays(db, ta), pubPlays(db, tb)) || !sameMap(popOrder(db, ta), popOrder(db, tb));   // 3-18 인기순도
   await env.BUCKET.put(SK.now, JSON.stringify(snap), meta);
-  todayMemo = { at: Date.now(), value: { today: snap.today, todayErr: null, todayAt: snap.at } };
+  SB(env).todayMemo = { at: Date.now(), value: { today: snap.today, todayErr: null, todayAt: snap.at } };
   if (changed) { await env.BUCKET.delete(KEY.page); PAGE_GEN.n++; }
   return adminStats(env, { refreshed: true, page: changed });
 }

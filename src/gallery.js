@@ -1,6 +1,6 @@
 // src/gallery.js — 스킨 갤러리 미리보기·설치 (채팅 3-10)
 // -----------------------------------------------------------------------------
-// 스킨 목록(meshmelo.com/skins/index.json, schema skin-index-1)은 관리 화면 브라우저가 직접 읽는다(Worker 요청 0).
+// 스킨 목록(aimusiclist.com/skins/index.json, schema skin-index-1)은 관리 화면 브라우저가 직접 읽는다(Worker 요청 0).
 // Worker가 밖을 부르는 것은 관리자가 [미리보기]·[적용]·[업데이트]를 누를 때만이다.
 //   POST /api/admin/skins/preview  {id}                     → 받아서 검사 → 저장하지 않고 렌더한 HTML {ok, html, skin}
 //   POST /api/admin/skins/install  {id, apply?, overwrite?}  → 받아서 검사 → R2 skins/{id}.html + ui.json skins_meta → (기본) 바로 적용
@@ -12,14 +12,14 @@
 import { checkSkin, renderSkin, buildPageData, readUi, updateUi, uiResponse, jerr, json, assetText, SKIN_MAX_BYTES, BUILTIN_SKINS, MAX_SKINS } from './ui.js';
 
 export const SKIN_SPEC = '1.5';                                  // 이 사이트가 아는 스킨 규격 판. 이보다 높은 spec 은 설치하지 않는다
-export const SKIN_INDEX_DEFAULT = 'https://meshmelo.com/skins/index.json';
+export const SKIN_INDEX_DEFAULT = 'https://aimusiclist.com/skins/index.json';   // (11-18) meshmelo.com 에서 옮김
 const INDEX_MAX = 512 * 1024;                                    // 목록 크기 상한
 const TIMEOUT_MS = 5000;
 const ID_RE = /^[a-z0-9-]{1,32}$/;                               // 스킨규격 8장 id
 const VER_RE = /^\d{1,6}(\.\d{1,6}){0,3}$/;
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/;         // 내 컴퓨터 시험용(가짜 스킨 서버)만 http 허용
 
-// 목록 주소: wrangler.toml [vars] SKIN_INDEX_URL (없으면 meshmelo). https 만(내 컴퓨터 시험은 http://localhost 도).
+// 목록 주소: wrangler.toml [vars] SKIN_INDEX_URL (없으면 aimusiclist.com). https 만(내 컴퓨터 시험은 http://localhost 도).
 export function skinIndexUrl(env) {
   const raw = String((env && env.SKIN_INDEX_URL) || SKIN_INDEX_DEFAULT).trim();
   try {
@@ -116,7 +116,7 @@ export async function adminSkinPreview(request, env) {
     const got = await fetchGallerySkin(env, id);
     const { data, cs } = await buildPageData(env, request);
     // 광고는 미리보기에서 그리지 않는다. 미리보기 표시(관리 화면 iframe 안에서만 보임)
-    let html = renderSkin(got.html, data, { ...cs, ads: null });
+    let html = renderSkin(got.html, data, { ...cs, ads: null, promos: [] });   // (ADS-2) 미리보기에는 광고 없이
     // sandbox iframe 은 다른 출처라 아이콘 파일의 <use> 가 막힌다 → 아이콘 묶음 2개를 페이지 안에 넣고(id 앞에 i-·s-) preview.js 가 가리키는 곳을 바꾼다
     const sprite = async (path, pre) => String(await assetText(env, request, path) || '').replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '').replace(/\bid="([^"]+)"/g, `id="${pre}$1"`);
     const inline = '<div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">' + await sprite('/_app/icons.svg', 'i-') + await sprite('/_app/socials.svg', 's-') + '</div>\n' +

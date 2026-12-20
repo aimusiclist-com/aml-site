@@ -22,5 +22,9 @@
   "desc.albums": "Khám phá các album của {artist} trên {site}.",
   "nf.title": "Không tìm thấy trang",
   "nf.text": "Trang này không tồn tại hoặc đã bị xóa.",
-  "nf.home": "Về trang chủ"
+  "nf.home": "Về trang chủ",
+  "chips.label": "Thể loại",
+  "chips.all": "Tất cả",
+  "chips.sub_all": "Tất cả {genre}",
+  "nav.singles": "Đĩa đơn"
 }

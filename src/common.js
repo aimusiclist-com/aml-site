@@ -7,6 +7,7 @@ export const KEY = {
   admin: 'meta/admin.json',       // 관리자 계정 (비밀번호를 잊으면 이 파일 1개만 지운다)
   aml: 'meta/aml.json',           // aimusiclist 연결 정보 (site_secret·site_id) — 지우지 않는다
   usage: 'meta/usage.json',       // 사용량 10분 캐시
+  usageFlag: 'meta/usage_flag.json', // (USAGE-WARN 3.76.0) 오늘 Workers 요청 80%·100% 표시 {day,level,pct,at} — 단계가 바뀔 때만 씀 (PC판 채널 관리가 읽음)
   ui: 'meta/ui.json',             // 스킨·메뉴 (3-2)
   page: 'meta/page.html',         // 미리 만든 방문자 페이지 (3-2)
   ping: 'meta/ping_pending',      // ping 재시도 표시 (있을 때만)
@@ -16,12 +17,14 @@ export const KEY = {
   loginFail: (ipHash) => `meta/login_fail/${ipHash}.json`,
   audio: (id) => `audio/${id}`,
   cover: (id) => `covers/${id}`,
+  coverL: (id) => `covers-l/${id}`,  // IMG-800 앨범 큰 표지 300~800px 정사각 WebP (같은 자르기에서 함께 만든 것, 있을 때만) — /c/{id}?s=l
   // 3-6
   trackImg: (id) => `images/${id}`,  // 곡 이미지 100×100 WebP (직접 올린 것만)
-  trackImgL: (id) => `images-l/${id}`, // 3-16 곡 큰 그림 200~400px 정사각 WebP (같은 자르기에서 함께 만든 것, 있을 때만) — /i/{id}?s=l
+  trackImgL: (id) => `images-l/${id}`, // 3-16 곡 큰 그림 200~800px (IMG-800: 전 400) 정사각 WebP (같은 자르기에서 함께 만든 것, 있을 때만) — /i/{id}?s=l
   lyrics: (id) => `lyrics/${id}`,    // 가사 .srt 원문 (UTF-8)
+  prompt: (id) => `prompts/${id}`,   // (PROMPT-1) 곡 프롬프트 글 (UTF-8) — 방문자 주소 없음, 주인·aimusiclist 서명 요청만
   banner: 'site/banner',             // 상단 배너 (최대 1600×400 WebP)
-  profile: 'site/profile',           // 프로필 이미지 400×400 WebP (3.31, 전 200×200)
+  profile: 'site/profile',           // 프로필 이미지 800×800 WebP (IMG-800, 전 400×400 · 200×200 — 예전 그림도 그대로)
   gbMeta: 'gb/meta.json',            // 방명록 목록표 (파일별 글 수, 오늘 IP별 글 수)
   gbFile: (k) => `gb/${k}.json`,     // 방명록 글 (월별 파일, 200개마다 나눔: 202610.json, 202610_2.json …)
 };
@@ -29,10 +32,11 @@ export const KEY = {
 // 3-6 이미지 규칙 (연동규약 5장): 브라우저가 줄여서 WebP로 올린다. 서버는 형식·크기·가로세로만 확인한다.
 export const IMAGE_RULES = {
   track: { maxBytes: 50 * 1024, maxW: 100, maxH: 100 },
-  trackLg: { maxBytes: 60 * 1024, maxW: 400, maxH: 400, minW: 200, square: true },   // 3-16 큰 그림 (aimusiclist 1~3위 카드·내 사이트 큰 재생 화면)
+  trackLg: { maxBytes: 200 * 1024, maxW: 800, maxH: 800, minW: 200, square: true },   // 3-16 큰 그림 (IMG-800: 400·60KB → 800·200KB, 예전 400 그림도 그대로 받음)
   cover: { maxBytes: 100 * 1024, maxW: 200, maxH: 200 },
+  coverLg: { maxBytes: 200 * 1024, maxW: 800, maxH: 800, minW: 200, square: true },   // IMG-800 앨범 큰 표지 (앱 큰 화면·공유 카드)
   banner: { maxBytes: 300 * 1024, maxW: 1600, maxH: 400 },
-  profile: { maxBytes: 150 * 1024, maxW: 400, maxH: 400 },   // 3.31: 400×400·150KB (전 200·100KB — 예전 그림도 그대로 받음)
+  profile: { maxBytes: 200 * 1024, maxW: 800, maxH: 800 },   // IMG-800: 800×800·200KB (3.31 400·150KB, 전 200·100KB — 예전 그림도 그대로 받음)
 };
 
 // WebP 파일의 가로·세로 (RIFF 머리글만 읽는다). WebP가 아니면 null.
@@ -70,6 +74,36 @@ export async function readWebp(request, rule) {
   if ((rule.minW && size.w < rule.minW) || (rule.square && size.w !== size.h)) fail(422, 'err.image.size', { max_w: rule.maxW, max_h: rule.maxH, w: size.w, h: size.h });
   const v = hex(await crypto.subtle.digest('SHA-256', buf)).slice(0, 8);
   return { buf, w: size.w, h: size.h, v };
+}
+
+// (ADS-3) MP4 영상: 맨 앞 상자가 ftyp 인지, moov/mvhd 에서 길이(초)만 읽는다 (상자 머리만 훑음 — 영상을 풀지 않음, CPU 작음)
+export function mp4Info(buf) {
+  if (!buf || buf.length < 16) return null;
+  const u32 = (o) => ((buf[o] << 24) >>> 0) + (buf[o + 1] << 16) + (buf[o + 2] << 8) + buf[o + 3];
+  const typ = (o) => String.fromCharCode(buf[o], buf[o + 1], buf[o + 2], buf[o + 3]);
+  if (typ(4) !== 'ftyp') return null;
+  const boxes = (from, to, want) => {
+    let o = from;
+    while (o + 8 <= to) {
+      let size = u32(o), head = 8;
+      if (size === 1) { if (o + 16 > to) return -1; size = u32(o + 8) * 4294967296 + u32(o + 12); head = 16; }
+      else if (size === 0) size = to - o;
+      if (size < head || o + size > to) return -1;
+      if (typ(o + 4) === want) return o + head;
+      o += size;
+    }
+    return -1;
+  };
+  const moov = boxes(0, buf.length, 'moov');
+  if (moov < 0) return null;
+  const moovEnd = moov - 8 + u32(moov - 8);
+  const mv = boxes(moov, Math.min(moovEnd, buf.length), 'mvhd');
+  if (mv < 0 || mv + 32 > buf.length) return null;
+  let scale, dur;
+  if (buf[mv] === 1) { scale = u32(mv + 20); dur = u32(mv + 24) * 4294967296 + u32(mv + 28); }
+  else { scale = u32(mv + 12); dur = u32(mv + 16); }
+  if (!scale) return null;
+  return { sec: dur / scale };
 }
 
 // 3-6: db.json을 저장하면 숫자를 올린다 → 같은 Worker의 방문자 페이지 메모리(30초)를 바로 버린다 (광고 끄기 등 즉시 반영)
@@ -148,4 +182,15 @@ export async function putJson(env, key, data, etag) {
 // 사이트 주소: SITE_URL(내 도메인) → 요청 주소
 export function siteOrigin(env, url) {
   return String(env.SITE_URL || url.origin).replace(/\/+$/, '');
+}
+
+// (MS-1) 여러 사이트 모드: 메모리에 잠깐 두는 값(memo)을 사이트마다 따로 둔다.
+//   사이트 = env.BUCKET.site (여러 사이트 Worker 의 사이트별 버킷 감싸개), 혼자 쓰는 Worker 는 '' 하나.
+const SITE_BOX = new Map();
+export function siteBox(env, name, init) {
+  const s = (env && env.BUCKET && env.BUCKET.site) || '';
+  let b = SITE_BOX.get(s);
+  if (!b) { b = Object.create(null); SITE_BOX.set(s, b); if (SITE_BOX.size > 2000) SITE_BOX.delete(SITE_BOX.keys().next().value); }
+  if (!(name in b)) b[name] = init();
+  return b[name];
 }

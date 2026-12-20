@@ -1,0 +1,25 @@
+{
+  "schema": "skin-1",
+  "id": "type-spark",
+  "version": "1.0.0",
+  "spec": "1.5",
+  "name": {
+    "en": "Type Spark",
+    "ko": "타입 스파크",
+    "ja": "タイプ・スパーク"
+  },
+  "description": {
+    "en": "Big bouncy lettering and sticker doodles on a lilac zine page.",
+    "ko": "연보라 진(zine) 위에 크고 통통 튀는 글자와 스티커 낙서.",
+    "ja": "ライラックのジンに、大きく弾む文字とステッカーの落書き。"
+  },
+  "mode": "light",
+  "tags": [
+    "pop",
+    "hyperpop",
+    "playful",
+    "typography"
+  ],
+  "author": "aimusiclist",
+  "license": "CC0-1.0"
+}

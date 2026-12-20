@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101620">
+<meta name="color-scheme" content="dark">
+<title>{{site_name}}</title>
+<style>
+:root{
+ --aml-viz-style: pulse;
+ --aml-bg:#101620;--aml-panel:#202a37;--aml-panel-2:#303b49;--aml-text:#f9f9ee;--aml-muted:#cdd5cf;--aml-line:#63717b;
+ --aml-glass:#202a37;--aml-accent:#e5fa76;--aml-accent-fill:#e5fa76;--aml-accent-ink:#101620;
+ --aml-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Hiragino Sans",system-ui,"Segoe UI",Roboto,"Noto Sans Thai","Leelawadee UI","Noto Sans Devanagari","Nirmala UI",sans-serif;
+ --aml-hero-a:0%;--aml-art-shadow:none;--aml-viz-color:#e5fa76;--aml-viz-opacity:.10;--aml-viz-gap:3px;
+ --aml-max:1440px;--aml-player-left:0;--aml-modal-bg:#202a37;--aml-modal-text:#f9f9ee;--aml-card-bg:#202a37;
+ --aml-footer-color:#cdd5cf;--aml-social-color:#f9f9ee;--aml-ext-color:#cdd5cf;
+ --aml-rank-up:#e5fa76;--aml-rank-down:#cdd5cf;--aml-rank-w:48px;--aml-plays-color:#cdd5cf;--aml-like-color:#e5fa76;--aml-tools-w:auto;--aml-error:#ffb7ad;
+ --sig-mono:ui-monospace,"SF Mono",Consolas,var(--aml-font);--sig-head:"Arial Narrow","Helvetica Neue",var(--aml-font);
+ color-scheme:dark;
+}
+body.aml-kit{margin:0;background:var(--aml-bg);color:var(--aml-text);line-height:1.6}
+.sig-yard{width:min(100%,1440px);margin:auto;padding:clamp(12px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);grid-template-areas:"poster nav" "poster main" "foot foot";grid-template-rows:auto 1fr auto;gap:18px 28px;align-items:start;box-sizing:border-box}
+.sig-poster{grid-area:poster;min-width:0;background:radial-gradient(circle at 2px 2px,#303b49 1px,transparent 1.2px) 0 0/8px 8px,var(--aml-panel);border:1px solid var(--aml-line);border-top:8px solid var(--aml-accent);padding:clamp(14px,2.5vw,28px)}
+.sig-poster .aml-banner{margin:0 0 18px}.sig-poster .aml-banner-img{height:auto;max-height:220px;object-fit:cover}
+.aml-kit .sig-poster .aml-hero{padding:0;background:none}
+.aml-kit .sig-poster .aml-hero-in{max-width:none;grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "name" "meta" "desc" "soc" "act";gap:12px;align-items:center;text-align:left}
+.aml-kit .sig-poster .aml-profile{width:min(66%,216px);height:auto;aspect-ratio:1;object-fit:cover;grid-area:pic;grid-row:auto;justify-self:center;align-self:center;border-radius:50%;border:4px solid var(--aml-bg);box-shadow:0 0 0 5px var(--aml-accent),0 0 0 12px var(--aml-panel),0 0 0 13px var(--aml-line),0 0 0 20px var(--aml-panel),0 0 0 21px var(--aml-accent);margin:26px 0;max-width:100%}
+.aml-kit .sig-poster .aml-profile.is-letter{display:grid;place-items:center;font:800 clamp(40px,7vw,92px)/1 var(--sig-head)}
+.aml-kit .sig-poster .aml-hero-name{font:900 clamp(38px,4.6vw,76px)/.98 var(--sig-head);letter-spacing:-.045em;text-transform:uppercase;display:block;overflow:visible;overflow-wrap:anywhere;align-self:start;color:var(--aml-text);margin:0}
+.sig-poster .aml-hero-meta{font:600 13px/1.6 var(--sig-mono);color:var(--aml-accent);overflow-wrap:anywhere}
+.sig-poster .aml-hero-desc{line-height:1.6;color:var(--aml-muted);max-width:100%}
+.sig-poster .aml-hero-more{position:static;background:none;padding:0 6px;min-height:44px;color:var(--aml-accent);text-decoration:underline}
+.aml-kit .sig-poster .aml-socials{flex-wrap:wrap;overflow:visible;gap:6px}
+.sig-poster .aml-socials a{min-width:44px;min-height:44px;display:inline-flex;justify-content:center;align-items:center}
+.sig-poster .aml-hero-actions{flex-wrap:wrap;margin:4px 0 0;min-width:0}
+.aml-kit .sig-yard .aml-btn,.aml-kit .sig-yard .aml-play-all{min-height:44px;height:auto;max-width:100%;padding:10px 14px;border-radius:2px;white-space:normal;line-height:1.3}
+.sig-poster .aml-hero-actions .aml-btn{flex:1 1 110px}
+.sig-yard .aml-bar{grid-area:nav;position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:0 0 12px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--aml-line);min-width:0}
+.aml-kit .sig-yard .aml-menu{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;min-width:0;overflow:visible}
+.aml-kit .sig-yard .aml-menu-item{display:inline-flex;align-items:center;gap:8px;min-height:44px;height:auto;max-width:100%;padding:6px 2px;background:none;border-radius:0;color:var(--aml-text);font:600 14px/1.35 var(--sig-mono);white-space:normal;overflow-wrap:anywhere}
+.sig-yard .aml-menu-item::before{content:"";width:12px;height:12px;border:2px solid var(--aml-line);border-radius:50%;flex:none}
+.aml-kit .sig-yard .aml-menu-item.is-active{color:var(--aml-accent);background:none;text-decoration:underline;text-underline-offset:5px}
+.sig-yard .aml-menu-item.is-active::before{border-color:var(--aml-accent);background:var(--aml-accent);box-shadow:inset 0 0 0 2px var(--aml-bg)}
+.aml-kit .sig-yard .aml-menu-item:hover{color:var(--aml-accent);background:none}
+.sig-yard .aml-search,.sig-yard .aml-search-form{width:100%;min-width:0}
+.sig-yard .aml-search-input,.sig-yard .aml-search-input:focus{width:100%;height:44px;min-width:0;border-radius:2px;border:1px solid var(--aml-line);padding:0 10px 0 34px;color:var(--aml-text);cursor:text}
+.sig-yard .aml-search-input::placeholder{color:var(--aml-muted);opacity:1}
+.aml-kit .sig-yard .aml-lang-select{height:44px;border-radius:2px;max-width:100%;border:1px solid var(--aml-line)}
+.sig-main{grid-area:main;min-width:0}
+.sig-main .aml-ad-top{max-width:100%;min-width:0}
+.aml-kit .sig-yard .aml-content{padding:0 0 24px;max-width:none;min-width:0;overflow-wrap:anywhere}
+.aml-kit .sig-yard .aml-section-title{font:800 clamp(20px,2.5vw,32px)/1.2 var(--sig-head);letter-spacing:-.02em;border-bottom:1px solid var(--aml-line);padding:0 0 10px;margin:0 0 14px;align-items:center}
+.sig-yard .aml-section-title>span:first-child{min-width:0;overflow-wrap:anywhere}
+.sig-yard .aml-more-link{font:600 13px/1.4 var(--sig-mono);display:inline-flex;align-items:center;min-height:44px}
+.sig-yard .aml-sort{margin:0;border-radius:2px;flex-wrap:wrap;white-space:normal;max-width:100%;font-family:var(--aml-font)}
+.sig-yard .aml-sort-btn{min-height:44px;border-radius:2px;white-space:normal}
+.sig-yard .aml-sort-btn.is-on{text-decoration:underline;text-underline-offset:3px}
+.aml-kit .sig-yard .aml-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.aml-kit .sig-yard .aml-track,.aml-kit .sig-yard .aml-track.has-plays{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"art art" "title time" "who plays" "tags tags" "tools tools";gap:6px 8px;height:auto;min-height:0;align-items:start;padding:12px;position:relative;border:1px solid var(--aml-line);border-top:4px solid var(--aml-line);border-radius:0;background:var(--aml-panel);overflow:visible;min-width:0}
+.aml-kit .sig-yard .aml-track:hover{border-top-color:var(--aml-accent);background:var(--aml-panel-2)}
+.aml-kit .sig-yard .aml-track.is-playing{border:2px solid var(--aml-accent);border-top-width:7px;background:color-mix(in srgb,var(--aml-accent) 9%,var(--aml-panel))}
+.aml-kit .sig-yard .aml-play{width:min(100%,112px);height:auto;aspect-ratio:1;min-width:44px;min-height:44px;border-radius:50%;justify-self:center;border:3px solid var(--aml-bg);box-shadow:0 0 0 2px var(--aml-line);margin:4px 0 8px}
+.aml-kit .sig-yard .aml-play::before,.aml-kit .sig-yard .aml-play::after{opacity:1}
+.aml-kit .sig-yard .aml-track.is-playing .aml-play{box-shadow:0 0 0 3px var(--aml-accent)}
+.aml-kit .sig-yard .aml-track-main{display:contents;padding:0}
+.aml-kit .sig-yard .aml-track-title{font:800 17px/1.35 var(--sig-head);margin:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;min-width:0}
+.aml-kit .sig-yard .aml-track-artist{margin:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;font-size:13px}
+.aml-kit .sig-yard .aml-genres{margin:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.45;min-width:0}
+.sig-yard .aml-genres::before{content:none}
+.aml-kit .sig-yard .aml-track-time,.aml-kit .sig-yard .aml-track>.aml-plays{font:500 12px/1.5 var(--sig-mono);margin:0;min-width:0;justify-self:end;align-self:start}
+.aml-kit .sig-yard .aml-track-tools{margin:0;display:flex;flex-wrap:wrap;gap:0;justify-content:flex-end;max-width:100%;min-width:0;border-top:1px solid var(--aml-line);padding-top:4px}
+.sig-yard .aml-track-tools .aml-tool{width:44px;height:44px;min-width:44px;border-radius:2px;opacity:1}
+.sig-yard .aml-track-tools .aml-like{width:auto;min-width:44px;justify-content:center;padding:0 4px}
+.sig-yard .aml-load-more{min-height:44px}
+.aml-kit .sig-yard .aml-albums.aml-albums,.aml-kit .sig-yard .aml-view-home-albums .aml-albums.aml-albums{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),200px));gap:14px;overflow:visible;scroll-snap-type:none}
+.aml-kit .sig-yard .aml-album{max-width:200px;min-width:0;border-bottom:3px solid var(--aml-line);padding-bottom:8px}
+.aml-kit .sig-yard .aml-album-cover{max-width:200px;border-radius:0;box-shadow:none}
+.aml-kit .sig-yard .aml-album-title,.aml-kit .sig-yard .aml-album-artist{white-space:normal;overflow-wrap:anywhere}
+.sig-yard .aml-album-info,.sig-yard .aml-song-info{min-width:0}
+.sig-yard .aml-song-art{max-width:200px;height:auto;aspect-ratio:1;border-radius:0}
+.sig-yard .aml-song-actions,.sig-yard .aml-gb-pager{flex-wrap:wrap}
+.sig-yard .aml-gb-submit,.sig-yard .aml-gb-num,.sig-yard .aml-gb-arrow{min-height:44px;min-width:44px;border-radius:2px}
+.aml-kit .sig-yard .aml-gb-form,.aml-kit .sig-yard .aml-gb-post{border-radius:0;border:1px solid var(--aml-line)}
+.sig-yard .aml-gb-body{overflow-wrap:anywhere}
+.sig-yard .aml-view-links .aml-social{min-height:44px;border-radius:2px;overflow-wrap:anywhere}
+.sig-yard .aml-content :where(article,section,form,fieldset){min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+.sig-yard .aml-content :where(article) :where(p,li,blockquote){white-space:pre-wrap;overflow-wrap:anywhere}
+.sig-yard .aml-content :where(form) :where(input:not([type]),input[type="text"],input[type="email"],input[type="password"],input[type="url"],input[type="search"],textarea,select){min-width:0;max-width:100%;min-height:44px;box-sizing:border-box;font-size:16px;color:var(--aml-text);background:var(--aml-bg);border:1px solid var(--aml-line);border-radius:2px}
+.sig-yard .aml-content :where(form) textarea{width:100%;min-height:120px;resize:vertical}
+.sig-yard .aml-content :where(form) :where(button,input[type="submit"]){min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sig-yard .aml-content :where(article) a{color:var(--aml-accent);overflow-wrap:anywhere}
+.sig-yard .aml-content :where(table){width:100%;table-layout:fixed;border-collapse:collapse}
+.sig-yard .aml-content :where(th,td){padding:8px 4px;border-bottom:1px solid var(--aml-line);text-align:start;overflow-wrap:anywhere}
+.sig-yard .aml-content :where(article) :where(img,video){max-width:100%;height:auto}
+.sig-foot{grid-area:foot;min-width:0;border-top:4px solid var(--aml-accent)}
+.aml-kit .sig-yard .aml-footer{padding:12px 0;color:var(--aml-footer-color);opacity:1}
+.sig-yard .aml-footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.sig-yard :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--aml-accent);outline-offset:2px}
+html:lang(ko) .sig-yard,html:lang(ja) .sig-yard,html:lang(ko) .sig-yard .aml-track-title,html:lang(ja) .sig-yard .aml-track-title{line-height:1.6}
+@media(max-width:900px){
+ .sig-yard{grid-template-columns:minmax(0,1fr);grid-template-areas:"poster" "nav" "main" "foot";grid-template-rows:auto;gap:16px}
+ .aml-kit .sig-poster .aml-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pic name" "pic meta" "desc desc" "soc soc" "act act";gap:10px 18px}
+ .aml-kit .sig-poster .aml-profile{width:min(70%,170px);margin:24px 0}
+ .aml-kit .sig-poster .aml-hero-name{font-size:clamp(28px,6vw,56px);align-self:end}
+ .sig-poster .aml-hero-actions .aml-btn{max-width:none}
+}
+@media(max-width:600px){
+ .aml-kit .sig-poster .aml-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "name" "meta" "desc" "soc" "act";gap:8px}
+ .aml-kit .sig-poster .aml-profile{width:min(55%,150px)}
+ .aml-kit .sig-poster .aml-hero-name{font-size:clamp(34px,10vw,50px)}
+ .sig-yard .aml-menu{gap:2px 12px}
+ .aml-kit .sig-yard .aml-menu-item{font-size:13px}
+ .aml-kit .sig-yard .aml-list{gap:8px}
+ .aml-kit .sig-yard .aml-track,.aml-kit .sig-yard .aml-track.has-plays{padding:8px;gap:5px;grid-template-areas:"art art" "title title" "who who" "time plays" "tags tags" "tools tools"}
+ .aml-kit .sig-yard .aml-play{width:min(100%,84px)}
+ .aml-kit .sig-yard .aml-track-title{font-size:16px}
+ .aml-kit .sig-yard .aml-track-time{justify-self:start}
+ .aml-kit .sig-yard .aml-albums.aml-albums,.aml-kit .sig-yard .aml-view-home-albums .aml-albums.aml-albums{grid-template-columns:repeat(2,minmax(0,200px));gap:10px}
+}
+@media(max-width:369px){.aml-kit .sig-yard .aml-list{grid-template-columns:minmax(0,1fr)}.sig-yard .aml-bar{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sig-yard *,.sig-yard *::before,.sig-yard *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="aml-kit">
+<div class="sig-yard">
+ <aside class="sig-poster">{{banner}}{{hero}}</aside>
+ <div class="aml-bar">{{menu}}{{lang_select}}</div>
+ <div class="sig-main">{{ad_top}}{{content}}</div>
+ <div class="sig-foot">{{footer}}</div>
+</div>
+{{player}}
+</body>
+</html>

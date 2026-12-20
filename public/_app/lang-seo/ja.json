@@ -21,5 +21,9 @@
   "desc.albums": "{artist}のアルバム。{site}で聴けます。",
   "nf.title": "ページが見つかりません",
   "nf.text": "このページはないか、削除されました。",
-  "nf.home": "ホームへ"
+  "nf.home": "ホームへ",
+  "chips.label": "ジャンル",
+  "chips.all": "すべて",
+  "chips.sub_all": "{genre}すべて",
+  "nav.singles": "シングル"
 }

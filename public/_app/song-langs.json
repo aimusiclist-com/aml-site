@@ -44,5 +44,17 @@
 {"code": "mn", "name": "Монгол"},
 {"code": "kk", "name": "Қазақ тілі"},
 {"code": "zxx", "name": null},
-{"code": "mis", "name": null}
+{"code": "mis", "name": null},
+{"code": "kn", "name": "ಕನ್ನಡ"},
+{"code": "ml", "name": "മലയാളം"},
+{"code": "gu", "name": "ગુજરાતી"},
+{"code": "bg", "name": "Български"},
+{"code": "sr", "name": "Српски"},
+{"code": "hr", "name": "Hrvatski"},
+{"code": "sk", "name": "Slovenčina"},
+{"code": "ca", "name": "Català"},
+{"code": "uz", "name": "Oʻzbekcha"},
+{"code": "az", "name": "Azərbaycanca"},
+{"code": "ne", "name": "नेपाली"},
+{"code": "si", "name": "සිංහල"}
 ]}

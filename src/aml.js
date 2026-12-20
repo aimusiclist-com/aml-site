@@ -6,7 +6,7 @@
 //   status: none(아직) · pending(연결 중) · ok(연결됨) · fail(실패, 10분 뒤 재시도) · stopped(재시도 안 함)
 // 환경변수 AML_SITE_ID + AML_SITE_SECRET 이 둘 다 있으면 그것을 우선 쓴다(1단계 방식으로 설치한 사이트 호환).
 // -----------------------------------------------------------------------------
-import { KEY, apiBase, fail, getJson, hmacHex, nowIso, randomHex, sleep, PAGE_GEN } from './common.js';
+import { KEY, apiBase, fail, getJson, hmacHex, nowIso, randomHex, sleep, PAGE_GEN, siteBox } from './common.js';
 
 const RETRY_MS = 10 * 60 * 1000;   // 실패하면 10분 뒤
 const MAX_TRIES_PER_DAY = 20;       // 하루 20회까지
@@ -14,17 +14,17 @@ const MEMO_MS = 30 * 1000;
 // 다시 시도해도 소용없는 오류 → 재시도 멈춤 (관리 화면의 "다시 연결"로만 재시도)
 const PERMANENT = new Set(['err.site.suspended', 'err.site.url_invalid']);
 
-let memo = null; // { at, data, etag }
+const MB = (env) => siteBox(env, 'aml', () => ({ memo: null, inflight: null })); // memo = { at, data, etag } · inflight — 사이트마다 (MS-1)
 
 export async function loadAml(env, fresh) {
-  if (!fresh && memo && Date.now() - memo.at < MEMO_MS) return memo;
+  if (!fresh && MB(env).memo && Date.now() - MB(env).memo.at < MEMO_MS) return MB(env).memo;
   const { data, etag } = await getJson(env, KEY.aml);
-  memo = { at: Date.now(), data: data && data.site_secret ? data : null, etag };
-  return memo;
+  MB(env).memo = { at: Date.now(), data: data && data.site_secret ? data : null, etag };
+  return MB(env).memo;
 }
 async function saveAml(env, data) {
   const res = await env.BUCKET.put(KEY.aml, JSON.stringify(data), { httpMetadata: { contentType: 'application/json' } });
-  memo = { at: Date.now(), data, etag: res.etag };
+  MB(env).memo = { at: Date.now(), data, etag: res.etag };
 }
 // 3-6: 일부 값만 바꿔 저장 (내 도메인 등)
 export async function updateAml(env, patch) {
@@ -54,7 +54,7 @@ export async function ensureAml(env, origin) {
   // 동시에 두 요청이 만들지 않도록 "없을 때만 쓰기"
   const res = await env.BUCKET.put(KEY.aml, JSON.stringify(fresh), { httpMetadata: { contentType: 'application/json' }, onlyIf: { etagDoesNotMatch: '*' } }).catch(() => null);
   if (!res) return (await loadAml(env, true)).data || fresh;
-  memo = { at: Date.now(), data: fresh, etag: res.etag };
+  MB(env).memo = { at: Date.now(), data: fresh, etag: res.etag };
   return fresh;
 }
 
@@ -75,12 +75,99 @@ export function statusOf(env, aml) {
     next_try_at: aml.status === 'fail' ? aml.next_try_at || null : null, last_try_at: aml.last_try_at || null,
   };
 }
+// ── (SEO-1) {아이디}.aimusiclist.com — 검색·공유에 쓰는 대표 주소 ──────────────────
+// aml.sub = { host:'indieply.aimusiclist.com'|'', live:true|false, at } — aimusiclist 의 GET /sites/{id}/handle 로만 정한다
+// (Bearer site_secret → 우리사이트가 직접 알려 준 값만 믿는다. 중계가 붙이는 X-Forwarded-Host 는 "다시 물어볼 때"를 알리는 신호로만 쓴다)
+const SUB_HOST_RE = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+export const SUB_RECHECK_MS = 60 * 60 * 1000;   // 중계 주소가 저장한 것과 다르면 1시간에 1번까지만 다시 묻는다
+const trimO = (s) => String(s || '').replace(/\/+$/, '');
+const hostOf = (o) => { try { return new URL(o).hostname.toLowerCase(); } catch { return ''; } };
+// 플랫폼 주소(내 도메인이 아님) = workers.dev (로컬 시험: AML_DEV_OLD_HOST)
+export function isPlatformOrigin(env, o) {
+  const h = hostOf(o);
+  if (!h) return false;
+  if (/\.workers\.dev$/i.test(h)) return true;
+  try { return !!env.AML_DEV_OLD_HOST && new URL(o).host === env.AML_DEV_OLD_HOST; } catch { return false; }
+}
+// 쓸 수 있는 {아이디}.aimusiclist.com 주소 (없으면 '')
+export function subOrigin(aml) {
+  const s = aml && aml.sub;
+  return s && s.live === true && typeof s.host === 'string' && SUB_HOST_RE.test(s.host) ? 'https://' + s.host : '';
+}
+// 검색(canonical·og·JSON-LD·sitemap·robots)에 쓰는 대표 주소:
+//   내 도메인 → {아이디}.aimusiclist.com → 공식 주소(workers.dev, 여러 사이트면 /s/{이름}) → 요청 주소
+//   catalog 의 site.url·음원 주소는 이것과 상관없이 공식 주소 그대로(originOf).
+export function publicOrigin(env, aml, fallback) {
+  const o = trimO(env.SITE_URL || (aml && aml.origin) || fallback);
+  if (!isPlatformOrigin(env, o)) return o;
+  const own = trimO(aml && aml.origin);
+  if (own && !isPlatformOrigin(env, own)) return own;   // 내 도메인
+  return subOrigin(aml) || o;
+}
+// aimusiclist 의 handle 응답 { handle, url, live } → aml.sub 저장. 결과 { changed, aml } (주소가 바뀌었으면 페이지를 다시 만든다)
+export async function saveSub(env, j) {
+  let host = '';
+  try {
+    const u = new URL(String((j && j.url) || ''));
+    if ((u.protocol === 'https:' || apiBase(env).startsWith('http://')) && (u.pathname === '/' || u.pathname === '') && !u.search) host = u.hostname.toLowerCase();
+  } catch { host = ''; }
+  if (host && !SUB_HOST_RE.test(host)) host = '';
+  const { data } = await loadAml(env, true);
+  if (!data) return { changed: false, aml: null };
+  const prev = subOrigin(data);
+  data.sub = { host, live: !!host && j.live === true, at: nowIso() };
+  await saveAml(env, data);
+  const changed = prev !== subOrigin(data);
+  if (changed) { try { await env.BUCKET.delete(KEY.page); } catch {} PAGE_GEN.n++; }
+  return { changed, aml: data };
+}
+// aimusiclist 에 이 사이트의 아이디 주소를 묻는다 (등록 전이면 하지 않음). 실패하면 null (저장한 값 그대로)
+export async function refreshSub(env) {
+  const { data } = await loadAml(env, true);
+  const eff = effective(env, data);
+  if (!data || !eff.site_id || !eff.secret) return null;
+  // (CH-SUB, 형 11-20) 새 채널을 만들 때 고른 주소(예: wind → wind.aimusiclist.com)를 등록되자마자 aimusiclist 에 넣는다.
+  //   한 번만: 성공하든(그 주소) 이미 누가 가져갔든(무작위 주소 그대로 + 이유를 남김) want_handle 은 지운다. 연결이 안 되면 다음에 다시.
+  if (data.want_handle) {
+    const want = String(data.want_handle);
+    try {
+      const r = await fetch(apiBase(env) + '/sites/' + encodeURIComponent(eff.site_id) + '/handle', {
+        method: 'POST', body: JSON.stringify({ handle: want }),
+        headers: { authorization: 'Bearer ' + eff.secret, accept: 'application/json', 'content-type': 'application/json' }, signal: AbortSignal.timeout(10000),
+      });
+      const jj = await r.json().catch(() => null);
+      if (r.status < 500) {
+        delete data.want_handle;
+        if (!r.ok || !jj || jj.ok === false) data.want_handle_err = { handle: want, code: (jj && jj.error && jj.error.code) || 'err.aml.http', at: nowIso() };
+        await saveAml(env, data);
+        if (r.ok && jj && jj.ok !== false && jj.url) return saveSub(env, jj);
+      }
+    } catch { /* 연결 안 됨 → 다음 회차에 다시 */ }
+  }
+  let j = null;
+  try {
+    const r = await fetch(apiBase(env) + '/sites/' + encodeURIComponent(eff.site_id) + '/handle', {
+      headers: { authorization: 'Bearer ' + eff.secret, accept: 'application/json' }, signal: AbortSignal.timeout(10000),
+    });
+    if (!r.ok) return null;
+    j = await r.json();
+  } catch { return null; }
+  if (!j || j.ok === false) return null;
+  return saveSub(env, j);
+}
+// 지금 다시 물어볼 때인가 (저장한 시각 기준)
+export function subStale(aml, ms) {
+  const at = Date.parse((aml && aml.sub && aml.sub.at) || '');
+  return !(at > 0) || Date.now() - at > ms;
+}
+
 // 3-6: 내 도메인 상태 (관리 화면 "내 도메인" 탭)
 // 3-7: worker = 실제 Worker 이름 (workers.dev 주소 "이름.계정.workers.dev"의 첫 부분). 모르면 null → 화면은 "내 Worker(사이트 이름)"
 export function domainOf(env, aml, requestOrigin) {
   const origin = String(env.SITE_URL || (aml && aml.origin) || requestOrigin).replace(/\/+$/, '');
   return {
-    origin, domain: (aml && aml.domain) || null, domain_at: (aml && aml.domain_at) || null,
+    origin, public: publicOrigin(env, aml, requestOrigin),   // (SEO-1) 검색에 쓰는 주소 (관리 화면 Search Console 안내)
+    domain: (aml && aml.domain) || null, domain_at: (aml && aml.domain_at) || null,
     from_env: !!env.SITE_URL, workers_dev: /\.workers\.dev$/i.test(new URL(origin).hostname),
     worker: workerName(origin, aml && aml.domain_from, requestOrigin),
   };
@@ -126,7 +213,6 @@ export async function registerDue(env) {
   const next = Date.parse((h.customMetadata && h.customMetadata.next) || '') || 0;
   return next <= Date.now();
 }
-let inflight = null;
 const today = () => new Date().toISOString().slice(0, 10); // UTC 날짜
 
 // 등록이 필요한지 (아직 site_id가 없고, 지금 시도해도 되는지)
@@ -144,8 +230,8 @@ export function needsRegister(env, aml, force) {
 // info: { origin, name, artist_name, contact_email, default_lang }
 // 결과: { ok:true, site_id } 또는 { ok:false, error }
 export function register(env, info, force) {
-  if (!inflight) inflight = doRegister(env, info, force).finally(() => { inflight = null; });
-  return inflight;
+  if (!MB(env).inflight) MB(env).inflight = doRegister(env, info, force).finally(() => { MB(env).inflight = null; });
+  return MB(env).inflight;
 }
 
 async function doRegister(env, info, force) {
@@ -258,4 +344,34 @@ export async function retryPendingPing(env) {
   if (Date.now() - pending.uploaded.getTime() < 40 * 1000) return; // 아직 이르면 다음 분에
   await env.BUCKET.delete(KEY.ping); // 재시도는 1번만 (그 뒤는 우리사이트 6시간 정기 가져가기)
   await sendPing(env);
+}
+
+// ── (UPLOAD-VERIFY, 형 11-26) 곡 올리기 전 「채널 주인 aimusiclist 계정이 이메일 인증을 했나」 ──────────────────
+// 가입·채널 만들기·듣기는 인증 없이 다 된다. 곡 파일을 처음 올릴 때만 묻고, 한 번 인증되면 meta/owner_ok 를 남겨 다시 묻지 않는다.
+// 계정 하나만 인증하면 그 계정의 모든 채널이 된다(우리사이트가 채널마다 같은 계정을 찾아 답함).
+// 막지 않는 경우: 등록 전 · 주인 계정이 없는 예전 설치(member:false) · 우리사이트가 예전 판(404) · 연결 실패 — 아티스트 일을 멈추지 않는다.
+const OWNER_OK = 'meta/owner_ok';
+export async function ownerVerify(env, send) {
+  if (!send && await env.BUCKET.head(OWNER_OK)) return { ok: true };
+  const { data } = await loadAml(env);
+  const eff = effective(env, data);
+  if (!eff.site_id || !eff.secret) return { ok: true };
+  let j = null;
+  try {
+    const res = await fetch(apiBase(env) + '/sites/' + encodeURIComponent(eff.site_id) + '/owner-verify', {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + eff.secret, 'content-type': 'application/json' },
+      body: JSON.stringify(send ? { send: true } : {}),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return { ok: true };
+    j = await res.json();
+  } catch { return { ok: true }; }
+  if (!j || j.member === false) return { ok: true };
+  if (j.verified) { await env.BUCKET.put(OWNER_OK, nowIso()); return { ok: true }; }
+  return { ok: false, need: true, email: typeof j.email === 'string' ? j.email : '', sent: typeof j.sent === 'boolean' ? j.sent : undefined };
+}
+export async function requireOwnerVerified(env) {
+  const r = await ownerVerify(env, false);
+  if (!r.ok) fail(403, 'err.upload.verify_required');
 }

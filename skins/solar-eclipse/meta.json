@@ -1,7 +1,7 @@
 {
   "schema": "skin-1",
   "id": "solar-eclipse",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "spec": "1.5",
   "name": {
     "en": "Solar Eclipse",
@@ -14,7 +14,12 @@
     "ja": "チャコールと琥珀色が一曲ごとに映画のような余白を生むスキン。"
   },
   "mode": "dark",
-  "tags": ["dark", "cinematic", "amber", "soundtrack"],
+  "tags": [
+    "dark",
+    "cinematic",
+    "amber",
+    "soundtrack"
+  ],
   "author": "aimusiclist",
   "license": "CC0-1.0"
 }

@@ -1,0 +1,85 @@
+{
+  "_app": "(ADS-4 11-20) 앱(안드로이드)·AIMusicList Player(PC)에 나가는 광고는 [광고] → 「📱 앱 광고」 칸에서 따로 넣는다 (site.app_promos, 5개). 아마존 링크는 막음(승인받은 앱만 허용) — src/promos.js APP_BLOCK_HOSTS. 쿠팡 링크는 대가성 문구가 있어야 한다.",
+  "_": "광고 [광고] 메뉴의 나라별 제휴 프로그램 (형 11-19 조사). id 는 서버 PROMO_PROGS 와 같아야 한다. kind: link = 링크+배너 그림, coupang = 쿠팡 다이나믹 배너(ID+트래킹코드) 또는 링크. disc = 그 나라 말로 된 기본 고지 문구(방문자에게 그대로 보임, 바꿀 수 있음).",
+  "groups": [
+    { "id": "en", "region": "US", "progs": [
+      { "id": "amazon_us", "name": "Amazon Associates (US)", "url": "https://affiliate-program.amazon.com", "kind": "link", "disc": "As an Amazon Associate I earn from qualifying purchases." },
+      { "id": "amazon_uk", "name": "Amazon Associates (UK)", "url": "https://affiliate-program.amazon.co.uk", "kind": "link", "disc": "As an Amazon Associate I earn from qualifying purchases." },
+      { "id": "awin", "name": "Awin", "url": "https://www.awin.com", "kind": "link", "disc": "Ad · Affiliate link: I may earn a commission if you buy through it." },
+      { "id": "cj", "name": "CJ Affiliate", "url": "https://www.cj.com", "kind": "link", "disc": "Ad · Affiliate link: I may earn a commission if you buy through it." },
+      { "id": "impact", "name": "impact.com", "url": "https://impact.com", "kind": "link", "disc": "Ad · Affiliate link: I may earn a commission if you buy through it." }
+    ]},
+    { "id": "es", "region": "ES", "progs": [
+      { "id": "amazon_es", "name": "Afiliados de Amazon (España)", "url": "https://afiliados.amazon.es", "kind": "link", "disc": "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables." },
+      { "id": "amazon_mx", "name": "Afiliados de Amazon (México)", "url": "https://afiliados.amazon.com.mx", "kind": "link", "disc": "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables." },
+      { "id": "mercadolibre", "name": "Mercado Libre Afiliados", "url": "https://www.mercadolibre.com.mx/l/afiliados", "kind": "link", "disc": "Publicidad · Enlace de afiliado: puedo recibir una comisión si compras a través de él." }
+    ]},
+    { "id": "br", "region": "BR", "progs": [
+      { "id": "amazon_br", "name": "Associados Amazon (Brasil)", "url": "https://associados.amazon.com.br", "kind": "link", "disc": "Como Associado da Amazon, ganho com compras qualificadas." },
+      { "id": "mercadolivre", "name": "Mercado Livre Afiliados", "url": "https://www.mercadolivre.com.br/l/afiliados-home", "kind": "link", "disc": "Publicidade · Link de afiliado: posso receber comissão se você comprar por ele." },
+      { "id": "shopee_br", "name": "Shopee Afiliados", "url": "https://affiliate.shopee.com.br", "kind": "link", "disc": "Publicidade · Link de afiliado: posso receber comissão se você comprar por ele." }
+    ]},
+    { "id": "de", "region": "DE", "progs": [
+      { "id": "amazon_de", "name": "Amazon PartnerNet (Deutschland)", "url": "https://partnernet.amazon.de", "kind": "link", "disc": "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen." },
+      { "id": "awin_de", "name": "Awin (Deutschland)", "url": "https://www.awin.com/de", "kind": "link", "disc": "Werbung · Affiliate-Link: Bei einem Kauf über diesen Link erhalte ich eventuell eine Provision." }
+    ]},
+    { "id": "fr", "region": "FR", "progs": [
+      { "id": "amazon_fr", "name": "Partenaires Amazon (France)", "url": "https://partenaires.amazon.fr", "kind": "link", "disc": "En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises." },
+      { "id": "awin_fr", "name": "Awin (France)", "url": "https://www.awin.com/fr", "kind": "link", "disc": "Publicité · Lien affilié : je peux toucher une commission si vous achetez via ce lien." }
+    ]},
+    { "id": "id", "region": "ID", "progs": [
+      { "id": "shopee_id", "name": "Shopee Affiliate (Indonesia)", "url": "https://affiliate.shopee.co.id", "kind": "link", "disc": "Iklan · Tautan afiliasi: saya bisa mendapat komisi jika Anda membeli melalui tautan ini." },
+      { "id": "involve_id", "name": "Involve Asia (Lazada dll.)", "url": "https://involve.asia", "kind": "link", "disc": "Iklan · Tautan afiliasi: saya bisa mendapat komisi jika Anda membeli melalui tautan ini." },
+      { "id": "accesstrade_id", "name": "ACCESSTRADE Indonesia", "url": "https://accesstrade.co.id", "kind": "link", "disc": "Iklan · Tautan afiliasi: saya bisa mendapat komisi jika Anda membeli melalui tautan ini." }
+    ]},
+    { "id": "in", "region": "IN", "progs": [
+      { "id": "amazon_in", "name": "Amazon Associates (India)", "url": "https://affiliate-program.amazon.in", "kind": "link", "disc": "As an Amazon Associate I earn from qualifying purchases." },
+      { "id": "flipkart", "name": "Flipkart Affiliate", "url": "https://affiliate.flipkart.com", "kind": "link", "disc": "Ad · Affiliate link: I may earn a commission if you buy through it." },
+      { "id": "cuelinks", "name": "Cuelinks", "url": "https://www.cuelinks.com", "kind": "link", "disc": "Ad · Affiliate link: I may earn a commission if you buy through it." },
+      { "id": "earnkaro", "name": "EarnKaro", "url": "https://earnkaro.com", "kind": "link", "disc": "Ad · Affiliate link: I may earn a commission if you buy through it." }
+    ]},
+    { "id": "it", "region": "IT", "progs": [
+      { "id": "amazon_it", "name": "Programma Affiliazione Amazon (Italia)", "url": "https://programma-affiliazione.amazon.it", "kind": "link", "disc": "In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei." },
+      { "id": "awin_it", "name": "Awin (Italia)", "url": "https://www.awin.com/it", "kind": "link", "disc": "Pubblicità · Link di affiliazione: potrei ricevere una commissione se acquisti tramite questo link." }
+    ]},
+    { "id": "jp", "region": "JP", "progs": [
+      { "id": "amazon_jp", "name": "Amazonアソシエイト", "url": "https://affiliate.amazon.co.jp", "kind": "link", "disc": "Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。" },
+      { "id": "rakuten_jp", "name": "楽天アフィリエイト", "url": "https://affiliate.rakuten.co.jp", "kind": "link", "disc": "広告・PR：このバナーは楽天アフィリエイトのリンクです。" },
+      { "id": "a8", "name": "A8.net", "url": "https://www.a8.net", "kind": "link", "disc": "広告・PR：このバナーはアフィリエイト広告です。" },
+      { "id": "moshimo", "name": "もしもアフィリエイト", "url": "https://af.moshimo.com", "kind": "link", "disc": "広告・PR：このバナーはアフィリエイト広告です。" },
+      { "id": "valuecommerce", "name": "バリューコマース", "url": "https://www.valuecommerce.ne.jp", "kind": "link", "disc": "広告・PR：このバナーはアフィリエイト広告です。" }
+    ]},
+    { "id": "kr", "region": "KR", "progs": [
+      { "id": "coupang", "name": "쿠팡 파트너스 (Coupang Partners)", "url": "https://partners.coupang.com", "kind": "coupang",
+        "disc": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+      { "id": "naver_sc", "name": "네이버 쇼핑 커넥트 (네이버 브랜드 커넥트)", "url": "https://brandconnect.naver.com", "kind": "link",
+        "disc": "이 광고는 네이버 쇼핑 커넥트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받을 수 있습니다." }
+    ]},
+    { "id": "ru", "region": "RU", "progs": [
+      { "id": "ozon", "name": "Ozon (партнёрская программа)", "url": "https://www.ozon.ru", "kind": "link", "disc": "Реклама. Рекламодатель: … erid: …" },
+      { "id": "yandex_market", "name": "Яндекс Маркет (партнёрская программа)", "url": "https://yandex.ru/support/market-distr/partner.html", "kind": "link", "disc": "Реклама. Рекламодатель: … erid: …" },
+      { "id": "admitad", "name": "Admitad", "url": "https://www.admitad.com", "kind": "link", "disc": "Реклама. Рекламодатель: … erid: …" }
+    ]},
+    { "id": "th", "region": "TH", "progs": [
+      { "id": "shopee_th", "name": "Shopee Affiliate (ประเทศไทย)", "url": "https://affiliate.shopee.co.th", "kind": "link", "disc": "โฆษณา · ลิงก์พันธมิตร: ฉันอาจได้รับค่าคอมมิชชันหากคุณซื้อผ่านลิงก์นี้" },
+      { "id": "involve_th", "name": "Involve Asia (Lazada ฯลฯ)", "url": "https://involve.asia", "kind": "link", "disc": "โฆษณา · ลิงก์พันธมิตร: ฉันอาจได้รับค่าคอมมิชชันหากคุณซื้อผ่านลิงก์นี้" },
+      { "id": "accesstrade_th", "name": "ACCESSTRADE Thailand", "url": "https://accesstrade.in.th", "kind": "link", "disc": "โฆษณา · ลิงก์พันธมิตร: ฉันอาจได้รับค่าคอมมิชชันหากคุณซื้อผ่านลิงก์นี้" }
+    ]},
+    { "id": "tr", "region": "TR", "progs": [
+      { "id": "amazon_tr", "name": "Amazon Gelir Ortaklığı (Türkiye)", "url": "https://www.amazon.com.tr", "kind": "link", "disc": "Bir Amazon Gelir Ortağı olarak uygun alışverişlerden kazanç sağlıyorum." },
+      { "id": "admitad_tr", "name": "Admitad (Trendyol, Hepsiburada…)", "url": "https://www.admitad.com", "kind": "link", "disc": "Reklam · Ortaklık bağlantısı: Bu bağlantıdan alışveriş yaparsanız komisyon kazanabilirim." }
+    ]},
+    { "id": "tw", "region": "TW", "progs": [
+      { "id": "shopee_tw", "name": "蝦皮分潤計畫 (Shopee Affiliate)", "url": "https://affiliate.shopee.tw", "kind": "link", "disc": "廣告：本站透過此連結購物可能獲得分潤。" },
+      { "id": "ichannels", "name": "通路王 iChannels", "url": "https://www.ichannels.com.tw", "kind": "link", "disc": "廣告：本站透過此連結購物可能獲得分潤。" }
+    ]},
+    { "id": "vi", "region": "VN", "progs": [
+      { "id": "shopee_vn", "name": "Shopee Affiliate (Việt Nam)", "url": "https://affiliate.shopee.vn", "kind": "link", "disc": "Quảng cáo · Liên kết tiếp thị: tôi có thể nhận hoa hồng nếu bạn mua qua liên kết này." },
+      { "id": "accesstrade_vn", "name": "ACCESSTRADE Việt Nam", "url": "https://accesstrade.vn", "kind": "link", "disc": "Quảng cáo · Liên kết tiếp thị: tôi có thể nhận hoa hồng nếu bạn mua qua liên kết này." },
+      { "id": "involve_vn", "name": "Involve Asia (Lazada…)", "url": "https://involve.asia", "kind": "link", "disc": "Quảng cáo · Liên kết tiếp thị: tôi có thể nhận hoa hồng nếu bạn mua qua liên kết này." }
+    ]},
+    { "id": "other", "region": "", "progs": [
+      { "id": "custom", "name": "", "url": "", "kind": "link", "disc": "" }
+    ]}
+  ]
+}

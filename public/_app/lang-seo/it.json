@@ -22,5 +22,9 @@
   "desc.albums": "Gli album di {artist}. Ascoltali su {site}.",
   "nf.title": "Pagina non trovata",
   "nf.text": "Questa pagina non esiste o è stata rimossa.",
-  "nf.home": "Vai alla pagina iniziale"
+  "nf.home": "Vai alla pagina iniziale",
+  "chips.label": "Generi",
+  "chips.all": "Tutti",
+  "chips.sub_all": "Tutto {genre}",
+  "nav.singles": "Singoli"
 }

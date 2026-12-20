@@ -1,0 +1,25 @@
+{
+  "schema": "skin-1",
+  "id": "score-folio",
+  "version": "1.0.0",
+  "spec": "1.5",
+  "name": {
+    "en": "Score Folio",
+    "ko": "스코어 폴리오",
+    "ja": "スコア・フォリオ"
+  },
+  "description": {
+    "en": "A composer's bound score, with each track numbered like a measure.",
+    "ko": "한 곡씩 마디 번호를 붙인 작곡가의 악보 원고집.",
+    "ja": "一曲ずつ小節番号を振った、作曲家の楽譜原稿集。"
+  },
+  "mode": "light",
+  "tags": [
+    "classical",
+    "score",
+    "editorial",
+    "acoustic"
+  ],
+  "author": "aimusiclist",
+  "license": "CC0-1.0"
+}

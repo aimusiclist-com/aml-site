@@ -22,5 +22,9 @@
   "desc.albums": "Album dari {artist}. Dengarkan di {site}.",
   "nf.title": "Halaman tidak ditemukan",
   "nf.text": "Halaman ini tidak ada atau sudah dihapus.",
-  "nf.home": "Kembali ke beranda"
+  "nf.home": "Kembali ke beranda",
+  "chips.label": "Genre",
+  "chips.all": "Semua",
+  "chips.sub_all": "Semua {genre}",
+  "nav.singles": "Single"
 }

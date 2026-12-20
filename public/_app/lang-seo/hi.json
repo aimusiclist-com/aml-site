@@ -22,5 +22,9 @@
   "desc.albums": "{artist} के एल्बम। {site} पर सुनें।",
   "nf.title": "पेज नहीं मिला",
   "nf.text": "यह पेज मौजूद नहीं है या हटा दिया गया है।",
-  "nf.home": "होम पेज पर जाएँ"
+  "nf.home": "होम पेज पर जाएँ",
+  "chips.label": "शैलियाँ",
+  "chips.all": "सभी",
+  "chips.sub_all": "सभी {genre}",
+  "nav.singles": "सिंगल्स"
 }

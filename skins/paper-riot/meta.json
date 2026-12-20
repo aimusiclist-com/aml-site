@@ -1,7 +1,7 @@
 {
   "schema": "skin-1",
   "id": "paper-riot",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "spec": "1.5",
   "name": {
     "en": "Paper Riot",
@@ -14,7 +14,13 @@
     "ja": "太い文字と黒い輪郭線、赤のアクセントで仕上げたインディー音楽向けのジン風スキン。"
   },
   "mode": "light",
-  "tags": ["bold", "zine", "indie", "punk", "light"],
+  "tags": [
+    "bold",
+    "zine",
+    "indie",
+    "punk",
+    "light"
+  ],
   "author": "aimusiclist",
   "license": "CC0-1.0"
 }

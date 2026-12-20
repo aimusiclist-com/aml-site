@@ -11,9 +11,12 @@
 // -----------------------------------------------------------------------------
 import { KEY, fail, getJson, hmacHex, json, nowIso, randomHex, readJson, safeEqual, sha256Hex } from './common.js';
 import { checkToken, clearUsageMemo } from './usage.js';
+import { loadAml, effective } from './aml.js';
 
 export const PBKDF2_ITER = 20000;       // 로컬 workerd 측정: 약 3.6ms (2026-10-28). 10ms 한도 안에 여유를 둔다.
 const SESSION_DAYS = 30;
+const SHORT_HOURS = 12;     // (CH-2a) "다시 묻지 않기" 를 고르지 않은 로그인
+const PASS_MAX_S = 600;     // (CH-2a) aimusiclist 확인표 유효 시간 상한(초) — aimusiclist 는 120초로 준다
 const COOKIE = 'aml_s';
 const MAX_FAILS = 5;
 const LOCK_MS = 15 * 60 * 1000;
@@ -58,15 +61,23 @@ function cookieOf(request, name) {
   const m = (request.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
   return m ? m[1] : '';
 }
-async function makeCookie(admin) {
-  const exp = Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400;
+// (CH-2a) keep = "이 PC 에서 다시 묻지 않기" → 30일 쿠키. 고르지 않으면 브라우저를 닫으면 끝나는 쿠키(최대 12시간) — 다음에 다시 묻는다
+async function makeCookie(admin, keep = true) {
+  const exp = Math.floor(Date.now() / 1000) + (keep ? SESSION_DAYS * 86400 : SHORT_HOURS * 3600);
   const sig = await hmacHex(admin.session_key, 'sess:' + exp);
-  return `${COOKIE}=${exp}.${sig}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_DAYS * 86400}`;
+  return `${COOKIE}=${exp}.${sig}; Path=/; HttpOnly; Secure; SameSite=Strict` + (keep ? `; Max-Age=${SESSION_DAYS * 86400}` : '');
 }
 const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
+// (11-20 형) 방문자 화면 위쪽 「로그인 · 내 프로필 메뉴」 표시: 세션 쿠키는 HttpOnly 라 JS 가 못 보므로, 「로그인했을 수 있음」 표시만 따로 둔다(값 없음 — 비밀 아님).
+//   이 표시가 있을 때만 visitor.js 가 /api/auth/status 를 1번 묻는다 → 다른 방문자는 요청 0(하루 10만 요청 한도 그대로).
+const HINT = 'aml_li';
+const hintCookie = (keep) => `${HINT}=1; Path=/; Secure; SameSite=Lax` + (keep ? `; Max-Age=${SESSION_DAYS * 86400}` : '');
+const clearHint = () => `${HINT}=; Path=/; Secure; SameSite=Lax; Max-Age=0`;
+function withHint(res, keep) { res.headers.append('set-cookie', hintCookie(keep)); return res; }
 
 async function sessionValid(request, admin) {
-  const v = cookieOf(request, COOKIE);
+  // (P2, 11-18) 피씨판: 쿠키 대신 머리글 X-Aml-Session 으로 같은 서명 값을 보낸다 (브라우저가 아니라 다른 사이트가 대신 보낼 수 없음)
+  const v = cookieOf(request, COOKIE) || String(request.headers.get('x-aml-session') || '');
   const m = v.match(/^(\d{9,12})\.([a-f0-9]{64})$/);
   if (!m || !admin) return false;
   if (+m[1] < Date.now() / 1000) return false;
@@ -114,7 +125,8 @@ export async function authFetch(request, env, ctx, url, hooks) {
   if (p === '/api/setup/token-check' && M === 'POST') return setupTokenCheck(request, env);
   if (p === '/api/setup' && M === 'POST') return setup(request, env, ctx, url, hooks);
   if (p === '/api/auth/login' && M === 'POST') return login(request, env);
-  if (p === '/api/auth/logout' && M === 'POST') return json({ ok: true }, 200, { 'set-cookie': clearCookie() });
+  if (p === '/api/auth/pass' && M === 'POST') return passLogin(request, env);   // (CH-2a)
+  if (p === '/api/auth/logout' && M === 'POST') { const r = json({ ok: true }, 200, { 'set-cookie': clearCookie() }); r.headers.append('set-cookie', clearHint()); return r; }
   if (p === '/api/admin/account' && M === 'POST') return updateAccount(request, env);
   return null;
 }
@@ -126,6 +138,7 @@ async function status(request, env) {
     ok: true, admin_exists: !!data, logged_in: logged,
     legacy_token_required: !data && !!legacyToken(env),
     email: logged ? data.email : undefined,
+    multi: logged && env.AML_MULTI === '1' ? true : undefined,   // (11-20) 방문자 화면 프로필 메뉴의 「내 사이트들」
   });
 }
 
@@ -174,7 +187,7 @@ async function setup(request, env, ctx, url, hooks) {
   clearUsageMemo();
   // site_secret 만들기 + aimusiclist 자동 등록 (응답을 늦추지 않게 뒤에서)
   if (hooks && hooks.afterSetup) ctx.waitUntil(hooks.afterSetup(env, ctx, url, admin).catch((e) => console.error(e)));
-  return json({ ok: true, email }, 201, { 'set-cookie': await makeCookie(admin) });
+  return withHint(json({ ok: true, email }, 201, { 'set-cookie': await makeCookie(admin) }), true);
 }
 
 // POST /api/auth/login {email, password}
@@ -195,7 +208,37 @@ async function login(request, env) {
     fail(401, 'err.auth.wrong_login', { left: MAX_FAILS - rec.fails });
   }
   if (state.fails) await env.BUCKET.delete(key);
-  return json({ ok: true, email: data.email }, 200, { 'set-cookie': await makeCookie(data) });
+  const ck = await makeCookie(data, b.keep === undefined ? true : !!b.keep);   // (CH-2a) 옛 화면·피씨판(keep 없음)은 예전처럼 30일
+  // (P2) 피씨판(X-Aml-Client: pc)에는 같은 세션 값을 본문으로도 준다 → 피씨판이 PC 에 암호화해 두고 X-Aml-Session 으로 보냄. 비밀번호를 바꾸면 함께 무효
+  const pc = String(request.headers.get('x-aml-client') || '') === 'pc';
+  return withHint(json({ ok: true, email: data.email, ...(pc ? { session: ck.split(';')[0].split('=')[1] } : {}) }, 200, { 'set-cookie': ck }), b.keep === undefined ? true : !!b.keep);
+}
+
+// (CH-2a, 형 결정 11-18) POST /api/auth/pass {token} — 비밀번호 대신 aimusiclist 의 짧은 확인표로 관리 세션 열기
+//   피씨판 [내 채널] → [관리] 에서 "이 PC 에서 다시 묻지 않기" 를 고른 사람만. 확인표 = {payload b64url}.{HMAC(site_secret, "adminpass:"+payload)}
+//   payload {s: 이 사이트 site_id, m: 회원, e: 만료(초), n: 1번만 쓰는 값, k: 1 = 다시 묻지 않기}. site_secret 은 이 사이트와 aimusiclist 만 안다.
+//   1번만: meta/pass/{n} 을 "없을 때만" 써서 같은 확인표를 두 번 쓰지 못하게 한다.
+async function passLogin(request, env) {
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) fail(403, 'err.auth.origin');
+  const b = await readJson(request, 4096);
+  const m = String(b.token || '').match(/^([A-Za-z0-9_-]{20,800})\.([a-f0-9]{64})$/);
+  if (!m) fail(400, 'err.auth.pass_invalid');
+  const { data: admin } = await loadAdmin(env, true);
+  if (!admin) fail(409, 'err.auth.no_admin');
+  const eff = effective(env, (await loadAml(env)).data);
+  if (!eff.secret || !eff.site_id || !await safeEqual(await hmacHex(eff.secret, 'adminpass:' + m[1]), m[2])) fail(401, 'err.auth.pass_invalid');
+  let p = null;
+  try { p = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { /* 아래에서 거절 */ }
+  const now = Math.floor(Date.now() / 1000);
+  if (!p || p.s !== eff.site_id || !/^[a-f0-9]{16,64}$/.test(String(p.n || ''))) fail(401, 'err.auth.pass_invalid');
+  if (!(+p.e > now && +p.e <= now + PASS_MAX_S)) fail(401, 'err.auth.pass_expired');
+  const once = await env.BUCKET.put('meta/pass/' + p.n, '1', { onlyIf: { etagDoesNotMatch: '*' }, customMetadata: { e: String(p.e) } }).catch(() => null);
+  if (!once) fail(401, 'err.auth.pass_used');
+  const ck = await makeCookie(admin, !!p.k);
+  // (CH-2c) 피씨판(X-Aml-Client: pc)이 [내 채널]에서 관리할 때: 같은 세션 값을 본문으로도 준다(로그인과 같음) → X-Aml-Session 으로 관리 API
+  const pc = String(request.headers.get('x-aml-client') || '') === 'pc';
+  return withHint(json({ ok: true, email: admin.email, keep: !!p.k, ...(pc ? { session: ck.split(';')[0].split('=')[1] } : {}) }, 200, { 'set-cookie': ck }), !!p.k);
 }
 
 // POST /api/admin/account {current_password, email?, new_password?, cf_token?, account_id?}
@@ -242,4 +285,38 @@ export function tokenHint(tok) {
   if (typeof tok !== 'string' || tok.length < 16) return null;
   const m = tok.match(/^[A-Za-z]{2,6}_/);
   return (m ? m[0] : '') + '••••••••' + tok.slice(-6);
+}
+
+// ── (CH-SWITCH 3.66.0, 형 11-28) 아티스트 바꾸기: 같은 여러 채널 Worker 의 다른 채널로 로그인 그대로 건너가기 ──────────
+//   로그인 쿠키는 주소(호스트)마다 따로라서 wind.aimusiclist.com 에서 rain.aimusiclist.com 으로 가면 쿠키가 없다.
+//   지금 세션이 맞을 때 60초짜리 표(hop)를 만들어 → 그 주소의 /_hop?t= 가 같은 세션 쿠키(같은 만료)를 다시 놓는다. 1번만 쓰임.
+//   표 = {payload b64url}.{HMAC(session_key, "hop:"+payload)} · payload {s: 채널 이름, x: 지금 세션 만료(초), e: 표 만료(초), n: 1번만 값}
+const HOP_S = 60;
+const b64u = (s) => btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export async function hopToken(request, env, site) {
+  const admin = await requireAdmin(request, env);
+  if (!admin || !admin.session_key) fail(401, 'err.auth.required');
+  const v = cookieOf(request, COOKIE) || String(request.headers.get('x-aml-session') || '');
+  const m = v.match(/^(\d{9,12})\./);
+  const now = Math.floor(Date.now() / 1000);
+  const x = m ? +m[1] : now + SHORT_HOURS * 3600;
+  const body = b64u(JSON.stringify({ s: site, x, e: now + HOP_S, n: randomHex(12) }));
+  return body + '.' + await hmacHex(admin.session_key, 'hop:' + body);
+}
+// 표 확인 → [세션 쿠키, 힌트 쿠키] 또는 fail(401)
+export async function hopCookies(env, site, token) {
+  const mm = String(token || '').match(/^([A-Za-z0-9_-]{20,400})\.([a-f0-9]{64})$/);
+  if (!mm) fail(401, 'err.auth.pass_invalid');
+  const { data: admin } = await loadAdmin(env, true);
+  if (!admin || !admin.session_key || !await safeEqual(await hmacHex(admin.session_key, 'hop:' + mm[1]), mm[2])) fail(401, 'err.auth.pass_invalid');
+  let p = null;
+  try { p = JSON.parse(atob(mm[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { /* 아래에서 거절 */ }
+  const now = Math.floor(Date.now() / 1000);
+  if (!p || p.s !== site || !/^[a-f0-9]{24}$/.test(String(p.n || ''))) fail(401, 'err.auth.pass_invalid');
+  if (!(+p.e >= now && +p.e <= now + HOP_S) || !(+p.x > now)) fail(401, 'err.auth.pass_expired');
+  const once = await env.BUCKET.put('meta/pass/h' + p.n, '1', { onlyIf: { etagDoesNotMatch: '*' }, customMetadata: { e: String(p.e) } }).catch(() => null);
+  if (!once) fail(401, 'err.auth.pass_used');
+  const keep = +p.x - now > SHORT_HOURS * 3600;
+  const sess = `${COOKIE}=${p.x}.${await hmacHex(admin.session_key, 'sess:' + p.x)}; Path=/; HttpOnly; Secure; SameSite=Strict` + (keep ? `; Max-Age=${+p.x - now}` : '');
+  return [sess, hintCookie(keep)];
 }

@@ -1,6 +1,6 @@
 {
  "schema": "1.0",
- "generated_at": "2026-10-27T00:00:00Z",
+ "generated_at": "2026-11-16T00:00:00Z",
  "rules": {
   "max_genres": 3,
   "first_must_be_main": true
@@ -542,6 +542,46 @@
       "en": "Afrobeats",
       "ko": "아프로비츠",
       "ja": "アフロビーツ"
+     }
+    },
+    {
+     "key": "regional_mexican",
+     "names": {
+      "en": "Regional Mexican",
+      "ko": "멕시코 지역 음악",
+      "ja": "リージョナル・メキシカン"
+     }
+    },
+    {
+     "key": "sertanejo",
+     "names": {
+      "en": "Sertanejo",
+      "ko": "세르타네주",
+      "ja": "セルタネージョ"
+     }
+    },
+    {
+     "key": "funk_brasileiro",
+     "names": {
+      "en": "Brazilian Funk",
+      "ko": "브라질 펑크",
+      "ja": "ブラジリアン・ファンク"
+     }
+    },
+    {
+     "key": "schlager",
+     "names": {
+      "en": "Schlager",
+      "ko": "슐라거",
+      "ja": "シュラーガー"
+     }
+    },
+    {
+     "key": "chanson",
+     "names": {
+      "en": "Chanson",
+      "ko": "샹송",
+      "ja": "シャンソン"
      }
     }
    ]

@@ -9,6 +9,7 @@
 <style>
   /* Mono Gallery: printed type, measured white space, and unframed cover art. */
   :root {
+    --aml-viz-style: dots;
     --aml-bg: #FAFAFA;
     --aml-panel: #F1F1F1;
     --aml-panel-2: #E7E7E7;
@@ -46,12 +47,12 @@
     background: var(--aml-bg);
   }
   .aml-kit .aml-hero-in {
-    grid-template-columns: 72px minmax(0, 1fr) minmax(0, 228px);
+    grid-template-columns: 160px minmax(0, 1fr) minmax(0, 228px);
     grid-template-areas: "pic name soc" "pic meta act" "pic desc act";
     column-gap: 20px;
     row-gap: 1px;
   }
-  .aml-kit .aml-hero .aml-profile { width: 72px; height: 72px; }
+  .aml-kit .aml-hero .aml-profile { width: 160px; height: 160px; }
   .aml-kit .aml-hero-name {
     font-size: 42px;
     line-height: 1.07;
@@ -141,7 +142,7 @@
   @media (max-width: 733px) {
     .aml-kit .aml-hero { padding: 10px 16px; }
     .aml-kit .aml-hero-in {
-      grid-template-columns: 72px minmax(0, 1fr);
+      grid-template-columns: 88px minmax(0, 1fr);
       grid-template-areas: "pic name" "pic meta" "pic soc" "desc desc" "act act";
       column-gap: 12px;
       row-gap: 2px;

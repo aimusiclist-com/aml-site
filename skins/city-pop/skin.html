@@ -8,6 +8,7 @@
 <title>{{site_name}}</title>
 <style>
 :root {
+    --aml-viz-style: ribbon;
   --aml-bg:#FFF8EE; --aml-panel:#FFFFFF; --aml-panel-2:#F9EEE1;
   --aml-text:#1F2238; --aml-muted:#555A73; --aml-line:#F0E2CF;
   --aml-glass:rgb(255 248 238 / .98);
@@ -38,10 +39,10 @@
   background:linear-gradient(90deg, #C2410C 0%, #94569B 49%, #0F766E 100%);
 }
 .aml-kit .aml-hero-in {
-  grid-template-columns:88px minmax(0,1fr); column-gap:20px;
+  grid-template-columns:160px minmax(0,1fr); column-gap:20px;
 }
 .aml-kit .aml-hero .aml-profile {
-  width:88px; height:88px; border-radius:50%; object-fit:cover;
+  width:160px; height:160px; border-radius:50%; object-fit:cover;
   border:1px solid var(--aml-line);
 }
 .aml-kit .aml-hero-name {
@@ -104,9 +105,9 @@
 @media (max-width:733px) {
   .aml-kit .aml-hero { margin:8px 12px 0; padding:14px 14px 10px; }
   .aml-kit .aml-hero-in {
-    grid-template-columns:64px minmax(0,1fr); column-gap:12px;
+    grid-template-columns:88px minmax(0,1fr); column-gap:12px;
   }
-  .aml-kit .aml-hero .aml-profile { width:64px; height:64px; }
+  .aml-kit .aml-hero .aml-profile { width:88px; height:88px; }
   .aml-kit .aml-hero-name { font-size:27px; }
   .aml-kit .aml-hero-desc { margin-top:3px; line-height:1.45; }
   .aml-kit .aml-hero-actions { margin-top:5px; }

@@ -1,0 +1,26 @@
+{
+  "schema": "skin-1",
+  "id": "tidal-atlas",
+  "version": "1.0.0",
+  "spec": "1.5",
+  "name": {
+    "en": "Tidal Atlas",
+    "ko": "타이달 아틀라스",
+    "ja": "タイダル・アトラス"
+  },
+  "description": {
+    "en": "A cartographic listening room, where each track is a waypoint on a quiet ocean journey.",
+    "ko": "고요한 바다를 항해하듯 곡 하나하나를 경유지로 만나는 소리의 지형도.",
+    "ja": "静かな海を旅するように、一曲ずつを経由地として巡る音の地形図。"
+  },
+  "mode": "dark",
+  "tags": [
+    "ambient",
+    "field-recording",
+    "neo-folk",
+    "cartographic",
+    "editorial"
+  ],
+  "author": "aimusiclist",
+  "license": "CC0-1.0"
+}

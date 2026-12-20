@@ -1,0 +1,25 @@
+{
+  "schema": "skin-1",
+  "id": "prism-booth",
+  "version": "1.0.0",
+  "spec": "1.5",
+  "name": {
+    "en": "Prism Booth",
+    "ko": "프리즘 부스",
+    "ja": "プリズム・ブース"
+  },
+  "description": {
+    "en": "A modular listening studio with compact controls and a mosaic of playable tracks.",
+    "ko": "모듈형 조작 패널과 재생 가능한 음악 타일이 펼쳐지는 스튜디오.",
+    "ja": "モジュール式の操作パネルと再生できる音楽タイルが並ぶスタジオ。"
+  },
+  "mode": "dark",
+  "tags": [
+    "electropop",
+    "future-garage",
+    "studio",
+    "mosaic"
+  ],
+  "author": "aimusiclist",
+  "license": "CC0-1.0"
+}

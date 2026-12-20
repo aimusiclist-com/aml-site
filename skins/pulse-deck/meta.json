@@ -1,0 +1,26 @@
+{
+  "schema": "skin-1",
+  "id": "pulse-deck",
+  "version": "1.0.0",
+  "spec": "1.5",
+  "name": {
+    "en": "Pulse Deck",
+    "ko": "펄스 덱",
+    "ja": "パルス・デッキ"
+  },
+  "description": {
+    "en": "A dark music-app feed: a spotlight card for the artist, gradient tiles and compact three-up song rows.",
+    "ko": "어두운 음악 앱 피드. 아티스트 스포트라이트 카드, 그라데이션 타일, 세 칸 촘촘한 곡 줄.",
+    "ja": "ダークな音楽アプリ風フィード。アーティストのスポットライトカード、グラデーションのタイル、3列のコンパクトな曲リスト。"
+  },
+  "mode": "dark",
+  "tags": [
+    "pop",
+    "edm",
+    "app",
+    "cards",
+    "gradient"
+  ],
+  "author": "aimusiclist",
+  "license": "CC0-1.0"
+}

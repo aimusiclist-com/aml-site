@@ -1,7 +1,7 @@
 {
   "schema": "skin-1",
   "id": "midnight-chrome",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "spec": "1.5",
   "name": {
     "en": "Midnight Chrome",
@@ -14,7 +14,11 @@
     "ja": "控えめな金属の光が漂う、洗練された真夜中のリスニングルーム。"
   },
   "mode": "dark",
-  "tags": ["dark", "chrome", "minimal"],
+  "tags": [
+    "dark",
+    "chrome",
+    "minimal"
+  ],
   "author": "aimusiclist",
   "license": "CC0-1.0"
 }
