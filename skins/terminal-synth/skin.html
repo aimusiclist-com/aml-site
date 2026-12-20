@@ -194,6 +194,18 @@ body[data-aml-view="song"] .ts-ls::after{content:"cat ./song"}
  .ts-win .aml-hero .aml-socials{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){.ts-win .aml-hero-name::after{animation:none}.ts-win *{transition:none!important}}
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:0}
+.aml-gchip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.aml-gchip::before{content:"[ "}.aml-gchip::after{content:" ]"}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:0;background:var(--aml-panel);border:1px solid var(--aml-line)}
+.aml-kit .aml-song-art{border-radius:0}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:0;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:0;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:0}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
 </style>
 </head>
 <body class="aml-kit">

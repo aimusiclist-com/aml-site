@@ -108,6 +108,18 @@ html:lang(ko) .pri-shell,html:lang(ja) .pri-shell,html:lang(ko) .pri-shell .aml-
 @media(max-width:560px){.pri-deck{gap:8px}.aml-kit .pri-identity .aml-hero-in{grid-template-columns:minmax(0,1fr) 76px;gap:8px 12px}.aml-kit .pri-identity .aml-hero-name{font-size:clamp(29px,9vw,48px)}.aml-kit .pri-identity .aml-profile{max-width:76px;box-shadow:4px 4px 0 #536383,7px 7px 0 #384559}.pri-nav{padding:10px}.aml-kit .pri-nav .aml-menu-item{padding:7px;font-size:12px}.aml-kit .pri-shell .aml-list{grid-template-columns:minmax(0,1fr);gap:9px}.aml-kit .pri-shell .aml-track,.aml-kit .pri-shell .aml-track.has-plays{grid-template-columns:70px minmax(0,1fr) auto;min-height:0;padding:10px;gap:4px 9px}.aml-kit .pri-shell .aml-play{width:70px;height:70px}.aml-kit .pri-shell .aml-track-title{font-size:18px}.aml-kit .pri-shell .aml-albums.aml-albums,.aml-kit .pri-shell .aml-view-home-albums .aml-albums.aml-albums{grid-template-columns:repeat(2,minmax(0,200px))}}
 @media(max-width:360px){.pri-nav{grid-template-columns:minmax(0,1fr)}.aml-kit .pri-nav .aml-menu{grid-column:1;grid-template-columns:minmax(0,1fr)}.aml-kit .pri-identity .aml-hero-in{grid-template-columns:minmax(0,1fr) 64px}.aml-kit .pri-shell .aml-track,.aml-kit .pri-shell .aml-track.has-plays{grid-template-columns:56px minmax(0,1fr) auto}.aml-kit .pri-shell .aml-play{width:56px;height:56px}}
 
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:10px}
+.aml-gchip.is-on{box-shadow:0 0 0 2px rgb(184 233 255/.35)}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:14px;background:var(--aml-panel)}
+.aml-kit .aml-song-art{border-radius:14px}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:14px;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:14px;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:14px}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
 </style>
 </head>
 <body class="aml-kit">

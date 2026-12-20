@@ -104,6 +104,18 @@ html:lang(ko) .emb-shell,html:lang(ja) .emb-shell,html:lang(ko) .emb-shell .aml-
 @media(max-width:600px){.emb-stage{padding:8px;margin-bottom:16px}.aml-kit .emb-stage .aml-hero-in{grid-template-columns:84px minmax(0,1fr);grid-template-areas:"pic name" "pic meta" "desc desc" "act act" "soc soc";gap:7px 14px}.aml-kit .emb-stage .aml-hero-name{font-size:clamp(27px,8vw,48px)}.aml-kit .emb-stage .aml-profile{max-width:84px;border-radius:12px}.emb-stage .aml-hero-actions .aml-btn{flex:1 1 110px}.aml-kit .emb-shell .aml-track,.aml-kit .emb-shell .aml-track.has-plays{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"art title time" "art who plays" "tags tags tags" "tools tools tools";gap:5px 8px;padding:9px 5px}.aml-kit .emb-shell .aml-play{width:48px;height:48px}.aml-kit .emb-shell .aml-track-title{font-size:16px}.aml-kit .emb-shell .aml-view-home-albums .aml-albums.aml-albums{grid-template-columns:minmax(0,1fr)}.aml-kit .emb-shell .aml-song-head{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px}.aml-kit .emb-shell .aml-song-title{font-size:clamp(22px,6vw,32px)}.emb-shell .aml-song-actions .aml-song-tools{width:100%}}
 @media(max-width:360px){.aml-kit .emb-shell .aml-track,.aml-kit .emb-shell .aml-track.has-plays{grid-template-areas:"art title title" "art who who" "tags tags tags" "time plays plays" "tools tools tools"}.aml-kit .emb-shell .aml-track-time{justify-self:start}.aml-kit .emb-shell .aml-song-head{grid-template-columns:minmax(0,1fr)}.aml-kit .emb-shell .aml-song-art{width:100px}.emb-nav{grid-template-columns:minmax(0,1fr)}.emb-nav .aml-lang{justify-self:start}}
 
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:999px}
+.aml-gchip.is-on{box-shadow:0 0 18px rgb(255 176 160/.35)}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:18px;background:var(--aml-panel)}
+.aml-kit .aml-song-art{border-radius:18px}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:18px;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:18px;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:18px}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
 </style>
 </head>
 <body class="aml-kit">

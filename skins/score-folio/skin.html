@@ -162,6 +162,18 @@ html:lang(ko) .sc-folio .aml-track-title,html:lang(ja) .sc-folio .aml-track-titl
 @media(prefers-reduced-motion:reduce){
  .sc-folio *,.sc-folio *::before,.sc-folio *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:3px}
+.aml-gchip{font-family:Georgia,"Times New Roman",serif}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:4px;background:var(--aml-panel);border-top:3px double var(--aml-line)}
+.aml-kit .aml-song-art{border-radius:4px}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:4px;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:4px;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:4px}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
 </style>
 </head>
 <body class="aml-kit">

@@ -1,7 +1,7 @@
 {
   "schema": "skin-1",
   "id": "terminal-synth",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "spec": "1.5",
   "name": { "en": "Terminal Synth", "ko": "터미널 신스", "ja": "ターミナル・シンス" },
   "description": {
