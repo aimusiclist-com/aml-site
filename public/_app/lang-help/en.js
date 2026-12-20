@@ -147,6 +147,14 @@ AMLHelp.add('en', {
     "care": "Most changes show within about 30 seconds. Because you are logged in, a few things only you can see may also appear, like play counts on each song.",
     "like": "It is like stepping outside to look at your shop window the way people on the street see it."
   },
+  "help.top.switch": {
+    "t": "Switch artist",
+    "what": "Shows which artist channel you are managing now, and lets you jump to your other artists on the same Cloudflare account.",
+    "when": "Use it when you run several artist channels and want to change one quickly.",
+    "click": "A list opens: a search box, the current artist (✓), the 5 you used last, then all the rest by name. Pick one and its admin page opens on the same tab you were on, still logged in. ↗ opens that channel's page.",
+    "care": "Only channels on this same Cloudflare account (the same multi-channel Worker) are in the list. The list loads only when you open it.",
+    "like": "Like switching accounts in Instagram — one tap, no new login."
+  },
   "help.top.logout": {
     "t": "Log out",
     "what": "Ends your login on this browser.",
@@ -368,7 +376,7 @@ AMLHelp.add('en', {
     "what": "A window to fit your profile photo into a circle. Your profile photo is your face or logo, shown round on your site and on aimusiclist.com.",
     "when": "It opens by itself after you pick a profile photo.",
     "click": "The circle stays in the middle and you move the photo under it. Drag the photo, use the zoom bar, the mouse wheel or two fingers, or press the arrow keys and + / −. Press [[Apply]] to save, or [[Cancel]] / Esc to close without changes.",
-    "care": "Only the part inside the circle is used. Only a small 400×400 copy is uploaded, not your original photo.",
+    "care": "Only the part inside the circle is used. Only a small 800×800 copy is uploaded, not your original photo.",
     "like": "It is like moving a photo behind a round window until your face sits right in the middle."
   },
   "help.img.crop_zoom": {
@@ -410,22 +418,6 @@ AMLHelp.add('en', {
     "care": "You can change or delete it later in Site info.",
     "like": "It is like handing the photo to the shop sign maker."
   },
-  "help.tab.tracks": {
-    "t": "Tracks",
-    "what": "The place for your songs. You upload them, fix their details (title, genres, language, picture, lyrics), and choose which ones go public on aimusiclist.com.",
-    "when": "Come here to add new songs or change old ones.",
-    "click": "Pressing the tab only switches the view. Inside, most changes save the moment you make them.",
-    "care": "Up to 20 songs per upload, 15 MB each, 30 seconds to 15 minutes long. Each song has a main genre and up to 2 more. At least 10 songs must stay public (all of them if you have fewer). Deleting a song can't be undone.",
-    "like": "It is the stockroom where you bring in new records, put labels on them, and pick which go to the market showcase."
-  },
-  "help.tab.albums": {
-    "t": "Albums",
-    "what": "The place for bundling your songs into albums with a title, cover picture and short description.",
-    "when": "Come here when you want to show a set of songs together.",
-    "click": "Pressing the tab only switches the view. An album with 6 to 35 songs that all have audio goes public on aimusiclist.com as soon as you save it, or at a time you choose.",
-    "care": "An album with fewer than 6 songs can be made, but stays private. The description is up to 200 characters. While an album is public, its songs can't be made private.",
-    "like": "It is like putting records in one box set with its own record jacket."
-  },
   "help.tab.skins": {
     "t": "Skins",
     "what": "The place for your site's look: colors, letters and layout. You can use a built-in skin, install one from the gallery, or upload your own.",
@@ -457,22 +449,6 @@ AMLHelp.add('en', {
     "click": "Pressing the tab only switches the view. The guide shows the steps (about 10 minutes). When you connect, the address is checked first, then aimusiclist.com is told the new address.",
     "care": "Visitors to the old address are moved to the new one, and songs already in playlists keep playing. On meshmelo sites you connect a domain in your meshmelo account instead.",
     "like": "It is like giving your shop a short, easy street address that people remember."
-  },
-  "help.tab.stats": {
-    "t": "Stats",
-    "what": "Numbers about your own site: visits and plays per day, popular songs, albums, countries, where visitors came from, devices and languages. Your aimusiclist.com numbers are here too.",
-    "when": "Come here to see who listens to what, and whether something you shared brought people in.",
-    "click": "Pressing the tab loads the numbers. They change once a day. [[Refresh now]] counts today's numbers right away, once a minute.",
-    "care": "Your own visits while logged in are not counted. aimusiclist.com numbers change once a day, in the morning. On some setups visits or plays can't be counted; the tab then explains why and what to turn on.",
-    "like": "It is the shop's visitor book and sales record, added up for you."
-  },
-  "help.tab.analysis": {
-    "t": "Analysis",
-    "what": "A deeper look at how your songs do on aimusiclist.com: rank changes, rising songs, how new songs start, distance to the Top 100, likes and playlist adds, and your place in your genre. aimusiclist news is here too.",
-    "when": "Come here to learn which songs are growing and what to share next.",
-    "click": "Pressing the tab opens the saved numbers. They are gathered once a day, so opening it often changes nothing. A dot on the tab means there is new aimusiclist news; it goes away once you open the tab.",
-    "care": "A brand-new site has little to show at first. The pictures fill in as days pass.",
-    "like": "It is like a weekly report from the big market about how your records sell in its showcase."
   },
   "help.top.mm_two_screens": {
     "t": "You have two places to manage",
@@ -513,6 +489,14 @@ AMLHelp.add('en', {
     "click": "It is just a number. It starts again from 0 each month.",
     "care": "A growing number means people are listening, which is good, but over 10 million Cloudflare charges your account. If it climbs very fast, look at the Stats tab to see where the plays come from.",
     "like": "It is how many times the warehouse door opened to take a record out and play it."
+  },
+  "help.top.usage_note": {
+    "t": "Lots of visits today",
+    "what": "This orange line appears when your Cloudflare account has used 80% or more of today's free Workers requests. At 100% it tells you the free amount is used up.",
+    "when": "It shows only on busy days — that's good news. Nothing is broken.",
+    "click": "The link opens Cloudflare's plans page. Switching to the Workers paid plan keeps the site open with no daily limit. You can also just wait: it resets every day at 00:00 UTC (09:00 Korea time).",
+    "care": "While the free amount is used up, visitors see Cloudflare's notice page instead of your site. The number can be about 15 minutes behind. It counts your whole Cloudflare account.",
+    "like": "Like a shop so busy the free daily tickets ran out — buy more, or open again tomorrow."
   },
   "help.top.usage_workers": {
     "t": "Workers requests today (free 100,000)",
@@ -683,12 +667,11 @@ AMLHelp.add('en', {
     "like": "Like putting a finger on the records you want to change before you grab the stickers."
   },
   "help.tracks.pub": {
-    "t": "Public on aimusiclist",
-    "what": "The switch in each row decides if the song is also on aimusiclist.com. Every song is always on your own site, on or off.",
-    "when": "Turn it on for songs you want more people to hear. Turn it off for songs you want to keep only on your site.",
-    "click": "It saves the moment you press it. Turned on, the song appears on aimusiclist.com within 1–2 minutes. Turned off, it is removed from there.",
-    "care": "If you have 10 or more songs, at least 10 must stay public, so you cannot turn off past that. With fewer than 10, all stay public (the small line under the title tells you which rule applies). A faded switch means the song is in a public album, or one set to open later. Make the album private first.",
-    "like": "From the records in your shop, you choose which ones also go on the shelf of the big market (aimusiclist.com)."
+    "t": "Public / Private",
+    "what": "The box in each row: Public = the song is on your site and on aimusiclist.com (and AIMusicList Player). Private = it is not shown anywhere.",
+    "when": "Make songs public that you want people to hear and that may enter the charts. Make a song private to hide it everywhere, for example while you fix it.",
+    "care": "A song in a public album follows the album: make the album private first. \"My site only\" no longer exists — such songs became private.",
+    "like": "Public puts the record in your shop window and on the big market's shelf at the same time; private keeps it in the back room."
   },
   "help.tracks.col_title": {
     "t": "Title",
@@ -895,12 +878,11 @@ AMLHelp.add('en', {
     "like": "It is like gathering all the records without a label onto one table, so you can label them in one go."
   },
   "help.tracks.aml_box": {
-    "t": "Also publish on aimusiclist.com",
-    "what": "This decides whether the song also goes to aimusiclist.com. Your own site always shows it either way.",
-    "when": "Keep it ticked for songs you want the world to hear and to have a chance in the Top 100. Untick it for songs you want only on your site.",
-    "click": "It is saved when you upload or press [[Save track]]. Published songs show up on aimusiclist.com a few minutes later. You can switch it later in the song list.",
-    "care": "At least 10 songs must stay public (all songs, if you have fewer than 10). So a new song may be published even when unticked, and saving with it unticked can be refused. For a song in a public album this box stays ticked, and unticking it does nothing until the album is made private.",
-    "like": "It is choosing which records from your shop also go on the shelf of the big market."
+    "t": "Public",
+    "what": "Ticked = the song is public on your site and on aimusiclist.com (and AIMusicList Player). Unticked = private, hidden everywhere.",
+    "when": "Keep it ticked for songs you want the world to hear and to have a chance in the charts.",
+    "care": "For a song in a public album this box stays ticked until the album is made private.",
+    "like": "Ticking puts the record both in your shop window and on the big market's shelf."
   },
   "help.tracks.upload": {
     "t": "Upload songs",
@@ -920,7 +902,7 @@ AMLHelp.add('en', {
   },
   "help.tracks.name_tags": {
     "t": "Read genre, mood and language from the ( ) in file names",
-    "what": "When this is on, a file name like “Midnight Rain (R&B, Neo Soul; Romantic, en)” fills in the boxes by itself. The title becomes “Midnight Rain”.",
+    "what": "When this is on, a file name like “Midnight Rain(rb ns,ro lo,en)” fills in the boxes by itself. The title becomes “Midnight Rain”.",
     "when": "Keep it on if you name your songs with the AI guide. Turn it off if your file names have ( ) that are part of the real title.",
     "click": "The list is read again right away. Only files whose boxes you have not changed by hand are refilled. This browser remembers the choice.",
     "care": "Before the “;” come the genres (the first one is the main genre). After it come moods and the language code. Words it does not know are skipped and shown in grey. Things like (Live) or (feat. X) stay in the title.",
@@ -1027,7 +1009,7 @@ AMLHelp.add('en', {
     "what": "This lets you pick a picture from your computer and use it as the song image.",
     "when": "Use it to give the song its own picture, or to replace the one it has.",
     "click": "A window opens where you crop or shrink the picture. When you press [[Save image]], it is saved at once and shows on your site. Public songs show it on aimusiclist.com a little later.",
-    "care": "JPG, PNG, WebP or GIF, 2 MB or smaller. Only the shrunk picture is uploaded, not your original file.",
+    "care": "JPG, PNG, WebP or GIF, 10 MB or smaller. Only the shrunk picture is uploaded, not your original file.",
     "like": "It is putting a new jacket on the record."
   },
   "help.tracks.image_reset": {
@@ -1278,12 +1260,11 @@ AMLHelp.add('en', {
     "like": "It is the record shelf in your shop. The switch decides which records also go to the big market."
   },
   "help.albums.pub_switch": {
-    "t": "Public on aimusiclist",
-    "what": "The switch in each row decides if the album is also on aimusiclist.com. The album is on your site either way.",
-    "when": "Turn it on for albums you want more people to find. Turn it off to take an album off aimusiclist.com.",
-    "click": "It is saved the moment you press it. On: the album and all its songs appear on aimusiclist.com in a minute or two. Off: they disappear from there. Songs you made public one by one stay public.",
-    "care": "A grey switch means the album needs 6 to 35 songs, all with sound files; tap it to see why. Turning it off can be refused if fewer than 10 songs would stay public on your site.",
-    "like": "You decide which records from your shop also go on the big market's shelf."
+    "t": "Public / Private",
+    "what": "The box in each row decides whether the album and all its songs are Public (your site + aimusiclist.com) or Private (nowhere).",
+    "when": "Choose Public when the album is ready to be heard. Choose Private to take it down everywhere.",
+    "care": "All songs in the album change with it. Public albums appear on aimusiclist.com within a minute or two.",
+    "like": "You decide whether the whole record box goes into the shop window and the big market, or back into storage."
   },
   "help.albums.col_title": {
     "t": "Album title",
@@ -1375,7 +1356,7 @@ AMLHelp.add('en', {
     "what": "Opens your device's pictures so you can pick a cover. Then a small window lets you choose which part to keep.",
     "when": "Press it to add a cover or to change the one you have.",
     "click": "After you press [[Save image]] in the window, the new cover shows here with the words 'New cover'. It is not saved yet. It is saved when you press [[Save album]]. [[Cancel]] next to it drops the new picture.",
-    "care": "You can pick JPG, PNG, WebP or GIF pictures of 2 MB or less. Your original picture is not uploaded, only the small copy.",
+    "care": "You can pick JPG, PNG, WebP or GIF pictures of 10 MB or less. Your original picture is not uploaded, only the small copy.",
     "like": "You pick a photo and trim it to fit the record jacket."
   },
   "help.albums.cover_delete": {
@@ -1772,7 +1753,7 @@ AMLHelp.add('en', {
     "what": "Two pictures for your site: a wide banner at the very top, and a round profile picture.",
     "when": "Add them to make your site feel like yours. Change them whenever you like.",
     "click": "Each picture is saved right away after you choose it and press save in the picture window. There is no separate save button for this card.",
-    "care": "You can choose a picture of up to 2 MB (JPG, PNG, WebP or GIF). Only the small finished picture is uploaded, not your original.",
+    "care": "You can choose a picture of up to 10 MB (JPG, PNG, WebP or GIF). Only the small finished picture is uploaded, not your original.",
     "like": "They are the shop's awning over the door and the owner's photo by the counter."
   },
   "help.site.banner": {
@@ -1788,7 +1769,7 @@ AMLHelp.add('en', {
     "what": "Opens your device's picture picker for the banner or the profile image.",
     "when": "Press it to add a picture for the first time, or to replace the one you have.",
     "click": "After you choose a picture, an editing window opens. Nothing changes until you press the save button in that window ([[Save image]] for the banner, [[Apply]] for the profile). Then the new picture replaces the old one right away.",
-    "care": "Pick a JPG, PNG, WebP or GIF of 2 MB or less. Moving pictures (GIF) become still. Use Chrome, Edge or Firefox if your browser can't make the picture.",
+    "care": "Pick a JPG, PNG, WebP or GIF of 10 MB or less. Moving pictures (GIF) become still. Use Chrome, Edge or Firefox if your browser can't make the picture.",
     "like": "It is like taking a new photo out of your bag to put in the shop's frame."
   },
   "help.site.image_delete": {
@@ -1801,7 +1782,7 @@ AMLHelp.add('en', {
   },
   "help.site.profile": {
     "t": "Profile image",
-    "what": "Your picture or logo, 400×400, shown as a circle. aimusiclist.com also shows it in \"New artists\" and next to your site.",
+    "what": "Your picture or logo, 800×800, shown as a circle. aimusiclist.com also shows it in \"New artists\" and next to your site.",
     "when": "Add a clear face or logo that people can recognize even when it is small.",
     "click": "Press [[Choose image]]. Drag the picture to place it, zoom or rotate it, then press [[Apply]]. It is saved right away. Your site also picks a matching background color from it. aimusiclist.com gets the new picture shortly after.",
     "care": "The corners are cut off by the circle, so keep the important part in the middle. It is saved as a light picture of up to 100 KB.",
@@ -1934,20 +1915,36 @@ AMLHelp.add('en', {
     "like": "Like a notebook at your shop door where guests write a few kind words."
   },
   "help.guestbook.on": {
-    "t": "Open the guestbook",
-    "what": "Turns the guestbook on or off for visitors. When it is on, they see **Guestbook** in your menu and a 💬 button on each song.",
-    "when": "Turn it on to hear from listeners. Turn it off if you are getting too many unwanted messages or need a break.",
-    "click": "It is saved right away. Visitors see the change within about 30 seconds. You can switch it back any time.",
-    "care": "Turning it off only hides it. Old messages are kept, and you can still read and delete them here.",
-    "like": "Like putting the notebook at your shop door out, or taking it inside for a while."
+    "t": "Who can write",
+    "what": "Choose how the guestbook works. **Anyone**: visitors write with just a name. **Members only**: only aimusiclist members can write (from AIMusicList Player); everyone can still read. **Private**: nobody can write or read.",
+    "when": "Use Members only if unwanted messages start coming in. Use Private to take a break.",
+    "click": "It is saved right away. Visitors see the change within about 30 seconds. You can switch back any time.",
+    "care": "Private only hides the guestbook. Old messages are kept, and you can still read, reply to and delete them here.",
+    "like": "Like a notebook at your shop door: open to everyone, only for regulars with a card, or taken inside for a while."
   },
   "help.guestbook.list": {
     "t": "Messages",
     "what": "All guestbook messages, newest first, 20 per page. Each shows the name, the time, and the song it is about (♪). The number next to the title is the total.",
     "when": "Check it now and then to read new messages and remove bad ones.",
-    "click": "Use the page buttons at the bottom to see older messages. You cannot edit or answer a message here, only delete it.",
+    "click": "Use the page buttons at the bottom to see older messages. You can't edit a message, but you can reply under it or delete it.",
     "care": "Visitors can write a name up to 20 and a message up to 500 characters, with no links, and up to 50 messages a day per person. Messages stay until you delete them, even while the guestbook is off. **Deleted song** means that song was removed.",
     "like": "Like flipping through the notebook at your shop door, newest page first."
+  },
+  "help.guestbook.member": {
+    "t": "Member messages",
+    "what": "Messages from AIMusicList members, written in AIMusicList Player. They show the member's small profile picture and a Member tag.",
+    "when": "When you want to know who wrote a message — tapping the name opens that member's own page.",
+    "click": "Nothing to set. Members sign in to AIMusicList, so their name and picture come from their account and can't be faked. A 🔒 tag marks a secret message: only you and the writer can read it.",
+    "care": "Visitors on your website still write with just a name, as before. Members blocked by AIMusicList can't write. A member can edit their own message for 15 minutes if you haven't replied (it then shows Edited), and delete it at any time — your reply goes with it.",
+    "like": "Like a regular who signs the notebook with a stamp instead of a scribble."
+  },
+  "help.guestbook.reply": {
+    "t": "Reply",
+    "what": "Writes your reply under one message. Visitors and the AIMusicList Player show it as the artist's reply.",
+    "when": "When you want to thank someone or answer a question.",
+    "click": "Write in the box under the message and press [[Reply]]. To change it, edit and press [[Save reply]]. Empty the box and save to remove it.",
+    "care": "Up to 500 characters, no links. A reply to a secret message is seen only by you and the writer.",
+    "like": "Like writing a few words back on the same page of the notebook."
   },
   "help.guestbook.delete": {
     "t": "Delete",
@@ -2076,628 +2073,80 @@ AMLHelp.add('en', {
     "care": "Up to 30 menus. First pick a main genre, then a sub-genre if you like, then a name (up to 30 characters, optional). Using aimusiclist.com's genres keeps your site and aimusiclist.com sorted the same way.",
     "like": "It is the shelf labels in your shop: 'R&B here, Hip-hop there.'"
   },
-  "help.stats.title": {
-    "t": "Site stats",
-    "what": "This tab shows how many people came to your site and how many songs they played. You also see your numbers from aimusiclist.com here.",
-    "when": "Open it once a day or once a week. You can see which songs people like and whether your site is growing.",
-    "click": "Nothing changes on your site when you look. Pick a period at the top, and every card below shows that period.",
-    "care": "Most numbers are counted **once a day** (early in the morning, UTC time). A song you uploaded today shows up in the numbers from tomorrow.",
-    "like": "It is like the notebook of a shop owner. Each morning you write down how many guests came in and which songs they listened to."
-  },
-  "help.stats.period": {
-    "t": "Period (7 / 30 / 90 days)",
-    "what": "These buttons choose how many days the numbers add up. You can pick 7 days, 30 days or 90 days.",
-    "when": "Pick 7 days to see what happened this week. Pick 90 days to see the big picture over about three months.",
-    "click": "The numbers, graphs and tables on this tab change right away. The colored button is the one in use. Nothing is saved or sent anywhere.",
-    "care": "The period ends **yesterday** (UTC). Today is shown on its own in the small **Today** line of each tile. The **vs the days before** arrow compares with the same number of days just before.",
-    "like": "It is like choosing how many pages of your shop notebook you read at once: one week, one month, or three months."
-  },
-  "help.stats.note.off": {
-    "t": "Plays on my site aren't counted",
-    "what": "On this kind of hosting, plays on your own site can't be counted yet. So your site's **Popular** order uses aimusiclist plays instead.",
-    "when": "This shows up by itself. You don't need to do anything if you are happy with aimusiclist numbers.",
-    "click": "Read the message. If it names a setup step (like connecting the audio Worker), doing that step turns counting on. After that, numbers start from the next day.",
-    "care": "Numbers from before counting was turned on can't be filled in later.",
-    "like": "It is like a shop without a door counter. You can't know how many guests came in, so you look at the big market's numbers instead."
-  },
-  "help.stats.note.dataset": {
-    "t": "Stats recording is off",
-    "what": "Your site is not writing down visits and plays yet. Counting must be turned on once in your Cloudflare account.",
-    "when": "Do it once, when you want to see your own site's numbers.",
-    "click": "Follow the steps in the message: make the stats storage in Cloudflare with the exact name shown. Then, on the GitHub page of your site, delete the \"# \" mark at the start of the three lines the message shows and press [[Commit changes]]. Your site updates in 1–3 minutes. Numbers appear from the next daily count.",
-    "care": "The name must be exactly **aml_site_stats**. If you skip the Cloudflare step and only change the three lines, the site update fails. Then put the \"# \" back.",
-    "like": "It is like installing a guest counter at your shop door. Until it is installed, nobody is counted."
-  },
-  "help.stats.note.token": {
-    "t": "Usage key is missing",
-    "what": "To read your own numbers, your site needs a usage key from Cloudflare. It is not there yet.",
-    "when": "Add it once. The same key also shows your free plan room at the top of the admin screen.",
-    "click": "Go to the **Site info** tab and paste the key there. The key needs the permission shown in the message. Your numbers appear from the next daily count.",
-    "care": "Make the key in the **same Cloudflare account** as this site. Keep the key secret. Don't post it anywhere.",
-    "like": "It is like a key to the meter room. Without the key, you can't read the meter, even if it is counting."
-  },
-  "help.stats.note.no_visits": {
-    "t": "Visits aren't counted",
-    "what": "On this hosting, pages are sent as ready-made files. So visits can't be counted, but plays are.",
-    "when": "This shows up by itself. It is normal for this hosting.",
-    "click": "Nothing to press. The **Visits** tile and graph are hidden. Countries, devices and languages are counted by plays instead.",
-    "like": "It is like a shop that can't count people walking in, but can count every song put on the record player."
-  },
-  "help.stats.note.error": {
-    "t": "Couldn't read the stats",
-    "what": "The last count did not work. The reason is written in the message.",
-    "when": "This shows up by itself when something went wrong.",
-    "click": "If it says **Showing the last saved numbers**, you see the last good numbers. Usually the next daily count fixes it. If the same message stays for days, check the usage key in **Site info**.",
-    "care": "Missing days are not lost if counting comes back soon. Very old days may not come back.",
-    "like": "It is like a morning when the meter reader couldn't come. Yesterday's reading stays on the board until the next visit."
-  },
-  "help.stats.updated": {
-    "t": "When the numbers were made",
-    "what": "This line tells you when the numbers were last counted. It also says the numbers are close, not exact.",
-    "when": "Look here when a number seems old. If the time is from yesterday, the next count has not happened yet.",
-    "care": "Numbers are counted once a day, a little after 00:00 UTC. Each site gets its own minute, shown here. **Bots** (robot programs) and **your own visits** while you are signed in are left out, so the numbers are a bit smaller than all the clicks.",
-    "like": "It is like the date printed on a receipt. It tells you when the counting was done."
-  },
-  "help.stats.csv.days": {
-    "t": "Download daily CSV",
-    "what": "This saves a file with one row for each day of the chosen period: visits, plays, plays from aimusiclist, guestbook posts, and aimusiclist numbers.",
-    "when": "Use it to keep your numbers, or to make your own charts in a spreadsheet like Excel or Google Sheets.",
-    "click": "The file is made right here in your browser and saved to your downloads. Nothing on your site changes.",
-    "care": "Days are in UTC. Choose the period first (7, 30 or 90 days), because the file follows it.",
-    "like": "It is like photocopying pages of your shop notebook to keep at home."
-  },
-  "help.stats.csv.tracks": {
-    "t": "Download songs CSV",
-    "what": "This saves a file with one row for each song: rank, rank change, plays, plays from aimusiclist, and aimusiclist numbers and ranks.",
-    "when": "Use it to compare songs in a spreadsheet, or to keep a record of how each song did.",
-    "click": "The file is made right here in your browser and saved to your downloads. Nothing on your site changes.",
-    "care": "Plays follow the period you chose. aimusiclist numbers are always the last 7 days. Empty cells mean there is no number.",
-    "like": "It is like copying the best-seller list from your shop wall into your own notebook."
-  },
-  "help.stats.refresh": {
-    "t": "Refresh now",
-    "what": "This button counts your own site's visits and plays again right away, including today.",
-    "when": "Use it when you just shared a song and want to see if people are coming. Without it, the numbers change only once a day.",
-    "click": "After a few seconds the numbers on this tab change. The play counts in your song list and on your site change too. Then the button waits **1 minute** before you can press it again.",
-    "care": "There is a daily limit: **200 times** a day for a site you installed yourself, **30 times** a day on meshmelo. aimusiclist numbers do not change with this button. They still come once a day. If you don't see this button, your hosting can't count it right now.",
-    "like": "It is like checking the electricity meter yourself in the middle of the day, instead of waiting for the next morning's reading."
-  },
-  "help.stats.tile.visits": {
-    "t": "Visits",
-    "what": "How many times people opened your site in the chosen period. It is shown as **about** a number, because it is close, not exact.",
-    "when": "Look at it to see if your sharing on social media brings people in.",
-    "click": "Under the big number you see an arrow: up (▲) is more than the days before, down (▼) is fewer. **Today** shows today's number after [[Refresh now]], or – if not counted yet.",
-    "care": "Bigger is better. Bots and your own visits are left out. If it suddenly jumps very high in one day, check **Where visitors came from** below to see why.",
-    "like": "It is the number of guests who walked through your shop door."
-  },
-  "help.stats.tile.plays": {
-    "t": "Plays started",
-    "what": "How many times a song started playing from the beginning on your site in the chosen period.",
-    "when": "This is the most important number for your music. Watch it after you upload a new song.",
-    "click": "The arrow compares with the days before. **Today** shows today's number after [[Refresh now]].",
-    "care": "Bigger is better. One play is counted when the song **starts**, even if the listener stops early. Your own plays while signed in are not counted. If it is 0 for many days, check the notices at the top of this card.",
-    "like": "It is how many times a record was put on the record player in your shop."
-  },
-  "help.stats.tile.plays_aml": {
-    "t": "Plays from aimusiclist",
-    "what": "Songs played on aimusiclist.com are sent from your own site. This number counts those plays.",
-    "when": "Look at it to see how much the big market helps your music get heard.",
-    "click": "Nothing changes when you look. The arrow compares with the days before.",
-    "care": "Bigger is better. These plays are **not** used for your site's **Popular** order. aimusiclist has its own chart for them. This number can be a little different from the aimusiclist card below, because the two places count in different ways.",
-    "like": "Your records are played at a stall in the big market, but the music comes out of your own warehouse. This counts how often that happened."
-  },
-  "help.stats.tile.gb": {
-    "t": "Guestbook posts",
-    "what": "How many new posts people wrote in your guestbook in the chosen period.",
-    "when": "Look at it to see how many fans talk to you.",
-    "click": "Nothing changes when you look. The arrow compares with the days before.",
-    "care": "Bigger usually means more fans. Your own posts are not counted. If it jumps very high, check the guestbook for spam (junk posts).",
-    "like": "It is how many notes people left in the visitors' guestbook by your shop door."
-  },
-  "help.stats.trend": {
-    "t": "Per-day graph",
-    "what": "Each bar is one day. A taller bar means more plays (or visits) that day.",
-    "when": "Use it to find good days. For example, the day you shared a song on social media.",
-    "click": "Put your mouse on a bar (or tap it) to see the date and the number. The left side shows the scale.",
-    "care": "Days are in UTC time, so a day may start in the morning or evening where you live. An empty spot means 0 or not counted that day.",
-    "like": "It is like a row of stacked coins, one stack for each day. Taller stacks are busier days."
-  },
-  "help.stats.table_view": {
-    "t": "Show as a table",
-    "what": "This opens the same numbers as a table: one row for each day, newest day first.",
-    "when": "Use it when you want the exact number for a day, or when a graph is hard to read.",
-    "click": "Press it to open or close the table. Nothing is saved.",
-    "care": "Only the chosen period is shown. To keep the numbers, use [[Download daily CSV]] at the bottom.",
-    "like": "It is the same shop notebook, but with the pictures turned into plain lines of numbers."
-  },
-  "help.stats.col.date": {
-    "t": "Date (UTC)",
-    "what": "The day each row counts. Days follow **UTC**, world standard time.",
-    "when": "Use it to match a day with something you did, like sharing a song.",
-    "care": "UTC is not your local time. In Korea, a UTC day starts at 9 a.m. So a song shared late at night may count on the next or previous day.",
-    "like": "It is like a shop notebook that always uses one world clock, so every shop in the big market writes the same date."
-  },
-  "help.stats.col.rank": {
-    "t": "Rank",
-    "what": "The song's place in your site's **Popular** order. Next to it you may see how it moved since the day before.",
-    "when": "Look at it to find your top songs.",
-    "click": "Nothing to press. ▲ means it went up that many places, ▼ means down, – means no change. **NEW** is a new entry. **RE** means it came back after leaving the list.",
-    "care": "A smaller number is better (1 is the top). – means the song has no rank because nobody played it in the last 7 days.",
-    "like": "It is the number on the best-seller list in your shop window."
-  },
-  "help.stats.col.plays": {
-    "t": "Plays (chosen days)",
-    "what": "How many times this song started playing on your site in the chosen period.",
-    "when": "Use it to compare songs with each other.",
-    "care": "Bigger is better. Plays that came through aimusiclist are in the next column, not here. If a new song shows 0, wait for the next daily count.",
-    "like": "It is how many times this one record was put on your shop's record player."
-  },
-  "help.stats.col.plays_aml": {
-    "t": "From aimusiclist",
-    "what": "How many times this song was played on aimusiclist.com in the chosen period, sent from your site.",
-    "when": "Use it to see which songs people find in the big market.",
-    "care": "Bigger is better. These plays don't change your site's Popular order. It can be a bit different from **aimusiclist plays (7 days)**, because the two places count in different ways.",
-    "like": "It is how many times this record left your warehouse to be played at the big market."
-  },
-  "help.stats.col.likes": {
-    "t": "Likes ♥",
-    "what": "How many ♥ likes this song got on your own site, from the very beginning until now.",
-    "when": "Use it to see which songs your fans love the most.",
-    "care": "This is the **total of all time**, not the chosen period. It is counted once a day. Likes on aimusiclist are counted separately, in the aimusiclist card.",
-    "like": "It is like counting the hearts fans drew on a song's card in your shop."
-  },
-  "help.stats.col.aml_plays7": {
-    "t": "aimusiclist plays (7 days)",
-    "what": "How many times this song was played on aimusiclist.com in the last 7 days, as aimusiclist counted it.",
-    "when": "Use it to see how your song is doing in the big market this week.",
-    "care": "It is always **7 days**, whatever period you chose. The number comes once a day. Bigger is better.",
-    "like": "It is the big market's own note of how often your record was played there this week."
-  },
-  "help.stats.col.aml_valid7": {
-    "t": "Valid plays (7 days)",
-    "what": "Plays on aimusiclist in the last 7 days where people listened for **30 seconds or more**.",
-    "when": "Use it to see real listening. A quick skip is not a valid play.",
-    "care": "Bigger is better. It is always a bit smaller than all plays. If it is much smaller, people may skip early. Try a stronger song start or a better cover. aimusiclist uses valid plays to make its fair chart.",
-    "like": "It is the guests who stayed at your stall long enough to really hear the song, not the ones who just walked past."
-  },
-  "help.stats.col.chart": {
-    "t": "Chart rank",
-    "what": "The song's place on the aimusiclist weekly chart (the Top 100 list). Next to it you see how it moved since the last chart.",
-    "when": "Look at it to know if your song made it onto the big chart.",
-    "care": "A smaller number is better. **NEW** means it just entered. – means it is not on the chart right now. That is normal for most songs.",
-    "like": "It is your record's place on the big market's main best-seller board."
-  },
-  "help.stats.col.genre_rank": {
-    "t": "Genre rank",
-    "what": "The song's place on the aimusiclist chart for its own genre (like R&B or Hip-hop).",
-    "when": "Use it to see how your song does among songs of the same style.",
-    "care": "A smaller number is better. A genre chart is smaller than the main chart, so it is easier to get a rank here. – means no genre rank yet.",
-    "like": "It is your place on one shelf of the big market, for example only the R&B shelf."
-  },
-  "help.stats.col.all_rank": {
-    "t": "All songs rank",
-    "what": "The song's place among **every song** people listened to on aimusiclist this week (Friday to Thursday). Below it you see the best rank it ever had.",
-    "when": "Use it even when your song is not in the Top 100. You can still see it climbing.",
-    "click": "Nothing to press. ▲ and a number show how many places it rose since last week. ▼ shows how many it fell.",
-    "care": "A smaller number is better. It changes **every Friday**. A song nobody listened to this week shows –.",
-    "like": "Even if your record is not on the main board, you can still see its number in the big market's full list."
-  },
-  "help.stats.tracks": {
-    "t": "Popular songs",
-    "what": "A table of your songs with their play numbers and ranks. It shows up to 100 songs, best rank first.",
-    "when": "Use it to see which song is your hit right now, and which songs need more love.",
-    "click": "Nothing changes when you look. The **Plays** column follows the period you chose at the top. The aimusiclist columns always show the last 7 days.",
-    "care": "The rank here is the same order as the **Popular** button on your site. It changes once a day. aimusiclist columns appear only when aimusiclist.com sends your numbers.",
-    "like": "It is the best-seller list you hang on your shop wall."
-  },
-  "help.stats.rank_basis": {
-    "t": "How the Popular order is made",
-    "what": "This line says what decides your site's **Popular** order. It is either plays on your site, or aimusiclist plays if your site can't count.",
-    "when": "Read it when you wonder why a song is above another one.",
-    "care": "Only the **last 7 days** count, and only songs that were played get a rank (up to 100). If two songs tie, aimusiclist valid plays and then the newer upload come first. Plays that came through aimusiclist are not used here.",
-    "like": "It is the rule card next to the best-seller list, telling everyone how the list is made."
-  },
-  "help.stats.albums": {
-    "t": "Albums",
-    "what": "A table of your albums. Each row adds up the plays of all songs in that album.",
-    "when": "Use it to see which album people listen to most.",
-    "care": "The table is sorted with the most played album first. A song that is in two albums counts in both.",
-    "like": "It is like counting sales by box set instead of by single record."
-  },
-  "help.stats.album.plays": {
-    "t": "Album plays (chosen days)",
-    "what": "All plays of this album's songs in the chosen period. It adds plays on your site **and** plays that came through aimusiclist.",
-    "when": "Use it to compare albums.",
-    "care": "Bigger is better. An album with many songs can look big just because it has more songs. Look at the **Songs** column too.",
-    "like": "It is the total of every record in one box set that was played, at your shop and at the big market stall."
-  },
-  "help.stats.album.aml_plays7": {
-    "t": "Album aimusiclist plays (7 days)",
-    "what": "All aimusiclist plays of this album's songs in the last 7 days, as aimusiclist counted them.",
-    "when": "Use it to see which album is popular in the big market this week.",
-    "care": "It is always **7 days**, whatever period you chose. Bigger is better.",
-    "like": "It is the big market's own count for your whole box set this week."
-  },
-  "help.stats.listeners": {
-    "t": "Listeners (by plays)",
-    "what": "This card shows who plays your songs: their country, device, language and time of day.",
-    "when": "Use it to decide where to share your music, and in which language to write.",
-    "care": "Your hosting can't count visits, so this card is made from **plays**, not visits. No personal information is kept. The % is the share inside the list you see.",
-    "like": "It is like noticing which towns the people who put your records on come from."
-  },
-  "help.stats.countries": {
-    "t": "Countries",
-    "what": "The countries your listeners or visitors come from. The top 10 are shown, biggest first.",
-    "when": "Use it to choose languages for song titles or to plan sharing in a certain country.",
-    "care": "**Unknown** means the country could not be found. A small % of unknown is normal.",
-    "like": "It is like pins on a world map in your shop, one for each guest's home country."
-  },
-  "help.stats.devices": {
-    "t": "Devices",
-    "what": "What people used to open your site: phone, tablet or computer.",
-    "when": "Use it when you choose a skin (site design). If most people use phones, check how your site looks on a phone.",
-    "care": "Devices that can't be told apart are not shown.",
-    "like": "It is like noticing whether guests came on foot, by bike or by car."
-  },
-  "help.stats.langs": {
-    "t": "Languages",
-    "what": "The language set on your visitors' phones or computers. The top 10 are shown.",
-    "when": "Use it to decide which languages to write your site texts and song titles in.",
-    "care": "This is the language of their device, not always the language they speak best. **Unknown** means the device didn't tell.",
-    "like": "It is like hearing which languages your guests speak when they walk in."
-  },
-  "help.stats.audience": {
-    "t": "Audience",
-    "what": "This card shows who your visitors are: their country, where they came from, their device, their language, and the time of day.",
-    "when": "Use it to decide where to share your music, and in which language to write.",
-    "click": "Nothing changes when you look. Each list follows the period you chose.",
-    "care": "No personal information is kept. Only big groups are counted, like \"Korea\" or \"Phone\". The % is the share inside the list you see.",
-    "like": "It is like a shop owner noticing \"many guests today came from the next town, on foot, in the evening\"."
-  },
-  "help.stats.refs": {
-    "t": "Where visitors came from",
-    "what": "How people found your site, in big groups: typed the address or bookmark, search, social and music apps, aimusiclist.com, other sites, and moves inside your site.",
-    "when": "Use it to see which way of sharing works best for you.",
-    "care": "**Direct / bookmark** also includes links opened from chat apps that don't tell where they came from. **Inside your site** means moving from one page of your site to another.",
-    "like": "It is like asking each guest at the door \"How did you hear about my shop?\""
-  },
-  "help.stats.domains": {
-    "t": "Top referring sites",
-    "what": "The names of the websites that sent the most visitors to your site. Up to 10 are shown.",
-    "when": "Use it to find out which post or page is bringing people. Then you can thank them or share there again.",
-    "care": "Only the site name is shown, not the exact page. Visits from inside your own site are not in this list.",
-    "like": "It is like a list of the neighbor shops whose signs point the way to your shop."
-  },
-  "help.stats.hours": {
-    "t": "Time of day",
-    "what": "Each bar is one hour of the day (0:00 to 23:00). A taller bar means more plays or visits in that hour, added up over the chosen period.",
-    "when": "Use it to choose a good time to share a new song. Share a little before the busiest hours.",
-    "click": "Put your mouse on a bar (or tap it) to see the hour and the number.",
-    "care": "Hours are shown in **your computer's time**. The title shows how far it is from UTC. In a few places that use half-hour time zones, hours stay in UTC.",
-    "like": "It is like knowing your shop is busiest at lunch and after school."
-  },
-  "help.stats.aml.title": {
-    "t": "On aimusiclist.com",
-    "what": "This card shows your numbers on aimusiclist.com: plays, valid plays, likes and playlist adds, with a daily graph and countries.",
-    "when": "Use it to see how your public songs do in the big market.",
-    "click": "Nothing changes when you look. The tiles follow the period you chose at the top.",
-    "care": "These numbers come **once a day** (in the morning). [[Refresh now]] does not change them. If you see \"Not connected\", connect your site to aimusiclist.com first. Only songs you made public on aimusiclist are counted.",
-    "like": "It is the report the big market sends you each morning about your stall."
-  },
-  "help.stats.aml.plays": {
-    "t": "aimusiclist plays",
-    "what": "How many times your songs were played on aimusiclist.com in the chosen period.",
-    "when": "Use it to see if more people hear you in the big market.",
-    "care": "Bigger is better. The arrow compares with the days before. This counts only songs you made public on aimusiclist. If it suddenly drops to 0, check that your songs are still public and your site is still connected.",
-    "like": "It is how many times your records were played at your stall in the big market."
-  },
-  "help.stats.aml.valid": {
-    "t": "Valid plays (30 s+)",
-    "what": "aimusiclist plays where people listened for 30 seconds or more, in the chosen period.",
-    "when": "Use it to see real listening, not quick skips.",
-    "care": "Bigger is better. If it is much smaller than **Plays**, many people skip early. aimusiclist uses valid plays for its fair chart, so this number matters most for your chart rank.",
-    "like": "It is the guests who stayed at your stall long enough to really hear the song."
-  },
-  "help.stats.aml.likes": {
-    "t": "aimusiclist likes",
-    "what": "How many likes your songs got on aimusiclist.com in the chosen period.",
-    "when": "Use it to see which way your fans feel about your new songs.",
-    "care": "Bigger is better. These are likes on aimusiclist, not on your own site. Your own site's likes are in the **Likes ♥** column of the Popular songs table.",
-    "like": "It is like hearts left on your stall's board at the big market."
-  },
-  "help.stats.aml.adds": {
-    "t": "Added to playlists",
-    "what": "How many times people put your songs into their playlists on aimusiclist.com in the chosen period.",
-    "when": "Use it to see if people want to keep listening to your songs again and again.",
-    "care": "Bigger is better. A playlist add is a strong sign: that person plans to come back to the song.",
-    "like": "It is like a guest buying your record to take home, instead of only listening once at the stall."
-  },
-  "help.stats.aml.trend": {
-    "t": "aimusiclist plays per day",
-    "what": "Each bar is one day of plays on aimusiclist.com. A taller bar means more plays that day.",
-    "when": "Use it to see when your songs were popular in the big market, for example the week a song entered a chart.",
-    "click": "Put your mouse on a bar (or tap it) to see the date and the number.",
-    "care": "The graph ends on the same day as your own site's numbers (yesterday, UTC). Empty spots mean 0 or no numbers that day.",
-    "like": "It is a row of coin stacks for your stall at the big market, one stack per day."
-  },
-  "help.stats.aml.countries": {
-    "t": "aimusiclist listener countries",
-    "what": "The countries of people who played your songs on aimusiclist.com. Up to 10 are shown, biggest first.",
-    "when": "Use it to find countries where your music is growing in the big market.",
-    "care": "This list is made by aimusiclist and comes once a day. It can be different from the countries of your own site.",
-    "like": "It is the big market telling you which countries your stall's guests come from."
-  },
-  "help.stats.free.r2_storage": {
-    "t": "Storage space",
-    "what": "How much space your songs and pictures take in your Cloudflare storage. The free plan gives you **10 GB**.",
-    "when": "Check it before you upload many songs or very big files.",
-    "care": "If you go over the free amount, Cloudflare charges your account. Deleting songs you don't need frees space. WAV files are much bigger than MP3 files.",
-    "like": "It is how full your warehouse is."
-  },
-  "help.stats.free.workers": {
-    "t": "Site requests today",
-    "what": "How many times your site was asked for something today (pages, songs, pictures). The free plan allows **100,000 a day**.",
-    "when": "Check it on a day many people visit, like after a big share.",
-    "care": "If you go over 100,000 in a day, your site **stops for the rest of that day** (no charge). It starts again at 00:00 UTC (9 a.m. in Korea).",
-    "like": "It is like a shop door that can open only so many times a day. After that, the door stays shut until tomorrow."
-  },
-  "help.stats.free.r2_class_a": {
-    "t": "Storage writes this month",
-    "what": "How many times something was saved into your storage this month, like uploading a song or changing settings. The free plan allows **1 million a month**.",
-    "when": "Check it if you upload or change things a lot.",
-    "care": "Normal use stays far below the limit. If you go over, Cloudflare charges your account. The count starts again each month.",
-    "like": "It is how many times boxes were put into your warehouse this month."
-  },
-  "help.stats.free.r2_class_b": {
-    "t": "Storage reads this month",
-    "what": "How many times something was taken out of your storage this month, mostly songs being played. The free plan allows **10 million a month**.",
-    "when": "Check it when your songs get many plays.",
-    "care": "If you go over, Cloudflare charges your account. The count starts again each month. Many plays are a good thing, so this bar grows when you are popular.",
-    "like": "It is how many times records were taken out of your warehouse this month."
-  },
-  "help.stats.free.ae": {
-    "t": "Stats records today",
-    "what": "How many lines your site wrote in its stats notebook today (one line for each visit, play or guestbook post). The free amount is **100,000 lines a day**.",
-    "when": "Check it on a very busy day.",
-    "care": "This bar shows only when today's numbers have been counted, for example after [[Refresh now]]. A normal site stays far below the free amount. Your guest pages and songs don't depend on this bar.",
-    "like": "It is how many lines the guest counter wrote in its notebook today."
-  },
-  "help.stats.free.title": {
-    "t": "Free plan room",
-    "what": "Bars that show how much of the Cloudflare free plan your site uses. Your site runs free while each bar stays under 100%.",
-    "when": "Look at it now and then, and always after uploading many songs.",
-    "click": "Nothing changes when you look. A bar turns a warning color at **70%** and a danger color at **90%**.",
-    "care": "If a bar gets near 100%, stop uploading big files and check which bar is full. The free plan is enough for about 1,000 songs (about 10 MB each) and a few thousand visitors a day.",
-    "like": "It is like the meters for water and electricity in your shop. As long as you stay under the free amount, you pay nothing."
-  },
-  "help.an.title": {
-    "t": "Analysis",
-    "what": "This tab shows how your songs move over time: ranks going up and down, songs that are rising, and news from aimusiclist.com.",
-    "when": "Open it once a week to see trends. The **Stats** tab tells you \"how many\". This tab tells you \"going up or down\".",
-    "click": "Looking changes nothing on your site. Pick a period at the top, and the graphs and table follow it.",
-    "care": "Your site writes down one line per day. So on the first day there is nothing to draw. From the next morning, the graphs fill in one day at a time. Records older than about 2 years are removed.",
-    "like": "It is like a diary your shop keeps every day. After some weeks you can flip back and see how things changed."
-  },
-  "help.an.period": {
-    "t": "Period (7 / 30 / 90 days / All)",
-    "what": "These buttons choose how many days the graphs and the table show. **All** shows every day recorded so far.",
-    "when": "Use 7 days for this week, 30 or 90 days for a longer view, and **All** to see the whole story of a song.",
-    "click": "The graphs and the table change right away. **All** may take a few seconds the first time, because older records are opened too.",
-    "care": "Some boxes always look at the last 7 days, no matter what you pick: **My rising songs**, the **7-day change** column and the aimusiclist numbers. **Likes and playlist adds** shows at most 90 days.",
-    "like": "It is like choosing how many pages of your shop diary to read at once."
-  },
-  "help.an.note.start": {
-    "t": "Records start today",
-    "what": "Your site just started writing its daily diary. There are no past days to show yet.",
-    "when": "This shows on the first day after you get this feature.",
-    "click": "Nothing to do. Come back tomorrow. Each morning, one more day is added to the graphs.",
-    "care": "Days before today can't be filled in later, so the graphs start from today.",
-    "like": "It is the first page of a brand-new diary. Tomorrow it will have one line."
-  },
-  "help.an.note.since": {
-    "t": "Recording since",
-    "what": "The first day your site started keeping its daily records. Graphs can't go back further than this day.",
-    "when": "Look at it when a graph seems to start late.",
-    "care": "Records are kept for about 2 years. Older months are removed by themselves.",
-    "like": "It is the date written on the first page of your shop diary."
-  },
-  "help.an.note.feed": {
-    "t": "aimusiclist data",
-    "what": "Once a day your site picks up a small report from aimusiclist.com: rising songs, chart lines and news. This line shows the date of the report you have.",
-    "when": "Look at it when the rising list or news looks old.",
-    "click": "Nothing to press. The report arrives by itself once a day. If it says the data hasn't arrived yet, check back tomorrow.",
-    "care": "Opening this tab many times does not ask aimusiclist again. It only shows the saved report. So it costs you nothing.",
-    "like": "It is like the newspaper the big market drops at your shop door each morning."
-  },
-  "help.an.note.feed_old": {
-    "t": "Today's data didn't arrive",
-    "what": "Your site tried to pick up today's report from aimusiclist.com, but it didn't come. You are seeing the last report.",
-    "when": "This shows up by itself.",
-    "click": "Nothing to do. Your site tries again tomorrow by itself.",
-    "care": "Your own numbers are not affected. Only the aimusiclist boxes may be a day old. If it lasts many days, check your site's connection to aimusiclist.com.",
-    "like": "It is a morning when the newspaper didn't come. Yesterday's paper is still on the table."
-  },
-  "help.an.news": {
-    "t": "aimusiclist news",
-    "what": "The 5 newest messages from aimusiclist.com. **Chart report** tells you about the charts. **Notice** tells you about changes to the service.",
-    "when": "Read it when you see a dot on the **Analysis** tab. The dot means there is new news.",
-    "click": "Press **Read more** to open the full story on aimusiclist.com in a new tab. Opening this tab clears the dot.",
-    "care": "News comes once a day with the aimusiclist data. Pictures are not shown here, to keep this screen light.",
-    "like": "It is the notice board of the big market, with the latest five posters."
-  },
-  "help.an.rank.basis": {
-    "t": "Which rank to draw",
-    "what": "Choose which rank the graph shows. **aimusiclist rank** is the place among all songs on aimusiclist. **My site rank** is your site's Popular order. **Both** draws two graphs.",
-    "when": "Use aimusiclist rank to see how you do in the big market, and my site rank to see what your own visitors like.",
-    "click": "The graph changes right away. Your song picks go back to the top 3 songs. This choice also changes **My rising songs** and the **7-day change** column.",
-    "care": "At first the graph uses aimusiclist rank if it exists. A song that was never ranked does not appear in the list to pick.",
-    "like": "It is like choosing between the big market's board and your own shop's board."
-  },
-  "help.an.rank": {
-    "t": "Rank changes",
-    "what": "A line graph of your songs' ranks, day by day. Each song has its own color, line style and dot shape.",
-    "when": "Use it to see if a song is climbing, falling, or staying still, and to compare a few songs.",
-    "click": "Pick songs below the title. Put your mouse on a dot (or tap it) to see the song, the date and the rank.",
-    "care": "**Higher on the graph is better** (1 is at the top). If ranks are very far apart, the scale is squeezed so all lines fit. Then the gaps between tick lines are not equal.",
-    "like": "It is like a mountain-climbing map. Each song is a climber, and the top of the map is the peak."
-  },
-  "help.an.rank.pick": {
-    "t": "Pick songs",
-    "what": "The song names under this line are switches. A checked song gets a line on the graph.",
-    "when": "Pick a few songs you want to compare, like your newest song and your best song.",
-    "click": "Tap a song name to add it or take it away. The graph changes right away. At first, your 3 best-ranked songs are picked.",
-    "care": "You can pick **up to 8 songs**. After 8, the other names can't be checked until you remove one. Your picks are not saved. They reset when you change the rank type.",
-    "like": "It is like choosing which climbers to follow on the mountain map."
-  },
-  "help.an.rank.gap": {
-    "t": "Breaks in a line",
-    "what": "A break means that song had no rank on that day.",
-    "when": "Read it when a line stops and starts again.",
-    "care": "This is normal. A song gets no rank when nobody played it in the last 7 days, or when that day's numbers didn't arrive. A single dot without a line means only one day had a rank.",
-    "like": "It is like a climber who stepped off the path for a while, then came back."
-  },
-  "help.an.sort": {
-    "t": "Sort",
-    "what": "Choose the order of the table. **Most played**, **Listening time**, **Rising** (biggest rank jump this week) or **Newest** (latest upload first).",
-    "when": "Use Rising to find songs to share now. Use Newest to check how new songs are doing.",
-    "click": "The table changes order right away. Nothing is saved.",
-    "care": "Songs with the same value are sorted by title. In **Rising**, songs that just got a rank (NEW) come after every song with a real change, and songs with no rank come last.",
-    "like": "It is like arranging the records on your shelf by sales, by length of play, by trend or by arrival date."
-  },
-  "help.an.table": {
-    "t": "My songs at a glance",
-    "what": "A table of all your songs with plays, listening time, aimusiclist rank, 7-day change and upload date.",
-    "when": "Use it to find your strongest songs and songs that are just starting to rise.",
-    "click": "Use the sort buttons next to the title to change the order. Up to 200 songs are shown.",
-    "care": "Only songs with a sound file are listed. On a small phone screen, the **Uploaded** column is hidden to save space.",
-    "like": "It is the full price list of every record on your shop's shelves."
-  },
-  "help.an.own_off": {
-    "t": "Plays on my site aren't counted",
-    "what": "Your site can't count its own plays yet. So the **Plays** column shows aimusiclist plays from the last 7 days instead.",
-    "when": "This shows up by itself.",
-    "click": "Nothing to press. If you turn on play counting (see the notices on the **Stats** tab), this column switches to your own plays.",
-    "care": "In this case, Plays doesn't follow the period buttons. It is always the last 7 days.",
-    "like": "Your shop has no counter at the door, so you borrow the big market's numbers for now."
-  },
-  "help.an.col.plays": {
-    "t": "Plays",
-    "what": "How many times the song was played on your site in the chosen period.",
-    "when": "Use it to find your most played songs.",
-    "care": "Bigger is better. Plays that came through aimusiclist are not in here. – means there is no number for this song.",
-    "like": "It is how many times this record was put on your shop's record player."
-  },
-  "help.an.col.time": {
-    "t": "Listening time",
-    "what": "About how long people listened to this song in total. It is **plays × song length**.",
-    "when": "Use it to compare a short song and a long song more fairly.",
-    "care": "This is an **estimate**. Your site does not know if a listener stopped halfway, so the real time may be shorter. Songs with no length saved show –.",
-    "like": "It is like guessing how long the record player ran: number of spins times the length of one side."
-  },
-  "help.an.col.rank": {
-    "t": "aimusiclist rank",
-    "what": "The song's latest place among all songs on aimusiclist.",
-    "when": "Use it to see which of your songs does best in the big market.",
-    "care": "A smaller number is better. It changes once a week (on Friday). – means no rank yet, which is normal for a song nobody played this week.",
-    "like": "It is your record's number in the big market's full list."
-  },
-  "help.an.col.rise": {
-    "t": "7-day change",
-    "what": "How many places the song's rank moved compared to 7 days ago.",
-    "when": "Use it to spot songs that are starting to climb.",
-    "click": "Nothing to press. ▲ means it went up that many places, ▼ means down, – means no change. **NEW** means it had no rank 7 days ago.",
-    "care": "▲ is good. It uses the rank type you chose in **Rank changes** (aimusiclist or my site). If a day is missing, the nearest of the 3 days before is used.",
-    "like": "It is like checking how many steps up the mountain a climber went this week."
-  },
-  "help.an.col.uploaded": {
-    "t": "Uploaded",
-    "what": "The day you uploaded the song to your site.",
-    "when": "Use it to compare new songs with old ones.",
-    "care": "On small phone screens this column is hidden. Turn the phone sideways or use a computer to see it.",
-    "like": "It is the date stamped on the box when a record arrived at your shop."
-  },
-  "help.an.mine": {
-    "t": "My rising songs",
-    "what": "Up to 5 of your songs whose rank rose the most this week, with a small line of the last 14 days.",
-    "when": "Use it to choose which song to share now. A song that is already rising grows faster with a little push.",
-    "click": "Nothing to press. Each card shows how many places it rose and the rank from 7 days ago to now.",
-    "care": "It always looks at the **last 7 days**. It follows the rank type you chose in **Rank changes**, shown at the end of the small line under the title. Only songs that really went up are listed.",
-    "like": "It is the \"hot this week\" corner of your shop."
-  },
-  "help.an.aml.genre": {
-    "t": "Genre",
-    "what": "Choose a genre to see only rising songs of that genre. **All genres** shows the whole list.",
-    "when": "Pick your own genre to see who you are up against.",
-    "click": "The list changes right away. Nothing is saved.",
-    "care": "Only genres that have rising songs today are in the list.",
-    "like": "It is like walking only along the R&B aisle of the big market."
-  },
-  "help.an.aml": {
-    "t": "Rising on aimusiclist",
-    "what": "Songs from everyone on aimusiclist that are climbing fast right now. Your own songs are marked **My song**.",
-    "when": "Use it to see what kind of music is popular now, and to find artists to learn from.",
-    "click": "Press a title to open that song's page on aimusiclist in a new tab. You can listen there. Songs are not played on this screen.",
-    "care": "This list comes once a day with the aimusiclist data. ▲ shows how many places it rose, **NEW** means a new entry. The listener number is how many people listened.",
-    "like": "It is like walking through the big market to see which stalls have long lines today."
-  },
-  "help.an.s1": {
-    "t": "New song starts",
-    "what": "A graph of how plays on your site add up in the first 7 days after each new song was uploaded. Up to 6 of your newest songs are shown.",
-    "when": "Use it to compare your new song's start with earlier songs. Did this one start stronger?",
-    "click": "Put your mouse on a dot (or tap it) to see the song, the day and the total plays. The list under the graph tells which line is which song.",
-    "care": "Only songs uploaded **after recording started** appear. If your site can't count its own plays, this box stays empty.",
-    "like": "It is like a race where every new record starts at zero, and you watch who runs farthest in the first week."
-  },
-  "help.an.s2": {
-    "t": "Distance to the Top 100",
-    "what": "For up to 5 of your songs, this tells you about how far they are from the aimusiclist Top 100 chart.",
-    "when": "Use it to set a goal, like \"about 20 more listeners this week\".",
-    "click": "Nothing to press. Each line says if the song is already in the Top 100, how many more listeners it may need, or that it may be close.",
-    "care": "This is a **guess**, not a promise. The real chart also checks other things, so a song can be close and still not get in. If the Top 100 isn't full yet, songs that pass the entry rule get in.",
-    "like": "It is like a sign on the mountain path: \"about 200 steps to the top\"."
-  },
-  "help.an.s2.note": {
-    "t": "Why it is an estimate",
-    "what": "aimusiclist does not tell your site the exact number of listeners. So this box guesses from aimusiclist **valid plays** in the last 7 days.",
-    "when": "Read it if the numbers in this box seem strange.",
-    "care": "aimusiclist counts **one play per person per day**. So the real number of different listeners may be smaller than the plays. Treat the result as a rough guide only.",
-    "like": "It is like guessing how many people visited from the number of footprints. Some people walked by twice."
-  },
-  "help.an.s3": {
-    "t": "Likes and playlist adds",
-    "what": "How many likes and playlist adds your songs got on aimusiclist, day by day, and which songs got the most.",
-    "when": "Use it to see which songs people really love, not only listen to once.",
-    "click": "Put your mouse on a bar (or tap it) to see the date and the number.",
-    "care": "Bigger is better. It shows at most the last **90 days**, even if you pick **All**. Numbers come once a day from aimusiclist.",
-    "like": "It is like counting the hearts and the \"take home\" stickers on your stall in the big market."
-  },
-  "help.an.s3.likes": {
-    "t": "Likes on aimusiclist",
-    "what": "Each bar is one day. It shows how many likes all your songs got on aimusiclist that day.",
-    "when": "Use it to see if likes grow after you release or share a song.",
-    "care": "Bigger is better. These are aimusiclist likes only. Likes on your own site are in the **Stats** tab.",
-    "like": "It is like a daily count of hearts on your stall's board."
-  },
-  "help.an.s3.adds": {
-    "t": "Added to playlists",
-    "what": "Each bar is one day. It shows how many times people put your songs into their playlists on aimusiclist that day.",
-    "when": "Use it to see if people want to keep your songs and listen again.",
-    "care": "Bigger is better. A playlist add is one of the strongest signs that someone likes a song.",
-    "like": "It is like counting the guests who bought your record to take home each day."
-  },
-  "help.an.s3.top": {
-    "t": "Most liked and added",
-    "what": "Up to 5 of your songs that got the most likes (♥) and playlist adds (+) on aimusiclist in the last 7 days.",
-    "when": "Use it to pick a song for your next post or to put first in an album.",
-    "care": "It is always the **last 7 days**. Songs are ordered by likes and adds added together.",
-    "like": "It is the \"fan favorites\" shelf in your shop."
-  },
-  "help.an.s4": {
-    "t": "My place in my genre",
-    "what": "For up to 6 of your songs, this shows the rank on the aimusiclist chart of that song's genre, and the top % among songs.",
-    "when": "Use it to see how strong your song is among songs of the same style.",
-    "click": "Nothing to press. **in the Top 20** is added when the song is among the top 20 of its genre.",
-    "care": "A smaller rank and a smaller % are better (top 1% is great). If the genre size is unknown, the % is counted among all songs on aimusiclist. A song with no genre rank yet says so.",
-    "like": "It is like knowing your place on the R&B shelf of the big market, not the whole market."
-  },
+  "help.tracks.up_album": {
+    "t": "Album for these songs",
+    "what": "Every song goes into an album. Pick one of your albums, or choose [[Make a new album]] and give it a name.",
+    "when": "Choose this first, before picking files. A single song with an empty name becomes a single named after the song.",
+    "care": "Songs added to an existing album follow that album's sharing and its scheduled time."
+  },
+  "help.tracks.up_vis": {
+    "t": "Sharing for the new album",
+    "what": "Public = the new album and its songs appear on your site and on aimusiclist.com. Private = only you can see them here.",
+    "when": "Pick it once for the whole upload. You can change it later in the album list.",
+    "care": "Private songs are hidden on your own site too.",
+    "like": "Like choosing whether new records go straight onto the shelves or stay in the back room."
+  },
+  "help.tracks.up_pub": {
+    "t": "When to go public",
+    "what": "Go public right away, or on a date and time you choose.",
+    "when": "Use a scheduled time to release albums one by one. Until then the album and its songs are hidden everywhere.",
+    "care": "The time uses this device's time zone."
+  },
+  "help.site.bgm": {
+    "t": "Video background music",
+    "what": "Lets other people use your songs as background music in their videos (for example, a video-making program).",
+    "when": "Turn it on if you are happy for your songs to be used this way."
+  },
+  "help.site.bgm_switch": {
+    "t": "Allow as video background music",
+    "what": "On: your public songs appear in aimusiclist's background-music search, and anyone may use them in a video for free.",
+    "when": "Off by default. Turn it on only if you agree.",
+    "care": "In return, the video description must name your channel address as the source. You can leave out single songs in each song's edit screen. Turning it off stops new use; videos already made stay as they are."
+  },
+  "help.site.games": {
+    "t": "Games",
+    "what": "Settings for the 🎮 button in the big player. Listeners can play a short game while listening to your songs.",
+    "when": "Come here to show or hide the game button."
+  },
+  "help.site.games_switch": {
+    "t": "Show the 🎮 game button",
+    "what": "Shows or hides the 🎮 button on the song picture in the big player (and in the player bar on wide screens). It is on at first.",
+    "when": "Keep it on so listeners stay longer with your music. Turn it off if you don't want games on your site.",
+    "click": "It saves the moment you click. Pages update right away.",
+    "care": "Games come from a separate AIMusicList games server, not your Cloudflare account — no extra requests or storage for you. Every song gets the same random games, so no song gets an advantage in the charts.",
+    "like": "It is like a small arcade machine in the corner of a record shop: people keep listening while they play."
+  },
+  // (PROMPT-1·2) 곡 프롬프트·프롬프트로 채우기
+  "help.tracks.prompt": {
+      "t": "Prompt",
+      "what": "The words you gave the music AI to make this song — for example the style text you typed in Suno.",
+      "when": "Add it when you want other people to see how the song was made. It also lets [[Fill from prompt]] pick the genres for you.",
+      "click": "Type or paste the prompt. It is saved together with the song when you press [[Save track]]. An empty box deletes the prompt.",
+      "care": "Up to 3,000 characters. It is never shown on your own site or in the song list that aimusiclist.com reads. Only people who are signed in to AIMusicList Player for PC can read a public prompt.",
+      "like": "It is the recipe card for the song."
+  },
+  "help.tracks.prompt_public": {
+      "t": "Public",
+      "what": "Chooses who can read this prompt. Checked = signed-in AIMusicList Player users can read it. Unchecked = only you can see it here.",
+      "when": "Uncheck it when the prompt is your secret recipe.",
+      "click": "The choice is saved with the song when you press [[Save track]] (or with the upload).",
+      "care": "Listeners see the same message for a private prompt and for a song with no prompt, so nobody can tell which it is.",
+      "like": "It is choosing whether to pin the recipe on the shop wall or keep it in your notebook."
+  },
+  "help.tracks.prompt_fill": {
+      "t": "Fill from prompt",
+      "what": "Reads the genre and mood words in the prompt and fills in the main genre, sub-genres 1·2, extra info (mood) and, for a Suno-style prompt, the AI tool.",
+      "when": "Use it when you have the song's prompt but not the AI result line above.",
+      "click": "The boxes it changed glow for a moment. It works only in your browser — nothing is sent anywhere. Song language is left as it is.",
+      "care": "It is not as accurate as the AI result above. Words after Exclude styles: are ignored. Check the boxes and fix anything that is off before saving.",
+      "like": "It is a shop assistant reading the label on the record and putting it on the right shelf — a quick guess, not an expert's."
+  },
+  "help.tracks.uf_prompt": {
+      "t": "Prompt (upload)",
+      "what": "The prompt of this file's song. You can leave it empty.",
+      "when": "Paste it if you have the prompt you used to make the song. [[Fill from prompt]] then picks this file's genres for you.",
+      "click": "It is saved together with the song when you press upload. Checked Public = signed-in AIMusicList Player users can read it.",
+      "care": "Up to 3,000 characters. It never appears on your site.",
+      "like": "It is clipping the recipe card to the record before it goes on the shelf."
+  }
 });

@@ -158,10 +158,59 @@ export async function getUsage(env, admin, force) {
       value = { ok: false, at: nowIso(), error: { code: e.code || 'err.cf.unreachable', params: e.params }, limits: FREE };
       const { data } = await getJson(env, KEY.usage);
       if (data && data.ok) value.last = { at: data.at, items: data.items }; // 마지막으로 성공한 값
+      value.flag = await readUsageFlag(env).catch(() => null);   // (USAGE-WARN) 못 읽어도 오늘 남겨 둔 80%·100% 표시는 보여 준다
     }
   }
   memo = { at: nowMs, value };
-  if (value.ok) await env.BUCKET.put(KEY.usage, JSON.stringify(value), { httpMetadata: { contentType: 'application/json' } });
+  if (value.ok) {
+    await env.BUCKET.put(KEY.usage, JSON.stringify(value), { httpMetadata: { contentType: 'application/json' } });
+    await saveUsageFlag(env, value.items, value.at).catch(() => {});   // (USAGE-WARN) 단계가 바뀔 때만 표시 쓰기
+  }
   return { ...value, cached: false };
 }
 export function clearUsageMemo() { memo = null; }
+
+// ── (USAGE-WARN 3.76.0, 형 12-16) 오늘 Workers 요청 80%·100% 표시 ───────────────────────
+// 방문자가 많아 무료 사용량이 차는 건 좋은 일 — 화면은 주황 글씨 한 줄만(빨강·깜빡임·창 없음). 기준 80% 고정.
+//   level: 0 = 보통, 80 = 80% 넘음, 100 = 다 씀(방문자에게 Cloudflare 안내 화면, UTC 0시 = 한국 오전 9시에 다시 열림)
+//   meta/usage_flag.json = {day:'YYYY-MM-DD'(UTC), level, pct, at} — 오늘 단계가 바뀔 때만 쓴다(하루 최대 몇 번).
+//   다른 날 표시는 0 으로 본다(날이 바뀌어도 지우러 쓰지 않음). 방문자 요청에서는 읽지도 쓰지도 않는다.
+export const WARN_PCT = 80;
+export function workersLevel(items) {
+  const w = items && items.workers_requests;
+  if (!w || !w.limit) return null;
+  const pct = Math.floor(w.used / w.limit * 100);
+  return { pct, level: pct >= 100 ? 100 : pct >= WARN_PCT ? 80 : 0 };
+}
+const dayOf = (iso) => String(iso || '').slice(0, 10);
+export function flagToday(data, now) {
+  return data && data.day === dayOf(now || nowIso()) && (data.level === 80 || data.level === 100) ? data : null;
+}
+export async function readUsageFlag(env) {
+  const { data } = await getJson(env, KEY.usageFlag);
+  return flagToday(data);
+}
+// 단계가 바뀔 때만 1번 쓰기. 돌려주는 값 = 썼으면 true
+export async function saveUsageFlag(env, items, at) {
+  const lv = workersLevel(items);
+  if (!lv) return false;
+  at = at || nowIso();
+  const { data } = await getJson(env, KEY.usageFlag);
+  const cur = flagToday(data, at);
+  if ((cur ? cur.level : 0) === lv.level) return false;
+  await env.BUCKET.put(KEY.usageFlag, JSON.stringify({ day: dayOf(at), level: lv.level, pct: lv.pct, at }), { httpMetadata: { contentType: 'application/json' } });
+  return true;
+}
+
+// cron(1분마다 불림) — 1시간에 1번(내 분)만 Cloudflare 분석에 물어 표시를 남긴다(②). 아티스트가 관리 화면을 열지 않아도 남는다.
+//   부담: 1시간에 바깥 요청 1번 + R2 읽기 2번(admin·표시), 쓰기는 단계가 바뀔 때만. meta/usage.json(10분 캐시)은 쓰지 않는다.
+export async function cronUsage(env, scheduledTime, inMyHour, loadAdmin) {
+  if (!(await inMyHour(env, scheduledTime))) return null;
+  const { data: admin } = await loadAdmin(env);
+  const cf = admin && admin.cf || {};
+  if (!cf.token || !cf.account_id) return null;               // 토큰 없는 옛 설치본: 아무것도 안 함
+  let items;
+  try { items = await fetchUsage(env, cf.token, cf.account_id); } catch { return null; }   // 못 읽으면 다음 시간에
+  memo = { at: Date.now(), value: { ok: true, at: nowIso(), items, limits: FREE } };    // 메모리만 (관리 화면이 바로 쓸 수 있게)
+  return saveUsageFlag(env, items, nowIso());
+}

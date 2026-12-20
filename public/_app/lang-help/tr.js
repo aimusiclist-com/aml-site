@@ -374,7 +374,7 @@ AMLHelp.add('tr', {
     "what": "Profil fotoğrafını daireye sığdıran penceredir. Yüzün veya logon, sitende ve aimusiclist.com'da yuvarlak görünür.",
     "when": "Profil resmi seçtiğinde kendiliğinden açılır.",
     "click": "Daire ortada durur, sen altındaki fotoğrafı hareket ettirirsin. Sürükle, yakınlaştırma çubuğu, fare tekerleği, iki parmak, ok tuşları veya + / − kullan. Kaydetmek için [[Uygula]], vazgeçmek için [[İptal]] veya Esc.",
-    "care": "Yalnızca dairenin içi kullanılır. Orijinal fotoğrafın yerine 400×400 boyutunda küçük kopya yüklenir.",
+    "care": "Yalnızca dairenin içi kullanılır. Orijinal fotoğrafın yerine 800×800 boyutunda küçük kopya yüklenir.",
     "like": "Fotoğrafın arkasında durduğu yuvarlak pencereyi yüzün ortalanana kadar ayarlamak gibi."
   },
   "help.img.crop_zoom": {
@@ -416,22 +416,6 @@ AMLHelp.add('tr', {
     "care": "Site bilgileri bölümünden sonra değiştirebilir veya silebilirsin.",
     "like": "Fotoğrafını tabela ustasına vermek gibi."
   },
-  "help.tab.tracks": {
-    "t": "Şarkılar",
-    "what": "Şarkılarını yönettiğin yerdir. Yükler, başlık, tür, dil, resim ve sözlerini düzenler; hangilerinin aimusiclist.com'da herkese açık olacağını seçersin.",
-    "when": "Yeni şarkı eklemek veya eskisini değiştirmek istediğinde aç.",
-    "click": "Sekmeye basmak yalnızca görünümü değiştirir. İçindeki birçok değişiklik yapıldığı anda kaydedilir.",
-    "care": "Bir seferde en fazla 20 şarkı; her biri 15 MB ve 30 saniye–15 dakika olabilir. Bir ana tür ve en fazla iki ek tür seçilir. En az 10 şarkı açık kalmalı (daha az şarkın varsa hepsi). Silinen şarkı geri getirilemez.",
-    "like": "Plakları getirdiğin, etiketlediğin ve pazarda sergilenecekleri seçtiğin depo gibi."
-  },
-  "help.tab.albums": {
-    "t": "Albümler",
-    "what": "Şarkılarını başlık, kapak resmi ve kısa açıklamayla bir albümde toplarsın.",
-    "when": "Şarkı grubunu birlikte göstermek istediğinde aç.",
-    "click": "Sekme yalnızca görünümü değiştirir. Ses dosyası olan 6–35 şarkılı albüm kaydedilince veya seçtiğin zamanda aimusiclist.com'da yayımlanır.",
-    "care": "6'dan az şarkılı albüm oluşturabilirsin ama gizli kalır. Açıklama en fazla 200 karakterdir. Albüm açıkken içindeki şarkıları gizleyemezsin.",
-    "like": "Plakları özel kapaklı tek kutu setinde toplamak gibi."
-  },
   "help.tab.skins": {
     "t": "Temalar",
     "what": "Sitenin renklerini, yazılarını ve düzenini belirler. Hazır tema kullanabilir, galeriden kurabilir veya kendin yükleyebilirsin.",
@@ -463,22 +447,6 @@ AMLHelp.add('tr', {
     "click": "Sekme yalnızca görünümü değiştirir. Kılavuz adımları gösterir (yaklaşık 10 dakika). Bağlarken adres önce kontrol edilir, sonra aimusiclist.com'a bildirilir.",
     "care": "Eski adrese gelenler yeni adrese yönlendirilir; çalma listelerindeki şarkılar çalışır. meshmelo sitelerinde alan adını meshmelo hesabından bağlarsın.",
     "like": "Dükkânına kısa ve akılda kalıcı sokak adresi vermek gibi."
-  },
-  "help.tab.stats": {
-    "t": "İstatistikler",
-    "what": "Sitenin günlük ziyaret ve dinlenme sayıları, sevilen şarkılar ve albümler, ülkeler, ziyaret kaynakları, cihaz ve diller ile aimusiclist.com sayılarını gösterir.",
-    "when": "Kimin ne dinlediğini veya paylaştığın bağlantının ziyaretçi getirip getirmediğini öğrenmek için aç.",
-    "click": "Sekme sayıları yükler. Günde bir kez güncellenir. [[Şimdi yenile]] bugünkü sayıları hemen hesaplar; dakikada bir kullanılabilir.",
-    "care": "Giriş yapmışken kendi ziyaretlerin sayılmaz. aimusiclist.com sayıları sabahları günde bir kez güncellenir. Bazı kurulumlarda ziyaret veya dinlenme sayılamaz; sekme nedeni ve açılacak ayarı anlatır.",
-    "like": "Dükkânın ziyaret ve satış defterinin senin için toplanmış hâli gibi."
-  },
-  "help.tab.analysis": {
-    "t": "Analiz",
-    "what": "Şarkılarının aimusiclist.com'daki gidişatını ayrıntılı gösterir: sıra değişimi, yükselen şarkılar, yenilerin başlangıcı, Top 100'e mesafe, beğeniler, listeye eklemeler ve türündeki yerin. Haberler de buradadır.",
-    "when": "Hangi şarkıların büyüdüğünü ve sonra ne paylaşacağını anlamak istediğinde aç.",
-    "click": "Kaydedilmiş sayılar açılır; günde bir kez toplandığından sürekli açmak bir şeyi değiştirmez. Sekmedeki nokta yeni aimusiclist haberi demektir, açınca kaybolur.",
-    "care": "Yeni sitenin başta gösterecek az verisi olur. Günler geçtikçe grafikler dolar.",
-    "like": "Büyük pazardan plaklarının ne kadar ilgi gördüğünü anlatan haftalık rapor gibi."
   },
   "help.top.mm_two_screens": {
     "t": "Yönetim için iki sayfan var",
@@ -689,12 +657,11 @@ AMLHelp.add('tr', {
     "like": "Etiketlemeden önce değiştireceğin plakları parmağınla işaretlemek gibi."
   },
   "help.tracks.pub": {
-    "t": "aimusiclist'te herkese açık",
-    "what": "Her satırdaki anahtar şarkının aimusiclist.com'da da görünmesini belirler. Açık da olsa kapalı da olsa kendi sitende kalır.",
-    "when": "Daha çok kişi dinlesin istiyorsan aç, yalnızca kendi sitende olsun istiyorsan kapat.",
-    "click": "Bastığın anda kaydedilir. Açarsan 1–2 dakikada aimusiclist.com'da görünür, kapatırsan oradan kaldırılır.",
-    "care": "10 veya daha çok şarkın varsa en az 10'u açık kalmalıdır. Daha azsa hepsi açık kalır (başlığın altındaki kuralı oku). Soluk anahtar şarkının açık veya ileride açılacak bir albümde olduğu anlamına gelir; önce albümü gizle.",
-    "like": "Dükkânındaki plaklardan hangilerini büyük pazarın (aimusiclist.com) rafına koyacağını seçmek gibi."
+    "t": "Herkese açık / Gizli",
+    "what": "Her satırdaki kutu: Herkese açık = şarkı sitende ve aimusiclist.com'da (ve AIMusicList Player'da). Gizli = hiçbir yerde görünmez.",
+    "when": "Dinlenmesini ve listelere girebilmesini istediğin şarkıları herkese açık yap. Bir şarkıyı her yerde gizlemek için (örneğin düzeltirken) gizli yap.",
+    "care": "Herkese açık bir albümdeki şarkı albümü izler — önce albümü gizli yap. \"Yalnızca sitem\" artık yok — böyle şarkılar gizli oldu.",
+    "like": "Herkese açık, plağı aynı anda vitrinine ve büyük pazarın rafına koymaktır; gizli, depoda tutmaktır."
   },
   "help.tracks.col_title": {
     "t": "Başlık",
@@ -848,12 +815,11 @@ AMLHelp.add('tr', {
     "like": "Dilsiz etiketli bütün plakları tek masaya toplayıp birlikte etiketlemek gibi."
   },
   "help.tracks.aml_box": {
-    "t": "aimusiclist.com'da da yayımla",
-    "what": "Şarkının aimusiclist.com'a da gönderilip gönderilmeyeceğini belirler. Kendi sitende her durumda görünür.",
-    "when": "Dünya dinlesin ve Top 100 şansı olsun istiyorsan işaretli tut; yalnızca sitende kalsın istiyorsan kaldır.",
-    "click": "Şarkı yüklenince veya [[Şarkıyı kaydet]] düğmesine basınca kaydedilir. Yayımlananlar birkaç dakika içinde aimusiclist.com'da görünür. Sonra listeden değiştirebilirsin.",
-    "care": "En az 10 şarkı açık kalmalıdır (toplam 10'dan azsa hepsi). Bu yüzden yeni şarkı işaretsiz olsa bile açılabilir veya işaretsiz kaydetme reddedilebilir. Açık albümdeki şarkının işareti sabit kalır; önce albümü gizle.",
-    "like": "Dükkânındaki plaklardan hangilerinin büyük pazarda da sergileneceğini seçmek gibi."
+    "t": "Herkese açık",
+    "what": "İşaretli = şarkı sitende ve aimusiclist.com'da (ve AIMusicList Player'da) herkese açık. İşaretsiz = gizli, her yerde saklı.",
+    "when": "Dünyanın duymasını ve listelere girme şansı olmasını istediğin şarkılarda işaretli bırak.",
+    "care": "Herkese açık bir albümdeki şarkıda bu kutu, albüm gizli olana kadar işaretli kalır.",
+    "like": "İşaretlemek plağı hem vitrinine hem büyük pazarın rafına koyar."
   },
   "help.tracks.upload": {
     "t": "Şarkı yükle",
@@ -873,7 +839,7 @@ AMLHelp.add('tr', {
   },
   "help.tracks.name_tags": {
     "t": "Dosya adındaki ( ) bölümünden tür, duygu ve dili oku",
-    "what": "Açıksa 'Midnight Rain (R&B, Neo Soul; Romantic, en)' gibi adları otomatik çözer. Kutuları doldurur, başlığı 'Midnight Rain' yapar.",
+    "what": "Açıksa 'Midnight Rain(rb ns,ro lo,en)' gibi adları otomatik çözer. Kutuları doldurur, başlığı 'Midnight Rain' yapar.",
     "when": "Şarkılara yapay zekâ kılavuzundaki gibi ad veriyorsan açık tut. ( ) asıl başlığın parçasıysa kapat.",
     "click": "Liste hemen yeniden okunur. Yalnızca elle değiştirmediğin kutular doldurulur. Tarayıcı seçimini hatırlar.",
     "care": "';' işaretinden önce türler (ilki ana tür), sonra duygu ve dil kodu gelir. Tanınmayan kelimeler atlanıp gri gösterilir. (Live) veya (feat. X) gibi ifadeler başlıkta kalır.",
@@ -980,7 +946,7 @@ AMLHelp.add('tr', {
     "what": "Bilgisayarından resim seçip şarkı görseli olarak kullanmanı sağlar.",
     "when": "Şarkıya özel görsel eklemek veya mevcut resmi değiştirmek için kullan.",
     "click": "Resmi kırpıp küçülteceğin pencere açılır. [[Görseli kaydet]] düğmesine basınca hemen kaydedilir ve sitende görünür. Açık şarkının resmi biraz sonra aimusiclist.com'da da görünür.",
-    "care": "JPG, PNG, WebP veya GIF; en fazla 2 MB. Orijinal dosyan değil, küçültülmüş resim yüklenir.",
+    "care": "JPG, PNG, WebP veya GIF; en fazla 10 MB. Orijinal dosyan değil, küçültülmüş resim yüklenir.",
     "like": "Plağa yeni bir kapak takmak gibi."
   },
   "help.tracks.image_reset": {
@@ -1231,12 +1197,11 @@ AMLHelp.add('tr', {
     "like": "Dükkânındaki albüm rafı gibi. Anahtar hangilerinin büyük pazara da gideceğini belirler."
   },
   "help.albums.pub_switch": {
-    "t": "aimusiclist'te herkese açık",
-    "what": "Albümün aimusiclist.com'da da görünüp görünmeyeceğini belirler. Her iki durumda da kendi sitende vardır.",
-    "when": "Daha çok kişi bulsun istiyorsan aç, aimusiclist.com'dan kaldırmak için kapat.",
-    "click": "Bastığında hemen kaydedilir. Açınca albüm ve bütün şarkıları 1–2 dakikada aimusiclist.com'da görünür; kapatınca oradan kaybolur. Tek tek açtığın şarkılar açık kalır.",
-    "care": "Gri anahtar, albümde ses dosyalı 6–35 şarkı olmadığı anlamına gelir; nedenini görmek için bas. Kapatmak sitende 10'dan az açık şarkı bırakacaksa reddedilebilir.",
-    "like": "Dükkânındaki albümlerden hangilerini büyük pazar rafına koyacağını seçmek gibi."
+    "t": "Herkese açık / Gizli",
+    "what": "Her satırdaki kutu, albümün ve tüm şarkılarının herkese açık (siten + aimusiclist.com) mı yoksa gizli (hiçbir yer) mi olduğunu belirler.",
+    "when": "Albüm dinlenmeye hazır olunca herkese açık seç. Her yerden kaldırmak için gizli seç.",
+    "care": "Albümdeki tüm şarkılar onunla birlikte değişir. Herkese açık albümler bir iki dakika içinde aimusiclist.com'da görünür.",
+    "like": "Bütün plak kutusunun vitrine ve pazara mı, yoksa depoya mı gideceğine sen karar verirsin."
   },
   "help.albums.col_title": {
     "t": "Albüm başlığı",
@@ -1328,7 +1293,7 @@ AMLHelp.add('tr', {
     "what": "Albüm kapağı için cihazından resim seçmeni sağlar. Sonra küçük bir pencere resmin hangi bölümünün kullanılacağını seçtirir.",
     "when": "Kapak eklemek veya mevcut kapağı değiştirmek için bas.",
     "click": "Penceredeki [[Görseli kaydet]] düğmesine basınca burada 'Yeni kapak' görünür ama henüz kaydedilmez. [[Albümü kaydet]] düğmesiyle kaydedilir. Yanındaki [[İptal]] yeni resmi kaldırır.",
-    "care": "JPG, PNG, WebP veya GIF biçiminde, en fazla 2 MB resim seçebilirsin. Asıl resmin değil, küçük kopyası yüklenir.",
+    "care": "JPG, PNG, WebP veya GIF biçiminde, en fazla 10 MB resim seçebilirsin. Asıl resmin değil, küçük kopyası yüklenir.",
     "like": "Fotoğraf seçip plak kapağına uyacak şekilde kesmek gibi."
   },
   "help.albums.cover_delete": {
@@ -1725,7 +1690,7 @@ AMLHelp.add('tr', {
     "what": "Sitenin iki resmidir: en üstte geniş banner, profilinde yuvarlak resim.",
     "when": "Sitene kişisel görünüm vermek için ekle, istediğinde değiştir.",
     "click": "Resmi seçip düzenleme penceresinde kaydettiğinde hemen kaydedilir. Bu kartın ayrıca kaydet düğmesi yoktur.",
-    "care": "En fazla 2 MB JPG, PNG, WebP veya GIF seçebilirsin. Orijinali değil, küçük son resim yüklenir.",
+    "care": "En fazla 10 MB JPG, PNG, WebP veya GIF seçebilirsin. Orijinali değil, küçük son resim yüklenir.",
     "like": "Dükkânın üstündeki tente ve tezgâh yanındaki sahibinin fotoğrafı gibi."
   },
   "help.site.banner": {
@@ -1741,7 +1706,7 @@ AMLHelp.add('tr', {
     "what": "Banner veya profil için cihazının resim seçme penceresini açar.",
     "when": "İlk kez resim eklemek veya var olanı değiştirmek için bas.",
     "click": "Resim seçince düzenleme penceresi açılır. Oradaki kaydet düğmesine ([[Görseli kaydet]] banner için, [[Uygula]] profil için) basana kadar değişmez. Basınca yenisi hemen eskisinin yerini alır.",
-    "care": "En fazla 2 MB JPG, PNG, WebP veya GIF seç. Hareketli GIF sabit resme dönüşür. Tarayıcın resmi oluşturamıyorsa Chrome, Edge veya Firefox kullan.",
+    "care": "En fazla 10 MB JPG, PNG, WebP veya GIF seç. Hareketli GIF sabit resme dönüşür. Tarayıcın resmi oluşturamıyorsa Chrome, Edge veya Firefox kullan.",
     "like": "Dükkânın çerçevesine koymak için çantadan yeni fotoğraf çıkarmak gibi."
   },
   "help.site.image_delete": {
@@ -1754,7 +1719,7 @@ AMLHelp.add('tr', {
   },
   "help.site.profile": {
     "t": "Profil görseli",
-    "what": "400×400 boyutunda yuvarlak görünen fotoğrafın veya logondur. aimusiclist.com'da 'Yeni sanatçılar' bölümünde ve sitenin yanında da görünür.",
+    "what": "800×800 boyutunda yuvarlak görünen fotoğrafın veya logondur. aimusiclist.com'da 'Yeni sanatçılar' bölümünde ve sitenin yanında da görünür.",
     "when": "Küçükken bile tanınan net bir yüz veya logo ekle.",
     "click": "[[Görsel seç]] düğmesine bas. Fotoğrafı sürükleyip yerleştir, yakınlaştır veya döndür, sonra [[Uygula]] düğmesine bas. Hemen kaydedilir. Siten buna uygun arka plan rengi de seçer. aimusiclist.com kısa süre sonra yeni resmi alır.",
     "care": "Köşeler daireyle kesilir, önemli kısmı ortada tut. En fazla 100 KB hafif resim olarak saklanır.",
@@ -1887,12 +1852,12 @@ AMLHelp.add('tr', {
     "like": "Misafirlerin birkaç güzel söz yazdığı dükkân kapısındaki defter gibi."
   },
   "help.guestbook.on": {
-    "t": "Ziyaretçi defterini aç",
-    "what": "Ziyaretçiler için defteri açıp kapatır. Açıkken menüde **Ziyaretçi defteri** ve her şarkıda 💬 düğmesi görünür.",
-    "when": "Dinleyici mesajı almak için aç; çok istenmeyen mesaj gelirse veya ara vermek istersen kapat.",
-    "click": "Hemen kaydedilir. Ziyaretçiler yaklaşık 30 saniyede değişikliği görür. İstediğin zaman yeniden açabilirsin.",
-    "care": "Kapatmak yalnızca gizler; eski mesajlar korunur ve burada okuyup silebilirsin.",
-    "like": "Dükkânın kapısına defteri koymak veya bir süre içeri almak gibi."
+    "t": "Kimler yazabilir",
+    "what": "Ziyaretçi defterinin nasıl çalışacağını seçin. **Herkes**: ziyaretçiler yalnızca bir adla yazar. **Yalnızca üyeler**: yalnızca aimusiclist üyeleri yazabilir (AIMusicList Player’dan); herkes okuyabilir. **Gizli**: kimse yazamaz ya da okuyamaz.",
+    "when": "İstenmeyen mesajlar gelmeye başlarsa Yalnızca üyeler’i seçin. Ara vermek için Gizli’yi seçin.",
+    "click": "Hemen kaydedilir. Ziyaretçiler yaklaşık 30 saniye içinde görür. İstediğiniz zaman geri alabilirsiniz.",
+    "care": "Gizli yalnızca saklar. Eski mesajlar durur; burada okumaya, yanıtlamaya ve silmeye devam edebilirsiniz.",
+    "like": "Dükkân kapısındaki defter gibi: herkese açık, yalnızca kartlı müdavimlere, ya da bir süre içeride."
   },
   "help.guestbook.list": {
     "t": "Mesajlar",
@@ -2029,630 +1994,6 @@ AMLHelp.add('tr', {
     "care": "En fazla 30 menü. Önce ana tür, istersen alt tür ve en fazla 30 karakterlik ad seç. aimusiclist.com türleriyle iki site aynı biçimde sıralanır.",
     "like": "Dükkân raflarında 'R&B burada, Hip-hop orada' yazan etiketler gibi."
   },
-  "help.stats.title": {
-    "t": "Site istatistikleri",
-    "what": "Siteni kaç kişinin ziyaret ettiğini, kaç şarkı dinlediğini ve aimusiclist.com sayılarını gösterir.",
-    "when": "Günde veya haftada bir bak; sevilen şarkıları ve sitenin büyümesini gör.",
-    "click": "Yalnızca bakmak siteni değiştirmez. Üstten dönem seçince alttaki tüm kartlar o dönemi gösterir.",
-    "care": "Çoğu sayı **günde bir kez** (UTC'ye göre sabah erken) hesaplanır. Bugün yüklediğin şarkı yarınki sayılarda görünür.",
-    "like": "Dükkân sahibinin her sabah gelen misafir ve dinlenen şarkıları yazdığı defter gibi."
-  },
-  "help.stats.period": {
-    "t": "Dönem (7 / 30 / 90 gün)",
-    "what": "Sayıların kaç günü kapsadığını seçer: 7, 30 veya 90 gün.",
-    "when": "Bu hafta ne olduğunu görmek için 7, üç aylık büyük resmi görmek için 90 günü seç.",
-    "click": "Bu sekmedeki sayılar, grafikler ve tablolar hemen değişir. Renkli düğme seçileni gösterir. Hiçbir yere kaydedilmez veya gönderilmez.",
-    "care": "Dönem UTC'ye göre **dün** biter. Bugün her kartın küçük **Bugün** satırında ayrı görünür. **Önceki döneme göre** oku hemen önceki aynı sayıda günle karşılaştırır.",
-    "like": "Dükkân defterinden aynı anda bir hafta, bir ay veya üç ay okumayı seçmek gibi."
-  },
-  "help.stats.note.off": {
-    "t": "Kendi sitemde dinlenmeler sayılmıyor",
-    "what": "Bu hosting türünde kendi sitendeki dinlenmeler henüz sayılamaz. Bu yüzden **Popüler** sıralaması aimusiclist dinlenmelerini kullanır.",
-    "when": "Kendiliğinden görünür. aimusiclist sayıları yeterliyse bir şey yapmana gerek yok.",
-    "click": "Mesajı oku. Ses Worker'ını bağlamak gibi bir kurulum adımı söylüyorsa onu yapınca sayım açılır. Sayılar sonraki günden başlar.",
-    "care": "Sayım açılmadan önceki dinlenmeler sonradan doldurulamaz.",
-    "like": "Kapısında ziyaretçi sayacı olmayan dükkân gibi; kendi sayını bilemeyince büyük pazarın sayılarına bakarsın."
-  },
-  "help.stats.note.dataset": {
-    "t": "İstatistik kaydı kapalı",
-    "what": "Siten ziyaret ve dinlenmeleri henüz kaydetmiyor. Cloudflare hesabında sayımı bir kez açmalısın.",
-    "when": "Kendi sitenin sayılarını görmek istediğinde bir kez yap.",
-    "click": "Mesajdaki adımları izle: Cloudflare'da tam belirtilen adda istatistik depolama alanı oluştur. Sonra sitenin GitHub sayfasında mesajda gösterilen üç satırın başından '# ' işaretini kaldırıp [[Commit changes]] düğmesine bas. Siten 1–3 dakikada güncellenir; sayılar sonraki günlük sayımdan başlar.",
-    "care": "Ad tam olarak **aml_site_stats** olmalı. Cloudflare adımını atlayıp yalnızca üç satırı değiştirirsen güncelleme başarısız olur; '# ' işaretini geri koy.",
-    "like": "Dükkân kapısına ziyaretçi sayacı kurmak gibi; kurulmadan kimse sayılmaz."
-  },
-  "help.stats.note.token": {
-    "t": "Kullanım anahtarı eksik",
-    "what": "Kendi sayılarını okumak için sitenin Cloudflare kullanım anahtarı gerekir. Henüz yok.",
-    "when": "Bir kez ekle. Aynı anahtar yönetim ekranının üstündeki ücretsiz kullanım hakkını da gösterir.",
-    "click": "**Site bilgileri** sekmesine gidip anahtarı yapıştır. Mesajdaki izin gerekli. Sayılar sonraki günlük hesaplamadan sonra görünür.",
-    "care": "Anahtarı sitenin bulunduğu **aynı Cloudflare hesabında** oluştur. Gizli tut, hiçbir yerde yayımlama.",
-    "like": "Sayaç odasının anahtarı gibi. Sayaç çalışsa bile anahtar olmadan okuyamazsın."
-  },
-  "help.stats.note.no_visits": {
-    "t": "Ziyaretler sayılmıyor",
-    "what": "Bu hosting sayfaları hazır dosya olarak sunar; bu yüzden ziyaret sayılmaz ama dinlenmeler sayılır.",
-    "when": "Kendiliğinden görünür. Bu hosting için normaldir.",
-    "click": "Basılacak bir şey yok. **Ziyaretler** kartı ve grafiği gizlenir; ülkeler, cihazlar ve diller dinlenmelere göre sayılır.",
-    "like": "İçeri giren kişileri sayamayan ama pikaba konan her şarkıyı sayan dükkân gibi."
-  },
-  "help.stats.note.error": {
-    "t": "İstatistikler okunamadı",
-    "what": "Son sayım başarısız oldu. Nedeni mesajda yazılıdır.",
-    "when": "Bir sorun olduğunda kendiliğinden görünür.",
-    "click": "**Son kaydedilen sayılar gösteriliyor** yazıyorsa son doğru sayıları görüyorsun. Genellikle sonraki günlük sayım düzelir. Günlerce sürerse **Site bilgileri** bölümündeki kullanım anahtarını kontrol et.",
-    "care": "Sayım kısa sürede düzelirse eksik günler kaybolmaz. Çok eski günler geri gelmeyebilir.",
-    "like": "Sayaç okuyucusunun gelemediği sabah gibi; son okuma bir sonraki ziyarete kadar panoda kalır."
-  },
-  "help.stats.updated": {
-    "t": "Sayıların hesaplandığı zaman",
-    "what": "Sayıların en son ne zaman hesaplandığını gösterir; kesin değil yaklaşık olduklarını da söyler.",
-    "when": "Sayı eski görünüyorsa bak. Saat dünü gösteriyorsa sonraki sayım henüz yapılmamıştır.",
-    "care": "Sayılar UTC 00.00'dan biraz sonra günde bir kez hesaplanır. Her siteye burada gösterilen ayrı dakika ayrılır. **Botlar** (otomatik programlar) ve **giriş yaptığındaki kendi ziyaretlerin** hariç tutulur; toplam tıklamalardan biraz düşüktür.",
-    "like": "Fişte basılı tarih gibi; sayımın ne zaman yapıldığını söyler."
-  },
-  "help.stats.csv.days": {
-    "t": "Günlük CSV indir",
-    "what": "Seçilen dönemin her günü için ziyaretler, dinlenmeler, aimusiclist dinlenmeleri, ziyaretçi defteri yazıları ve aimusiclist sayılarını içeren dosya oluşturur.",
-    "when": "Sayıları saklamak veya Excel ya da Google Sheets'te grafik yapmak için kullan.",
-    "click": "Dosya tarayıcında hazırlanır ve İndirilenler'e kaydedilir. Siten değişmez.",
-    "care": "Günler UTC saatindedir. Dosya seçili dönemi izlediğinden önce 7, 30 veya 90 günü seç.",
-    "like": "Dükkân defterinin sayfalarını evde saklamak için fotokopisini çekmek gibi."
-  },
-  "help.stats.csv.tracks": {
-    "t": "Şarkı CSV'si indir",
-    "what": "Her şarkı için sıralama, sıra değişimi, dinlenmeler, aimusiclist dinlenmeleri ve oradaki sayıları içeren satırlı dosya oluşturur.",
-    "when": "Şarkıları hesap tablosunda karşılaştırmak veya geçmiş performanslarını saklamak için kullan.",
-    "click": "Dosya tarayıcında oluşturulup İndirilenler'e kaydedilir. Siten değişmez.",
-    "care": "Dinlenmeler seçtiğin döneme göredir. aimusiclist sayıları her zaman son 7 günü kapsar. Boş hücre sayı olmadığı anlamına gelir.",
-    "like": "Dükkânın çok satanlar listesini defterine kopyalamak gibi."
-  },
-  "help.stats.refresh": {
-    "t": "Şimdi yenile",
-    "what": "Kendi sitendeki ziyaret ve dinlenmeleri, bugün dâhil, hemen yeniden sayar.",
-    "when": "Şarkı paylaştıktan sonra dinleyicilerin gelip gelmediğini görmek için kullan. Normalde günde bir güncellenir.",
-    "click": "Birkaç saniye sonra sayılar değişir. Şarkı listendeki ve sitendeki dinlenmeler de güncellenir. Sonra tekrar basmak için **1 dakika** beklemelisin.",
-    "care": "Günlük sınır: kendin kurduğun sitede **200 kez**, meshmelo'da **30 kez**. aimusiclist sayıları bu düğmeyle değişmez; günde bir gelir. Düğme yoksa hosting şu anda sayamıyordur.",
-    "like": "Ertesi sabahı beklemeden gün ortasında elektrik sayacını kendin kontrol etmek gibi."
-  },
-  "help.stats.tile.visits": {
-    "t": "Ziyaretler",
-    "what": "Seçilen dönemde insanların siteni kaç kez açtığıdır. Kesin olmadığı için **yaklaşık** sayı olarak gösterilir.",
-    "when": "Sosyal medyada paylaşmanın ziyaretçi getirip getirmediğini görmek için bak.",
-    "click": "Büyük sayının altındaki okta ▲ önceki döneme göre artış, ▼ azalış demektir. **Bugün** [[Şimdi yenile]] sonrasındaki bugünkü sayıyı veya henüz hesaplanmadıysa – gösterir.",
-    "care": "Yüksek olması iyidir. Botlar ve kendi ziyaretlerin sayılmaz. Tek günde çok artarsa alttaki **Ziyaretçiler nereden geldi** bölümüne bak.",
-    "like": "Dükkânının kapısından kaç misafirin geçtiği gibi."
-  },
-  "help.stats.tile.plays": {
-    "t": "Başlatılan dinlenmeler",
-    "what": "Seçilen dönemde şarkının kendi sitende baştan çalınmaya kaç kez başladığıdır.",
-    "when": "Müziğin için en önemli sayıdır; yeni şarkı yükledikten sonra izle.",
-    "click": "Ok önceki günlerle karşılaştırır. **Bugün** [[Şimdi yenile]] sonrasındaki bugünkü sayıyı gösterir.",
-    "care": "Yüksek olması iyidir. Dinleyici erken durdursa bile şarkı **başladığında** sayılır. Giriş yaptığındaki kendi dinlemelerin sayılmaz. Günlerce sıfırsa kartın üstündeki uyarıları kontrol et.",
-    "like": "Dükkândaki pikaba kaç kez plak konduğu gibi."
-  },
-  "help.stats.tile.plays_aml": {
-    "t": "aimusiclist'ten dinlenmeler",
-    "what": "aimusiclist.com'da çalınan şarkılar kendi sitenden gönderilir. Bu sayı o dinlenmeleri sayar.",
-    "when": "Büyük pazarın müziğinin duyulmasına ne kadar yardım ettiğini görmek için kullan.",
-    "click": "Bakmak hiçbir şeyi değiştirmez. Ok önceki günlerle karşılaştırır.",
-    "care": "Yüksek olması iyidir. Bu dinlenmeler sitendeki **Popüler** sırasını **etkilemez**; aimusiclist kendi listesini tutar. İki yer farklı hesapladığından alttaki aimusiclist kartından biraz farklı olabilir.",
-    "like": "Büyük pazardaki tezgahta kendi depondan gelen müziğin kaç kez çalındığını saymak gibi."
-  },
-  "help.stats.tile.gb": {
-    "t": "Ziyaretçi defteri yazıları",
-    "what": "Seçilen dönemde insanların ziyaretçi defterine kaç yeni mesaj yazdığıdır.",
-    "when": "Kaç hayranın seninle konuştuğunu görmek için bak.",
-    "click": "Bakmak bir şeyi değiştirmez. Ok önceki günlerle karşılaştırır.",
-    "care": "Genellikle yüksek sayı daha çok hayran demektir. Kendi yazıların sayılmaz. Çok artarsa gereksiz reklam mesajları için defteri kontrol et.",
-    "like": "Misafirlerin dükkân kapısındaki deftere bıraktığı notların sayısı gibi."
-  },
-  "help.stats.trend": {
-    "t": "Günlük grafik",
-    "what": "Her çubuk bir gündür. Yüksek çubuk o gün daha fazla dinlenme veya ziyaret demektir.",
-    "when": "İyi geçen günleri bulmak için kullan; örneğin şarkıyı sosyal medyada paylaştığın gün.",
-    "click": "Farenle çubuğun üstüne gel veya dokun; tarih ve sayı görünür. Sol taraf ölçeği gösterir.",
-    "care": "Günler UTC saatindedir; bulunduğun yerde gün sabah veya akşam başlayabilir. Boş yer o gün sıfır veya sayım yok anlamına gelir.",
-    "like": "Her güne bir bozuk para yığını gibi; yüksek yığın yoğun gündür."
-  },
-  "help.stats.table_view": {
-    "t": "Tablo olarak göster",
-    "what": "Aynı sayıları gün başına bir satır olarak, en yeniden eskiye gösterir.",
-    "when": "Belirli günün tam sayısını görmek veya grafiği okumak zorsa kullan.",
-    "click": "Basarak tabloyu açıp kapat. Hiçbir şey kaydedilmez.",
-    "care": "Yalnızca seçilen dönem gösterilir. Saklamak için alttaki [[Günlük CSV indir]] düğmesini kullan.",
-    "like": "Dükkân defterindeki resimler yerine düz sayı satırlarını okumak gibi."
-  },
-  "help.stats.col.date": {
-    "t": "Tarih (UTC)",
-    "what": "Her satırın saydığı gündür. Günler dünya standart saati **UTC**'ye göredir.",
-    "when": "Bir günü şarkı paylaşmak gibi yaptığın bir işle eşleştirmek için bak.",
-    "care": "UTC yerel saatin değildir. Kore'de UTC günü saat 09.00'da başlar. Gece geç paylaşılan şarkı sonraki veya önceki güne sayılabilir.",
-    "like": "Büyük pazardaki bütün dükkânların aynı tarih yazması için dünya saatini kullanan defter gibi."
-  },
-  "help.stats.col.rank": {
-    "t": "Sıra",
-    "what": "Şarkının sitendeki **Popüler** sırasıdır. Yanında dünden beri değişimi olabilir.",
-    "when": "En öndeki şarkılarını bulmak için bak.",
-    "click": "Basılacak bir şey yok. ▲ o kadar sıra yükseldi, ▼ düştü, – değişmedi demektir. **NEW** yeni giriştir, **RE** listeden çıkıp geri döndü demektir.",
-    "care": "Küçük sayı daha iyidir (1 en üst). – şarkının son 7 günde dinlenmediği için sırada olmadığını gösterir.",
-    "like": "Dükkân vitrinindeki çok satanlar listesi numarası gibi."
-  },
-  "help.stats.col.plays": {
-    "t": "Dinlenmeler (seçilen günler)",
-    "what": "Bu şarkının seçilen dönemde kendi sitende çalınmaya kaç kez başladığıdır.",
-    "when": "Şarkıları birbiriyle karşılaştırmak için kullan.",
-    "care": "Yüksek olması iyidir. aimusiclist üzerinden gelen dinlenmeler burada değil, sonraki sütundadır. Yeni şarkı sıfırsa sonraki günlük sayımı bekle.",
-    "like": "Bu plağın dükkânın pikabına kaç kez konduğu gibi."
-  },
-  "help.stats.col.plays_aml": {
-    "t": "aimusiclist'ten",
-    "what": "Bu şarkının seçili dönemde aimusiclist.com'da kendi sitenden gönderilerek kaç kez çalındığıdır.",
-    "when": "Büyük pazarda hangi şarkılarının bulunduğunu görmek için bak.",
-    "care": "Yüksek olması iyidir. Bu dinlenmeler sitenin Popüler sırasını değiştirmez. İki yer farklı saydığından **aimusiclist dinlenmeleri (7 gün)** değerinden biraz farklı olabilir.",
-    "like": "Plağın büyük pazarda çalınmak için depodan kaç kez çıktığı gibi."
-  },
-  "help.stats.col.likes": {
-    "t": "Beğeniler ♥",
-    "what": "Şarkının kendi sitende en baştan bugüne aldığı toplam ♥ sayısıdır.",
-    "when": "Hayranlarının en sevdiği şarkıları görmek için kullan.",
-    "care": "Seçilen dönemin değil, **tüm zamanların toplamıdır**. Günde bir kez sayılır. aimusiclist beğenileri aşağıdaki kartta ayrı sayılır.",
-    "like": "Hayranların dükkândaki şarkı kartına çizdiği kalpleri saymak gibi."
-  },
-  "help.stats.col.aml_plays7": {
-    "t": "aimusiclist dinlenmeleri (7 gün)",
-    "what": "aimusiclist.com'un hesabına göre şarkının son 7 günde orada kaç kez çalındığıdır.",
-    "when": "Bu hafta şarkının büyük pazarda nasıl gittiğini görmek için kullan.",
-    "care": "Hangi dönemi seçersen seç her zaman **7 gündür**. Günde bir kez gelir. Yüksek olması iyidir.",
-    "like": "Büyük pazarın bu hafta plağının kaç kez çalındığına ilişkin kendi kaydı gibi."
-  },
-  "help.stats.col.aml_valid7": {
-    "t": "Geçerli dinlenmeler (7 gün)",
-    "what": "aimusiclist'te son 7 günde insanların **30 saniye veya daha uzun** dinlediği çalmalardır.",
-    "when": "Gerçek dinlemeyi görmek için kullan; hızlı geçiş geçerli sayılmaz.",
-    "care": "Yüksek olması iyidir. Genellikle tüm dinlenmelerden azdır. Çok azsa insanlar erken geçiyor olabilir; daha güçlü başlangıç veya daha iyi kapak dene. aimusiclist adil sıralama için geçerli dinlenmeleri kullanır.",
-    "like": "Tezgâhta yalnızca yürüyüp geçmeyip şarkıyı gerçekten duyacak kadar kalan misafirler gibi."
-  },
-  "help.stats.col.chart": {
-    "t": "Liste sırası",
-    "what": "Şarkının aimusiclist haftalık listesinde (Top 100) kaçıncı sırada olduğunu gösterir. Yanında önceki listeye göre değişimi bulunur.",
-    "when": "Şarkının büyük listeye girip girmediğini görmek için bak.",
-    "care": "Küçük sayı iyidir. **NEW** yeni girdi, – şu anda listede değil demektir. Çoğu şarkı için normaldir.",
-    "like": "Plağının büyük pazarın ana çok satanlar panosundaki yeri gibi."
-  },
-  "help.stats.col.genre_rank": {
-    "t": "Tür sırası",
-    "what": "Şarkının R&B veya Hip-hop gibi kendi türündeki aimusiclist sırasıdır.",
-    "when": "Aynı tarzdaki şarkılar arasında durumunu görmek için kullan.",
-    "care": "Küçük sayı iyidir. Tür listesi ana listeden küçüktür, burada sıra almak daha kolaydır. – henüz tür sırası yok demektir.",
-    "like": "Büyük pazarın yalnızca R&B rafındaki yerin gibi."
-  },
-  "help.stats.col.all_rank": {
-    "t": "Tüm şarkılar sırası",
-    "what": "Şarkının aimusiclist'te bu hafta (cuma–perşembe) dinlenen **bütün şarkılar** arasındaki sırasıdır. Altında şimdiye kadarki en iyi sırası görünür.",
-    "when": "Şarkın Top 100'de olmasa bile kullan; yükselişini görebilirsin.",
-    "click": "Basılacak bir şey yok. ▲ yanında sayı geçen haftadan kaç basamak yükseldiğini, ▼ kaç basamak düştüğünü gösterir.",
-    "care": "Küçük sayı iyidir. **Her cuma** değişir. Bu hafta dinlenmeyen şarkıda – görünür.",
-    "like": "Plağın ana panoda olmasa da büyük pazarın tüm şarkılar listesinde sırasını görebilirsin."
-  },
-  "help.stats.tracks": {
-    "t": "Popüler şarkılar",
-    "what": "Şarkılarını dinlenme ve sıralama sayılarıyla gösteren tablodur. En iyi sıradan başlayarak en fazla 100 şarkı görünür.",
-    "when": "Şu an hangi şarkın önde, hangisinin daha çok ilgiye ihtiyacı var görmek için kullan.",
-    "click": "Bakmak bir şeyi değiştirmez. **Dinlenmeler** sütunu üstte seçtiğin dönemi, aimusiclist sütunları son 7 günü kapsar.",
-    "care": "Buradaki sıra sitendeki **Popüler** düğmesinin sırasıyla aynıdır. Günde bir kez değişir. aimusiclist sayıları gönderildiyse ilgili sütunlar görünür.",
-    "like": "Dükkân duvarına astığın çok satanlar listesi gibi."
-  },
-  "help.stats.rank_basis": {
-    "t": "Popüler sırası nasıl hesaplanır?",
-    "what": "Sitenin **Popüler** sırasını neyin belirlediğini söyler: sitendeki dinlenmeler veya siten sayamıyorsa aimusiclist dinlenmeleri.",
-    "when": "Bir şarkının neden diğerinin üstünde olduğunu merak ettiğinde oku.",
-    "care": "Yalnızca **son 7 gün** sayılır, dinlenen şarkılar sıralanır (en fazla 100). Eşitlikte aimusiclist geçerli dinlenmeleri, sonra yeni yükleme öne çıkar. aimusiclist üzerinden gelen dinlenmeler burada kullanılmaz.",
-    "like": "Çok satanlar listesinin yanındaki, sıralamanın nasıl yapıldığını anlatan kural kartı gibi."
-  },
-  "help.stats.albums": {
-    "t": "Albümler",
-    "what": "Albümlerinin tablosudur. Her satır albümdeki bütün şarkıların dinlenmelerini toplar.",
-    "when": "En çok hangi albümün dinlendiğini görmek için kullan.",
-    "care": "En çok dinlenen albüm üsttedir. Bir şarkı iki albümdeyse ikisinde de sayılır.",
-    "like": "Tek plak yerine kutu seti başına satışları saymak gibi."
-  },
-  "help.stats.album.plays": {
-    "t": "Albüm dinlenmeleri (seçili günler)",
-    "what": "Albümdeki şarkıların seçili dönemdeki bütün dinlenmeleridir. Kendi sitende **ve** aimusiclist üzerinden çalınanları toplar.",
-    "when": "Albümleri karşılaştırmak için kullan.",
-    "care": "Yüksek olması iyidir. Çok şarkılı albüm sırf daha çok şarkı içerdiği için yüksek görünebilir. **Şarkılar** sütununa da bak.",
-    "like": "Bir kutu setteki bütün plakların dükkânda ve büyük pazarda toplam çalınması gibi."
-  },
-  "help.stats.album.aml_plays7": {
-    "t": "Albüm aimusiclist dinlenmeleri (7 gün)",
-    "what": "aimusiclist'in kendi sayımına göre bu albümün bütün şarkılarının son 7 günlük dinlenmesidir.",
-    "when": "Albümün bu hafta büyük pazarda ne kadar sevildiğini görmek için kullan.",
-    "care": "Seçtiğin dönem ne olursa olsun **7 gündür**. Yüksek olması iyidir.",
-    "like": "Büyük pazarın bu hafta tüm kutu seti için tuttuğu sayı gibi."
-  },
-  "help.stats.listeners": {
-    "t": "Dinleyiciler (dinlenmelere göre)",
-    "what": "Şarkılarını dinleyenlerin ülkesini, cihazını, dilini ve günün saatini gösterir.",
-    "when": "Müziğini nerede paylaşacağına ve hangi dilde yazacağına karar vermek için kullan.",
-    "care": "Hosting ziyaretleri sayamadığı için bu kart ziyaretlere değil **dinlenmelere** dayanır. Kişisel bilgi saklanmaz. % görünen listenin içindeki paydır.",
-    "like": "Plaklarını çalan insanların hangi şehirlerden geldiğini fark etmek gibi."
-  },
-  "help.stats.countries": {
-    "t": "Ülkeler",
-    "what": "Dinleyici veya ziyaretçilerin geldiği ülkelerdir. En büyükten başlayarak ilk 10 gösterilir.",
-    "when": "Başlıklarda hangi dili kullanacağını veya belli bir ülkede paylaşım yapmayı planlamak için bak.",
-    "care": "**Bilinmiyor** ülkenin bulunamadığı anlamına gelir. Küçük bilinmeyen yüzdesi normaldir.",
-    "like": "Dükkândaki dünya haritasına misafirlerin ülkelerini iğnelemek gibi."
-  },
-  "help.stats.devices": {
-    "t": "Cihazlar",
-    "what": "İnsanların siteni telefon, tablet veya bilgisayarda açtığını gösterir.",
-    "when": "Tema (site tasarımı) seçerken kullan. Çoğu kişi telefondaysa telefon görünümünü kontrol et.",
-    "care": "Birbirinden ayırt edilemeyen cihazlar gösterilmez.",
-    "like": "Misafirlerin yürüyerek, bisikletle veya arabayla geldiğini fark etmek gibi."
-  },
-  "help.stats.langs": {
-    "t": "Diller",
-    "what": "Ziyaretçilerin telefon veya bilgisayarlarında ayarlı dillerdir. İlk 10 gösterilir.",
-    "when": "Site metinlerini ve şarkı başlıklarını hangi dilde yazacağına karar vermek için kullan.",
-    "care": "Bu cihazın dilidir; kişinin en iyi konuştuğu dil olmayabilir. **Bilinmiyor** cihazın dil söylemediğini belirtir.",
-    "like": "Misafirlerin içeri girerken hangi dilleri konuştuğunu duymak gibi."
-  },
-  "help.stats.audience": {
-    "t": "Kitle",
-    "what": "Ziyaretçilerin ülkelerini, nereden geldiklerini, cihazlarını, dillerini ve günün saatini gösterir.",
-    "when": "Müziğini nerede paylaşacağına, hangi dilde yazacağına karar vermek için kullan.",
-    "click": "Bakmak bir şeyi değiştirmez. Her liste seçtiğin dönemi izler.",
-    "care": "Kişisel bilgi saklanmaz. 'Kore' veya 'Telefon' gibi genel gruplar sayılır. % listedeki paydır.",
-    "like": "Dükkân sahibinin 'Bugün birçok misafir komşu şehirden, akşam, yürüyerek geldi' diye fark etmesi gibi."
-  },
-  "help.stats.refs": {
-    "t": "Ziyaretçiler nereden geldi?",
-    "what": "İnsanların siteni nasıl bulduğunu gruplar: adres veya yer imi, arama, sosyal ve müzik uygulamaları, aimusiclist.com, başka siteler ve site içi geçişler.",
-    "when": "Hangi paylaşım yolunun en iyi sonuç verdiğini görmek için kullan.",
-    "care": "**Doğrudan / yer imi**, kaynağını bildirmeyen sohbet uygulamalarından açılan bağlantıları da içerir. **Site içinden** kendi sayfaların arasında geçiştir.",
-    "like": "Kapıda her misafire 'Dükkânımızı nereden duydunuz?' diye sormak gibi."
-  },
-  "help.stats.domains": {
-    "t": "En çok yönlendiren siteler",
-    "what": "Sitene en fazla ziyaretçi gönderen internet sitelerinin adlarıdır. En fazla 10 gösterilir.",
-    "when": "Hangi paylaşımın insanları getirdiğini öğrenip teşekkür etmek veya tekrar paylaşmak için kullan.",
-    "care": "Tam sayfa adresi değil, yalnızca site adı gösterilir. Kendi sitenin içindeki ziyaretler burada sayılmaz.",
-    "like": "Dükkânına yol gösteren komşu dükkânların listesi gibi."
-  },
-  "help.stats.hours": {
-    "t": "Günün saatleri",
-    "what": "Her çubuk 0.00–23.00 arasındaki bir saattir. Seçilen dönemde daha yüksek çubuk o saatte daha çok dinlenme veya ziyaret demektir.",
-    "when": "Yeni şarkı paylaşmak için iyi saati bul. En yoğun saatten biraz önce paylaş.",
-    "click": "Farenle çubuğa gel veya dokun; saat ve sayı görünür.",
-    "care": "Saatler **bilgisayarının saatine** göredir. Başlık UTC'den farkı gösterir. Yarım saatlik saat dilimi olan bazı yerlerde saatler UTC kalır.",
-    "like": "Dükkânın öğlen ve okul sonrası en yoğun olduğunu bilmek gibi."
-  },
-  "help.stats.aml.title": {
-    "t": "aimusiclist.com'da",
-    "what": "aimusiclist.com'daki dinlenme, geçerli dinlenme, beğeni, çalma listesine ekleme sayıları ile günlük grafik ve ülkeleri gösterir.",
-    "when": "Herkese açık şarkılarının büyük pazarda nasıl gittiğini görmek için kullan.",
-    "click": "Bakmak bir şeyi değiştirmez. Kartlar üstte seçtiğin dönemi izler.",
-    "care": "Bu sayılar **günde bir kez** (sabah) gelir. [[Şimdi yenile]] değiştirmez. 'Bağlı değil' görürsen önce aimusiclist.com bağlantısını kur. Yalnızca aimusiclist'te açık şarkılar sayılır.",
-    "like": "Büyük pazarın tezgâhın hakkında her sabah gönderdiği rapor gibi."
-  },
-  "help.stats.aml.plays": {
-    "t": "aimusiclist dinlenmeleri",
-    "what": "Seçilen dönemde şarkılarının aimusiclist.com'da kaç kez çalındığıdır.",
-    "when": "Büyük pazarda daha çok kişinin seni duyup duymadığını görmek için kullan.",
-    "care": "Yüksek olması iyidir. Ok önceki döneme göre değişimi gösterir. Yalnızca açık şarkılar sayılır. Birden sıfıra düşerse şarkıların hâlâ açık ve sitenin bağlı olduğunu kontrol et.",
-    "like": "Büyük pazardaki tezgâhında plakların kaç kez çalındığı gibi."
-  },
-  "help.stats.aml.valid": {
-    "t": "Geçerli dinlenmeler (30 sn+)",
-    "what": "Seçilen dönemde aimusiclist'te insanların 30 saniye veya daha uzun dinlediği çalmalardır.",
-    "when": "Hızlı geçişleri değil, gerçek dinlemeyi görmek için kullan.",
-    "care": "Yüksek olması iyidir. **Dinlenmeler** sayısından çok düşükse insanlar erken geçiyor olabilir. aimusiclist adil sıralama için geçerli dinlenmeleri kullanır; liste sıran için önemlidir.",
-    "like": "Tezgâhta şarkıyı gerçekten duyacak kadar kalan misafirler gibi."
-  },
-  "help.stats.aml.likes": {
-    "t": "aimusiclist beğenileri",
-    "what": "Seçilen dönemde şarkılarının aimusiclist.com'da aldığı beğeni sayısıdır.",
-    "when": "Hayranlarının yeni şarkılarını nasıl karşıladığını görmek için kullan.",
-    "care": "Yüksek olması iyidir. Kendi sitendeki değil, aimusiclist beğenileridir. Kendi sitendekiler Popüler şarkılar tablosunun **Beğeniler ♥** sütunundadır.",
-    "like": "Büyük pazar tezgâhındaki panoya bırakılan kalpler gibi."
-  },
-  "help.stats.aml.adds": {
-    "t": "Çalma listelerine eklendi",
-    "what": "Seçilen dönemde insanların şarkılarını aimusiclist.com çalma listelerine kaç kez eklediğidir.",
-    "when": "İnsanların şarkılarını tekrar tekrar dinlemek isteyip istemediğini görmek için kullan.",
-    "care": "Yüksek olması iyidir. Listeye ekleme güçlü işarettir: o kişi şarkıya geri dönmeyi düşünüyor.",
-    "like": "Misafirin tezgahta bir kez dinlemek yerine plağını eve götürmesi gibi."
-  },
-  "help.stats.aml.trend": {
-    "t": "Günlük aimusiclist dinlenmeleri",
-    "what": "Her çubuk aimusiclist.com'daki bir günlük dinlenmedir. Yüksek çubuk o gün daha çok dinlenme demektir.",
-    "when": "Şarkıların büyük pazarda ne zaman sevildiğini, örneğin listeye girdiği haftayı görmek için kullan.",
-    "click": "Fareyle çubuğa gel veya dokun; tarih ve sayı görünür.",
-    "care": "Grafik kendi sitenin sayılarıyla aynı günde (dün, UTC) biter. Boş yer o gün sıfır veya veri yok demektir.",
-    "like": "Büyük pazar tezgâhın için her güne bir madeni para yığını gibi."
-  },
-  "help.stats.aml.countries": {
-    "t": "aimusiclist dinleyici ülkeleri",
-    "what": "Şarkılarını aimusiclist.com'da çalanların ülkeleridir. En büyükten başlayarak ilk 10 gösterilir.",
-    "when": "Büyük pazarda müziğinin büyüdüğü ülkeleri bulmak için kullan.",
-    "care": "Liste aimusiclist tarafından yapılır, günde bir gelir. Kendi sitenin ülkelerinden farklı olabilir.",
-    "like": "Büyük pazarın tezgâhına gelenlerin ülkelerini söylemesi gibi."
-  },
-  "help.stats.free.r2_storage": {
-    "t": "Depolama alanı",
-    "what": "Şarkıların ve resimlerinin Cloudflare depolamasında kapladığı yerdir. Ücretsiz planda **10 GB** vardır.",
-    "when": "Çok şarkı veya büyük dosya yüklemeden önce kontrol et.",
-    "care": "Ücretsiz miktarı aşarsan Cloudflare ücret alır. Gereksiz şarkıları silmek yer açar. WAV dosyaları MP3'ten çok daha büyüktür.",
-    "like": "Deponun ne kadar dolu olduğu gibi."
-  },
-  "help.stats.free.workers": {
-    "t": "Bugünkü site istekleri",
-    "what": "Bugün sitenden kaç kez sayfa, şarkı veya resim istendiğidir. Ücretsiz planda **günde 100.000** izin verilir.",
-    "when": "Çok kişinin geldiği, örneğin büyük paylaşım yaptığın günlerde kontrol et.",
-    "care": "Günde 100.000'i aşarsan siten **günün kalanında durur** (ücret yoktur). 00.00 UTC'de (Kore'de 09.00) yeniden başlar.",
-    "like": "Dükkân kapısının günde belirli sayıda açılabilmesi gibi; dolunca yarına kadar kapanır."
-  },
-  "help.stats.free.r2_class_a": {
-    "t": "Bu ay depolama yazmaları",
-    "what": "Bu ay şarkı yükleme veya ayar değiştirme gibi kaç kez depolamaya bir şey kaydedildiğidir. Ücretsiz hak **ayda 1 milyon** işlemdir.",
-    "when": "Çok yükleme veya değişiklik yapıyorsan kontrol et.",
-    "care": "Normal kullanım sınırın çok altındadır. Aşarsan Cloudflare ücret alır. Sayı her ay sıfırlanır.",
-    "like": "Bu ay depoya kaç kez kutu konduğu gibi."
-  },
-  "help.stats.free.r2_class_b": {
-    "t": "Bu ay depolama okumaları",
-    "what": "Bu ay çoğunlukla şarkı çalmak için depodan kaç kez veri alındığıdır. Ücretsiz hak **ayda 10 milyon** okumadır.",
-    "when": "Şarkıların çok dinlenmeye başladığında kontrol et.",
-    "care": "Sınırı aşarsan Cloudflare ücret alır. Sayı her ay sıfırlanır. Popülerleşince çubuk büyümesi iyidir.",
-    "like": "Bu ay depodan kaç kez plak çıkarıldığı gibi."
-  },
-  "help.stats.free.ae": {
-    "t": "Bugünkü istatistik kayıtları",
-    "what": "Sitenin bugün istatistik defterine yazdığı satır sayısıdır (ziyaret, dinlenme veya defter mesajı başına bir satır). Ücretsiz hak **günde 100.000 satırdır**.",
-    "when": "Çok yoğun günlerde kontrol et.",
-    "care": "Bu çubuk bugünkü sayım yapıldıysa, örneğin [[Şimdi yenile]] sonrasında görünür. Normal site sınırın altında kalır. Ziyaretçi sayfaları ve şarkılar bu çubuğa bağlı değildir.",
-    "like": "Ziyaretçi sayacının bugün defterine yazdığı satır sayısı gibi."
-  },
-  "help.stats.free.title": {
-    "t": "Ücretsiz plan alanı",
-    "what": "Sitenin Cloudflare ücretsiz planını ne kadar kullandığını gösteren çubuklardır. Her çubuk %100'ün altındaysa site ücretsiz çalışır.",
-    "when": "Ara sıra ve çok şarkı yükledikten sonra mutlaka bak.",
-    "click": "Bakmak bir şeyi değiştirmez. Çubuk **%70**'te uyarı rengine, **%90**'da tehlike rengine döner.",
-    "care": "%100'e yaklaşıyorsa büyük dosya yüklemeyi bırak ve hangi çubuğun dolduğunu kontrol et. Ücretsiz plan yaklaşık 1.000 şarkıya (her biri 10 MB) ve günde birkaç bin ziyaretçiye yeter.",
-    "like": "Dükkânın su ve elektrik sayaçları gibi; ücretsiz sınırın içinde kalırsan ödemezsin."
-  },
-  "help.an.title": {
-    "t": "Analiz",
-    "what": "Şarkılarının zamanla nasıl hareket ettiğini gösterir: yükselen ve düşen sıralar, yükselişteki şarkılar ve aimusiclist.com haberleri.",
-    "when": "Haftada bir eğilimleri görmek için aç. **İstatistikler** 'kaç tane', bu sekme ise 'yükseliyor mu düşüyor mu' sorusunu yanıtlar.",
-    "click": "Bakmak siteni değiştirmez. Üstten dönem seçince grafikler ve tablo ona uyar.",
-    "care": "Siten günde bir kayıt yazar. İlk gün çizilecek şey yoktur, sonraki sabah grafiklere gün gün eklenir. Yaklaşık iki yıldan eski kayıtlar silinir.",
-    "like": "Dükkânın her gün tuttuğu günlük gibi; haftalar sonra geriye bakıp değişimi görürsün."
-  },
-  "help.an.period": {
-    "t": "Dönem (7 / 30 / 90 gün / Tümü)",
-    "what": "Grafik ve tablonun kaç günü gösterdiğini seçer. **Tümü** şimdiye kadar kaydedilmiş her günü açar.",
-    "when": "Bu hafta için 7, uzun dönem için 30 veya 90, bir şarkının bütün geçmişi için **Tümü** kullan.",
-    "click": "Grafikler ve tablo hemen değişir. **Tümü** ilk kez eski kayıtları da açtığından birkaç saniye sürebilir.",
-    "care": "Bazı kutular seçimin ne olursa olsun son 7 güne bakar: **Yükselen şarkılarım**, **7 günlük değişim** sütunu ve aimusiclist sayıları. **Beğeniler ve listeye eklemeler** en fazla 90 gün gösterir.",
-    "like": "Dükkân günlüğünün kaç sayfasını birlikte okuyacağını seçmek gibi."
-  },
-  "help.an.note.start": {
-    "t": "Kayıtlar bugün başlıyor",
-    "what": "Siten günlük kayıt tutmaya yeni başladı; henüz geçmiş gün yok.",
-    "when": "Bu özellik açıldığında ilk gün görünür.",
-    "click": "Yapacak bir şey yok. Yarın dön; her sabah grafiklere bir gün eklenir.",
-    "care": "Bugünden önceki günler sonradan doldurulamaz; grafikler bugün başlar.",
-    "like": "Yepyeni günlüğün ilk sayfası gibi; yarın bir satır olacaktır."
-  },
-  "help.an.note.since": {
-    "t": "Kayıt başlangıcı",
-    "what": "Sitenin günlük kayıt tutmaya başladığı ilk gündür. Grafikler daha geriye gidemez.",
-    "when": "Grafik geç başlamış görünüyorsa bak.",
-    "care": "Kayıtlar yaklaşık iki yıl tutulur; daha eski aylar otomatik silinir.",
-    "like": "Dükkân günlüğünün ilk sayfasına yazılmış tarih gibi."
-  },
-  "help.an.note.feed": {
-    "t": "aimusiclist verileri",
-    "what": "Siten günde bir kez aimusiclist.com'dan yükselen şarkılar, liste çizgileri ve haberleri içeren küçük rapor alır. Satır eldeki raporun tarihini gösterir.",
-    "when": "Yükselenler listesi veya haberler eski görünüyorsa kontrol et.",
-    "click": "Basılacak bir şey yok. Rapor günde bir kendiliğinden gelir. Henüz ulaşmadı diyorsa yarın tekrar bak.",
-    "care": "Bu sekmeyi sık açmak aimusiclist'ten yeni istek yapmaz; yalnızca saklanan raporu gösterir. Ek maliyet oluşturmaz.",
-    "like": "Büyük pazarın her sabah dükkân kapına bıraktığı gazete gibi."
-  },
-  "help.an.note.feed_old": {
-    "t": "Bugünkü veriler ulaşmadı",
-    "what": "Siten bugünkü aimusiclist.com raporunu almaya çalıştı ama gelmedi. Son rapor gösteriliyor.",
-    "when": "Kendiliğinden görünür.",
-    "click": "Yapacak bir şey yok; siten yarın kendiliğinden tekrar dener.",
-    "care": "Kendi sayılarının etkilenmez. Yalnızca aimusiclist kutuları bir günlük eski olabilir. Günlerce sürerse aimusiclist.com bağlantını kontrol et.",
-    "like": "Gazetenin gelmediği sabah gibi; dünkü gazete masada kalır."
-  },
-  "help.an.news": {
-    "t": "aimusiclist haberleri",
-    "what": "aimusiclist.com'un en yeni beş mesajıdır. **Liste raporu** sıralamaları, **Duyuru** hizmet değişikliklerini anlatır.",
-    "when": "**Analiz** sekmesinde nokta gördüğünde oku; yeni haber vardır.",
-    "click": "**Devamını oku** ile tüm haberi aimusiclist.com'da yeni sekmede aç. Sekmeyi açmak noktayı kaldırır.",
-    "care": "Haberler aimusiclist verileriyle birlikte günde bir gelir. Ekran hafif kalsın diye görseller burada gösterilmez.",
-    "like": "Büyük pazarın son beş afişini gösteren duyuru panosu gibi."
-  },
-  "help.an.rank.basis": {
-    "t": "Hangi sıra çizilsin?",
-    "what": "Grafiğin hangi sırayı göstereceğini seç. **aimusiclist sırası**, aimusiclist'teki bütün şarkılar arasındaki yer; **Sitemin sırası**, kendi Popüler listendir. **İkisi** iki grafik çizer.",
-    "when": "Büyük pazardaki yerin için aimusiclist, kendi dinleyicilerinin sevdiğini görmek için site sırasını seç.",
-    "click": "Grafik hemen değişir. Şarkı seçimleri en iyi üç şarkıya döner. **Yükselen şarkılarım** ve **7 günlük değişim** sütunu da bu seçimden etkilenir.",
-    "care": "Başlangıçta varsa aimusiclist sırası kullanılır. Hiç sıralamaya girmemiş şarkı seçim listesinde görünmez.",
-    "like": "Büyük pazarın panosuyla kendi dükkânının panosu arasında seçim yapmak gibi."
-  },
-  "help.an.rank": {
-    "t": "Sıra değişimleri",
-    "what": "Şarkıların günlük sıralarını gösteren çizgi grafiğidir. Her şarkının kendi rengi, çizgi biçimi ve nokta şekli vardır.",
-    "when": "Şarkının yükselip düşmesini, sabit kalmasını veya birkaç şarkıyı karşılaştırmayı görmek için kullan.",
-    "click": "Başlığın altından şarkı seç. Noktanın üstüne fareyle gel veya dokun; şarkı, tarih ve sıra görünür.",
-    "care": "**Grafikte yukarıda olmak daha iyidir** (1 en üstte). Sıralar çok farklıysa tüm çizgiler sığsın diye ölçek sıkışır; aralıklar eşit olmayabilir.",
-    "like": "Dağa tırmanma haritası gibi: her şarkı bir dağcı, haritanın üstü zirvedir."
-  },
-  "help.an.rank.pick": {
-    "t": "Şarkıları seç",
-    "what": "Çizginin altındaki şarkı adları anahtardır. İşaretli şarkının grafikte çizgisi olur.",
-    "when": "En yeni şarkınla en iyin gibi birkaç şarkıyı karşılaştırmak için seç.",
-    "click": "Şarkı adına basıp ekle veya çıkar. Grafik hemen değişir. Başlangıçta en iyi sıraya sahip üç şarkı seçilir.",
-    "care": "**En fazla 8 şarkı** seçilebilir. Sekiz olunca birini çıkarmadan başka işaretleyemezsin. Seçimler kaydedilmez; sıra türünü değiştirince sıfırlanır.",
-    "like": "Dağ haritasında hangi dağcıları takip edeceğini seçmek gibi."
-  },
-  "help.an.rank.gap": {
-    "t": "Çizgide kopukluklar",
-    "what": "Kopukluk, o şarkının o gün sırası olmadığı anlamına gelir.",
-    "when": "Çizgi durup sonra yeniden başladığında bu açıklamayı oku.",
-    "care": "Normaldir. Son 7 günde kimse dinlemediyse veya o günün sayıları gelmediyse sıra olmaz. Tek bir nokta varsa yalnızca bir gün sıra almıştır.",
-    "like": "Bir süre yoldan ayrılıp sonra geri dönen dağcı gibi."
-  },
-  "help.an.sort": {
-    "t": "Sırala",
-    "what": "Tablonun sırasını seçer: **En çok dinlenen**, **Dinleme süresi**, **Yükselen** (bu haftanın en büyük sıra artışı) veya **En yeni** (son yüklenen önce).",
-    "when": "Şimdi paylaşılacak şarkıları bulmak için Yükselen, yenileri kontrol etmek için En yeni kullan.",
-    "click": "Tablo hemen sıralanır. Hiçbir şey kaydedilmez.",
-    "care": "Eşit değerli şarkılar başlığa göre sıralanır. **Yükselen** modunda yeni sıra alan NEW şarkılar gerçek değişimi olanlardan sonra, sırası olmayanlar en sonda gelir.",
-    "like": "Rafı satışa, dinlenme süresine, eğilime veya geliş tarihine göre dizmek gibi."
-  },
-  "help.an.table": {
-    "t": "Şarkılarıma genel bakış",
-    "what": "Bütün şarkıların dinlenme, dinleme süresi, aimusiclist sırası, 7 günlük değişim ve yükleme tarihini gösteren tablodur.",
-    "when": "En güçlü ve yeni yükselmeye başlayan şarkılarını bulmak için kullan.",
-    "click": "Başlığın yanındaki sıralama düğmelerini kullan. En fazla 200 şarkı gösterilir.",
-    "care": "Yalnızca ses dosyası olan şarkılar listelenir. Küçük telefon ekranında **Yükleme tarihi** sütunu yer kazanmak için gizlenir.",
-    "like": "Dükkân raflarındaki bütün plakların tam fiyat listesi gibi."
-  },
-  "help.an.own_off": {
-    "t": "Sitemdeki dinlenmeler sayılmıyor",
-    "what": "Siten kendi dinlenmelerini henüz sayamıyor. Bu yüzden **Dinlenmeler** sütunu yerine son 7 günün aimusiclist dinlenmelerini gösterir.",
-    "when": "Kendiliğinden görünür.",
-    "click": "Basılacak bir şey yok. Dinlenme sayımını açarsan (**İstatistikler** sekmesindeki uyarılara bak), bu sütun kendi dinlenmelerine geçer.",
-    "care": "Bu durumda Dinlenmeler dönem düğmelerini izlemez; her zaman son 7 gündür.",
-    "like": "Dükkânın sayacı yoksa bir süre büyük pazarın sayılarından yararlanmak gibi."
-  },
-  "help.an.col.plays": {
-    "t": "Dinlenmeler",
-    "what": "Seçilen dönemde şarkının kendi sitende kaç kez çalındığıdır.",
-    "when": "En çok çalınan şarkılarını bulmak için kullan.",
-    "care": "Yüksek olması iyidir. aimusiclist üzerinden gelen dinlenmeler buna katılmaz. – bu şarkı için sayı olmadığını gösterir.",
-    "like": "Plağın dükkândaki pikaba kaç kez konduğu gibi."
-  },
-  "help.an.col.time": {
-    "t": "Dinleme süresi",
-    "what": "İnsanların şarkıyı toplam yaklaşık ne kadar süre dinlediğidir: **dinlenme × şarkı uzunluğu**.",
-    "when": "Kısa ve uzun şarkıları daha adil karşılaştırmak için kullan.",
-    "care": "Bu bir **tahmindir**. Siten dinleyicinin yarıda durduğunu bilmez; gerçek süre daha kısa olabilir. Süresi kaydedilmemiş şarkıda – görünür.",
-    "like": "Pikabın ne kadar çalıştığını, kaç kez döndüğünü plak süresiyle çarparak tahmin etmek gibi."
-  },
-  "help.an.col.rank": {
-    "t": "aimusiclist sırası",
-    "what": "Şarkının aimusiclist'teki bütün şarkılar arasındaki son sırasıdır.",
-    "when": "Hangi şarkının büyük pazarda en iyi durumda olduğunu görmek için kullan.",
-    "care": "Küçük sayı iyidir. Haftada bir (cuma) değişir. – henüz sıra yok demektir; bu hafta dinlenmeyen şarkı için normaldir.",
-    "like": "Plağının büyük pazarın tüm listesindeki numarası gibi."
-  },
-  "help.an.col.rise": {
-    "t": "7 günlük değişim",
-    "what": "Şarkının sırasının 7 gün öncesine göre kaç basamak değiştiğidir.",
-    "when": "Yükselmeye başlayan şarkıları bulmak için kullan.",
-    "click": "Basılacak bir şey yok. ▲ yükseldi, ▼ düştü, – değişmedi demektir. **NEW** yedi gün önce sıra olmadığını gösterir.",
-    "care": "▲ iyidir. **Sıra değişimleri** bölümünde seçtiğin sıralama türünü (aimusiclist veya sitem) kullanır. Bir gün eksikse önceki 3 günün en yakını alınır.",
-    "like": "Dağcının bu hafta zirveye doğru kaç adım attığını kontrol etmek gibi."
-  },
-  "help.an.col.uploaded": {
-    "t": "Yüklendi",
-    "what": "Şarkıyı sitene yüklediğin gündür.",
-    "when": "Yeni ve eski şarkıları karşılaştırmak için kullan.",
-    "care": "Küçük telefon ekranında bu sütun gizlenir. Görmek için telefonu yatay çevir veya bilgisayar kullan.",
-    "like": "Plak dükkâna geldiğinde kutusuna basılan tarih gibi."
-  },
-  "help.an.mine": {
-    "t": "Yükselen şarkılarım",
-    "what": "Bu hafta sırası en çok yükselen en fazla beş şarkını, son 14 günü gösteren küçük çizgiyle birlikte sunar.",
-    "when": "Şimdi hangi şarkını paylaşacağını seçmek için kullan; yükselen şarkı ufak bir destekle daha hızlı büyüyebilir.",
-    "click": "Basılacak bir şey yok. Kartlar kaç basamak yükseldiğini ve 7 gün önceki ve şimdiki sırasını gösterir.",
-    "care": "Daima **son 7 güne** bakar. **Sıra değişimleri** bölümünde seçtiğin türü izler; başlığın altındaki küçük satırın sonunda yazılıdır. Yalnızca gerçekten yükselenler listelenir.",
-    "like": "Dükkânının 'bu haftanın gözdesi' köşesi gibi."
-  },
-  "help.an.aml.genre": {
-    "t": "Müzik türü",
-    "what": "Yalnızca seçilen türün yükselen şarkılarını gösterir. **Tüm türler** bütün listeyi gösterir.",
-    "when": "Kendi türünü seçip kiminle yarıştığını görmek için kullan.",
-    "click": "Liste hemen değişir. Kaydedilmez.",
-    "care": "Yalnızca bugün yükselen şarkısı bulunan türler listelenir.",
-    "like": "Büyük pazarın sadece R&B koridorunda dolaşmak gibi."
-  },
-  "help.an.aml": {
-    "t": "aimusiclist'te yükselenler",
-    "what": "Şu anda aimusiclist'te hızla yükselen herkesin şarkılarıdır. Kendininkiler **Benim şarkım** etiketi taşır.",
-    "when": "Hangi müziğin popüler olduğunu görmek ve öğrenebileceğin sanatçılar bulmak için kullan.",
-    "click": "Başlığa basınca şarkının aimusiclist sayfası yeni sekmede açılır; orada dinleyebilirsin. Bu ekranda çalınmaz.",
-    "care": "Liste aimusiclist verileriyle günde bir gelir. ▲ kaç sıra yükseldiğini, **NEW** yeni girişi gösterir. Dinleyici sayısı kaç kişinin dinlediğidir.",
-    "like": "Büyük pazarda bugün hangi tezgâhlarda uzun kuyruk var diye dolaşmak gibi."
-  },
-  "help.an.s1": {
-    "t": "Yeni şarkıların başlangıcı",
-    "what": "Yeni şarkılarının yüklemeden sonraki ilk 7 günde kendi sitende biriken dinlenmelerini gösteren grafiktir. En yeni altı şarkı olabilir.",
-    "when": "Yeni şarkının önceki şarkılardan daha güçlü başlayıp başlamadığını karşılaştır.",
-    "click": "Noktaya fareyle gel veya dokun; şarkı, gün ve toplam dinlenme görünür. Alttaki liste hangi çizginin hangi şarkı olduğunu gösterir.",
-    "care": "Yalnızca **kayıt başladıktan sonra** yüklenen şarkılar görünür. Siten kendi dinlenmelerini sayamıyorsa boş kalır.",
-    "like": "Her plağın sıfırdan başladığı ve ilk hafta kimin öne geçtiğine baktığın yarış gibi."
-  },
-  "help.an.s2": {
-    "t": "Top 100'e uzaklık",
-    "what": "En fazla beş şarkının aimusiclist Top 100 listesine yaklaşık ne kadar uzakta olduğunu anlatır.",
-    "when": "'Bu hafta yaklaşık 20 dinleyici daha' gibi hedef koymak için kullan.",
-    "click": "Basılacak bir şey yok. Her satır şarkının zaten Top 100'de olup olmadığını, kaç dinleyici daha gerekebileceğini veya yakında olabileceğini söyler.",
-    "care": "Bu bir **tahmindir**, söz değildir. Gerçek liste başka şeyler de inceler; yakın olmak giriş garantisi değildir. Top 100 henüz dolu değilse giriş kuralını geçen şarkılar girer.",
-    "like": "Dağ yolundaki 'zirveye yaklaşık 200 adım' tabelası gibi."
-  },
-  "help.an.s2.note": {
-    "t": "Neden tahmin?",
-    "what": "aimusiclist sitene kesin dinleyici sayısını söylemez. Bu yüzden son 7 günün **geçerli dinlenmeleri** üzerinden tahmin eder.",
-    "when": "Bu kutudaki sayılar tuhaf görünüyorsa oku.",
-    "care": "aimusiclist **kişi başına günde bir dinlenme** sayar. Dolayısıyla farklı dinleyici sayısı dinlenmelerden düşük olabilir. Sonucu yalnızca yaklaşık rehber kabul et.",
-    "like": "Ayak izlerinden kaç kişi geldiğini tahmin etmek gibi; biri iki kez geçmiş olabilir."
-  },
-  "help.an.s3": {
-    "t": "Beğeniler ve çalma listesine eklemeler",
-    "what": "Şarkılarının aimusiclist'te günden güne aldığı beğeni ve listeye ekleme sayılarını, en çok alan şarkıları gösterir.",
-    "when": "Hangi şarkıların yalnızca bir kez dinlenmekten öte gerçekten sevildiğini görmek için kullan.",
-    "click": "Fareyle çubuğa gel veya dokun; tarih ve sayı görünür.",
-    "care": "Yüksek olması iyidir. **Tümü** seçsen de en fazla son **90 günü** gösterir. Sayılar aimusiclist'ten günde bir gelir.",
-    "like": "Büyük pazar tezgâhındaki kalpleri ve 'eve götür' etiketlerini saymak gibi."
-  },
-  "help.an.s3.likes": {
-    "t": "aimusiclist'te beğeniler",
-    "what": "Her çubuk bir gündür. O gün bütün şarkılarının aimusiclist'te aldığı beğenileri gösterir.",
-    "when": "Şarkı yayımladıktan veya paylaştıktan sonra beğenilerin artıp artmadığını görmek için kullan.",
-    "care": "Yüksek olması iyidir. Yalnızca aimusiclist beğenileridir. Kendi sitenin beğenileri **İstatistikler** sekmesindedir.",
-    "like": "Tezgâh panosundaki kalplerin günlük sayımı gibi."
-  },
-  "help.an.s3.adds": {
-    "t": "Çalma listelerine eklendi",
-    "what": "Her çubuk bir gündür. İnsanların şarkılarını aimusiclist çalma listelerine o gün kaç kez eklediğini gösterir.",
-    "when": "Şarkılarını saklayıp tekrar dinlemek isteyip istemediklerini görmek için kullan.",
-    "care": "Yüksek olması iyidir. Listeye ekleme bir şarkının sevildiğinin en güçlü işaretlerindendir.",
-    "like": "Her gün kaç misafirin plağını eve götürmek için satın aldığını saymak gibi."
-  },
-  "help.an.s3.top": {
-    "t": "En çok beğenilen ve eklenenler",
-    "what": "Son 7 günde aimusiclist'te en çok ♥ beğeni ve + listeye ekleme alan en fazla beş şarkını gösterir.",
-    "when": "Sonraki paylaşımın veya albümün başına koyacağın şarkıyı seçmek için kullan.",
-    "care": "Her zaman **son 7 gündür**. Şarkılar beğeni ile ekleme toplamına göre sıralanır.",
-    "like": "Dükkânının 'hayranların favorileri' rafı gibi."
-  },
-  "help.an.s4": {
-    "t": "Kendi türümdeki yerim",
-    "what": "En fazla altı şarkının aimusiclist'teki kendi tür sırasını ve şarkılar arasındaki en üst yüzde dilimini gösterir.",
-    "when": "Aynı tarzdaki şarkılara göre ne kadar güçlü olduğunu görmek için kullan.",
-    "click": "Basılacak bir şey yok. Şarkı türündeki ilk 20 arasındaysa **İlk 20'de** yazısı eklenir.",
-    "care": "Küçük sıra ve yüzde iyidir (ilk %1 çok iyidir). Türün büyüklüğü bilinmiyorsa yüzde aimusiclist'teki bütün şarkılara göre hesaplanır. Tür sırası henüz olmayan şarkı da belirtilir.",
-    "like": "Bütün pazardaki değil, örneğin yalnızca R&B rafındaki yerini bilmek gibi."
-  },
   "help.site.seo": {
     "t": "Google aramalarında görün",
     "what": "Google gibi arama motorları için ayarlar. Sitendeki her şarkının ve albümün aramada bulunabilecek ayrı bir sayfası vardır.",
@@ -2705,5 +2046,18 @@ AMLHelp.add('tr', {
     "when": "Metni yapıştırdıktan sonra, Search Console'da [[Verify]] düğmesine basmadan önce buna bas.",
     "click": "Biraz sonra onay işareti görünür. Ardından Search Console'a dönüp [[Verify]] düğmesine bas.",
     "care": "Kırmızı bir uyarı görürsen [[HTML tag]] metninin tamamını yeniden kopyalayıp yapıştır."
+  },
+  "help.site.games": {
+    "t": "Oyunlar",
+    "what": "Büyük oynatıcıdaki 🎮 düğmesinin ayarları. Dinleyiciler şarkılarını dinlerken kısa bir oyun oynayabilir.",
+    "when": "Oyun düğmesini göstermek ya da gizlemek için buraya gel."
+  },
+  "help.site.games_switch": {
+    "t": "🎮 oyun düğmesini göster",
+    "what": "Büyük oynatıcıda şarkı resminin üstündeki 🎮 düğmesini (geniş ekranlarda oynatıcı çubuğundakini de) gösterir ya da gizler. Başta açıktır.",
+    "when": "Açık bırak, insanlar müziğinle daha uzun kalsın. Sitende oyun istemiyorsan kapat.",
+    "click": "Tıklayınca kaydedilir. Sayfalar hemen değişir.",
+    "care": "Oyunlar senin Cloudflare hesabından değil, ayrı bir AIMusicList oyun sunucusundan gelir — ek istek ya da alan yok. Her şarkıya aynı rastgele oyunlar çıkar, hiçbir şarkı listelerde avantaj kazanmaz.",
+    "like": "Plak dükkânının köşesindeki küçük bir oyun makinesi gibi: oynarken müzik çalmaya devam eder."
   }
 });

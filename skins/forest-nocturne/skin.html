@@ -9,6 +9,7 @@
 <style>
   /* Forest Nocturne: evergreen calm, spare lines, and no moving decoration. */
   :root {
+    --aml-viz-style: wave;
     --aml-bg: #101C1A;
     --aml-panel: #1C2B27;
     --aml-panel-2: #2A3D34;
@@ -154,7 +155,7 @@
       max-width: 100%;
       margin: 0;
     }
-    .fn-side .aml-hero .aml-profile { width: 96px; height: 96px; }
+    .fn-side .aml-hero .aml-profile { width: 160px; height: 160px; }
     .fn-side .aml-hero-name {
       font-size: 32px;
       line-height: 1.15;
@@ -202,6 +203,17 @@
       gap: 20px 12px;
     }
   }
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:14px 4px 14px 4px}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:16px 6px;background:var(--aml-panel)}
+.aml-kit .aml-song-art{border-radius:16px 6px}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:16px 6px;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:16px 6px;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:16px 6px}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
 </style>
 </head>
 <body class="aml-kit">

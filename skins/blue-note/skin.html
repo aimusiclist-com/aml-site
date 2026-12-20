@@ -8,6 +8,7 @@
 <title>{{site_name}}</title>
 <style>
 :root {
+    --aml-viz-style: ribbon;
   --aml-bg:#0E1626; --aml-panel:#16213A; --aml-panel-2:#26334E;
   --aml-text:#EEF0F5; --aml-muted:#A9B1C6; --aml-line:#24304D;
   --aml-glass:rgb(14 22 38 / .98);
@@ -31,10 +32,10 @@
   border-bottom:1px solid var(--aml-line);
 }
 .aml-kit .aml-hero-in {
-  grid-template-columns:96px minmax(0,1fr); column-gap:24px;
+  grid-template-columns:160px minmax(0,1fr); column-gap:24px;
 }
 .aml-kit .aml-hero .aml-profile {
-  width:96px; height:96px; border-radius:50%;
+  width:160px; height:160px; border-radius:50%;
   border:1px solid var(--aml-accent);
   object-fit:cover;
 }
@@ -106,9 +107,9 @@
 @media (max-width:733px) {
   .aml-kit .aml-hero { padding:12px 16px 10px; }
   .aml-kit .aml-hero-in {
-    grid-template-columns:64px minmax(0,1fr); column-gap:12px;
+    grid-template-columns:88px minmax(0,1fr); column-gap:12px;
   }
-  .aml-kit .aml-hero .aml-profile { width:64px; height:64px; }
+  .aml-kit .aml-hero .aml-profile { width:88px; height:88px; }
   .aml-kit .aml-hero-name { font-size:27px; }
   .aml-kit .aml-hero-name::after { margin-top:5px; }
   .aml-kit .aml-hero-desc { margin-top:3px; line-height:1.45; }
@@ -121,6 +122,18 @@
     grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px;
   }
 }
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:6px}
+.aml-gchip{letter-spacing:.02em}.aml-gchip.is-on{box-shadow:0 0 0 1px var(--aml-accent) inset}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:10px;background:var(--aml-panel);border-top:2px solid var(--aml-accent)}
+.aml-kit .aml-song-art{border-radius:10px}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:10px;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:10px;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:10px}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
 </style>
 </head>
 <body class="aml-kit">

@@ -373,7 +373,7 @@ AMLHelp.add('vi', {
     "what": "Một khung cửa sổ để hiển thị ảnh đại diện của bạn trong một hình tròn. Ảnh đại diện của bạn là khuôn mặt hoặc logo của bạn, được hiển thị dạng hình tròn trên trang web của bạn và trên aimusiclist.com.",
     "when": "Ứng dụng sẽ tự động mở sau khi bạn chọn ảnh đại diện.",
     "click": "Vòng tròn vẫn nằm ở giữa và bạn di chuyển ảnh bên dưới nó. Kéo ảnh, sử dụng thanh thu phóng, con lăn chuột hoặc hai ngón tay, hoặc nhấn các phím mũi tên và + / −. Nhấn [[Áp dụng]] để lưu, hoặc [[Hủy]] / Esc để đóng mà không thay đổi.",
-    "care": "Chỉ phần bên trong vòng tròn được sử dụng. Chỉ một bản sao nhỏ 400×400 được tải lên, không phải ảnh gốc của bạn.",
+    "care": "Chỉ phần bên trong vòng tròn được sử dụng. Chỉ một bản sao nhỏ 800×800 được tải lên, không phải ảnh gốc của bạn.",
     "like": "Nó giống như việc di chuyển một bức ảnh phía sau một khung cửa sổ tròn cho đến khi khuôn mặt của bạn nằm chính giữa."
   },
   "help.img.crop_zoom": {
@@ -415,22 +415,6 @@ AMLHelp.add('vi', {
     "care": "Bạn có thể thay đổi hoặc xóa nó sau này trong phần Thông tin trang web.",
     "like": "Nó giống như việc đưa bức ảnh cho người làm biển hiệu cửa hàng vậy."
   },
-  "help.tab.tracks": {
-    "t": "Đường ray",
-    "what": "Đây là nơi dành cho các bài hát của bạn. Bạn tải chúng lên, chỉnh sửa thông tin chi tiết (tiêu đề, thể loại, ngôn ngữ, hình ảnh, lời bài hát) và chọn bài nào sẽ được công khai trên aimusiclist.com.",
-    "when": "Hãy vào đây để thêm bài hát mới hoặc thay đổi bài hát cũ.",
-    "click": "Nhấn phím Tab chỉ chuyển đổi chế độ xem. Bên trong, hầu hết các thay đổi sẽ được lưu ngay khi bạn thực hiện chúng.",
-    "care": "Mỗi lần tải lên tối đa 20 bài hát, dung lượng 15 MB mỗi bài, thời lượng từ 30 giây đến 15 phút. Mỗi bài hát có một thể loại chính và tối đa 2 thể loại phụ khác. Ít nhất 10 bài hát phải được để công khai (tất cả nếu bạn có ít hơn). Không thể hoàn tác việc xóa bài hát.",
-    "like": "Đây là kho chứa hàng, nơi bạn nhập các đĩa nhạc mới, dán nhãn và chọn ra những đĩa nào sẽ được trưng bày tại thị trường."
-  },
-  "help.tab.albums": {
-    "t": "Album",
-    "what": "Đây là nơi để bạn tập hợp các bài hát của mình thành album với tiêu đề, ảnh bìa và mô tả ngắn gọn.",
-    "when": "Hãy đến đây khi bạn muốn trình chiếu một loạt bài hát cùng nhau.",
-    "click": "Nhấn vào tab chỉ chuyển đổi chế độ xem. Một album gồm 6 đến 35 bài hát đều có âm thanh sẽ được công khai trên aimusiclist.com ngay khi bạn lưu lại hoặc vào thời điểm bạn chọn.",
-    "care": "Bạn có thể tạo album có ít hơn 6 bài hát, nhưng album đó vẫn ở chế độ riêng tư. Phần mô tả có tối đa 200 ký tự. Khi album ở chế độ công khai, các bài hát trong album không thể được đặt ở chế độ riêng tư.",
-    "like": "Nó giống như việc đóng gói các đĩa nhạc vào một hộp đựng riêng, mỗi hộp lại có bìa đĩa riêng."
-  },
   "help.tab.skins": {
     "t": "Trang phục",
     "what": "Đây là nơi quyết định giao diện trang web của bạn: màu sắc, phông chữ và bố cục. Bạn có thể sử dụng giao diện có sẵn, cài đặt một giao diện từ thư viện hoặc tải lên giao diện của riêng mình.",
@@ -462,22 +446,6 @@ AMLHelp.add('vi', {
     "click": "Nhấn vào tab chỉ chuyển đổi chế độ xem. Hướng dẫn sẽ chỉ ra các bước (khoảng 10 phút). Khi bạn kết nối, địa chỉ sẽ được kiểm tra trước, sau đó aimusiclist.com sẽ nhận được địa chỉ mới.",
     "care": "Khách truy cập vào địa chỉ cũ sẽ được chuyển đến địa chỉ mới, và các bài hát đã có trong danh sách phát vẫn tiếp tục phát. Trên các trang web meshmelo, bạn kết nối một tên miền trong tài khoản meshmelo của mình.",
     "like": "Nó giống như việc bạn cung cấp cho cửa hàng của mình một địa chỉ ngắn gọn, dễ nhớ mà mọi người hay ghi nhớ."
-  },
-  "help.tab.stats": {
-    "t": "Thống kê",
-    "what": "Các số liệu về trang web của bạn: lượt truy cập và lượt phát mỗi ngày, bài hát phổ biến, album, quốc gia, nguồn gốc khách truy cập, thiết bị và ngôn ngữ. Số liệu của trang aimusiclist.com cũng được hiển thị ở đây.",
-    "when": "Hãy đến đây để xem ai đang lắng nghe điều gì và liệu những gì bạn chia sẻ có thu hút được người khác hay không.",
-    "click": "Nhấn vào tab sẽ tải các số. Chúng thay đổi mỗi ngày một lần. [[Làm mới ngay]] đếm ngay lập tức các số của ngày hôm nay, mỗi phút một lần.",
-    "care": "Lượt truy cập của chính bạn khi đăng nhập sẽ không được tính. Số liệu của aimusiclist.com thay đổi một lần mỗi ngày, vào buổi sáng. Trên một số thiết lập, lượt truy cập hoặc lượt phát không thể được tính; tab sau đó sẽ giải thích lý do và những gì cần bật.",
-    "like": "Đây là sổ khách hàng và hồ sơ bán hàng của cửa hàng, được tổng hợp lại cho bạn."
-  },
-  "help.tab.analysis": {
-    "t": "Phân tích",
-    "what": "Cùng tìm hiểu sâu hơn về hiệu suất các bài hát của bạn trên aimusiclist.com: thay đổi thứ hạng, các bài hát đang nổi lên, cách các bài hát mới ra mắt, khoảng cách đến Top 100, lượt thích và lượt thêm vào danh sách phát, cũng như vị trí của bạn trong thể loại nhạc. Tin tức về aimusiclist cũng có ở đây.",
-    "when": "Hãy đến đây để tìm hiểu những bài hát nào đang được yêu thích và những bài hát nào nên được chia sẻ tiếp theo.",
-    "click": "Nhấn vào tab sẽ mở các số đã lưu. Chúng được thu thập một lần mỗi ngày, vì vậy việc mở tab thường xuyên sẽ không thay đổi gì. Dấu chấm trên tab có nghĩa là có tin tức mới về aimusiclist; nó sẽ biến mất khi bạn mở tab.",
-    "care": "Một trang web mới toanh ban đầu sẽ chẳng có gì đáng xem. Hình ảnh sẽ được bổ sung dần theo thời gian.",
-    "like": "Nó giống như một bản báo cáo hàng tuần từ thị trường lớn về việc các bản thu âm của bạn bán chạy như thế nào trong gian hàng của họ."
   },
   "help.top.mm_two_screens": {
     "t": "Bạn có hai nơi cần quản lý",
@@ -688,12 +656,11 @@ AMLHelp.add('vi', {
     "like": "Giống như việc đặt ngón tay lên những bản ghi âm bạn muốn thay đổi trước khi lấy nhãn dán ra vậy."
   },
   "help.tracks.pub": {
-    "t": "Công khai trên aimusiclist",
-    "what": "Công tắc ở mỗi hàng quyết định xem bài hát đó có được đăng tải trên aimusiclist.com hay không. Mỗi bài hát luôn có sẵn trên trang web của bạn, dù bật hay tắt.",
-    "when": "Hãy bật tính năng này lên đối với những bài hát bạn muốn nhiều người nghe hơn. Tắt tính năng này đi đối với những bài hát bạn chỉ muốn giữ lại trên trang web của mình.",
-    "click": "Chức năng này lưu lại khoảnh khắc bạn nhấn nút. Khi bật, bài hát sẽ xuất hiện trên aimusiclist.com trong vòng 1-2 phút. Khi tắt, bài hát sẽ bị xóa khỏi đó.",
-    "care": "Nếu bạn có từ 10 bài hát trở lên, ít nhất 10 bài phải được để ở chế độ công khai, vì vậy bạn không thể tắt các bài hát sau đó. Nếu có ít hơn 10 bài, tất cả đều ở chế độ công khai (dòng chữ nhỏ dưới tiêu đề bài hát cho biết quy tắc nào được áp dụng). Nút chuyển đổi mờ nghĩa là bài hát nằm trong album công khai hoặc album được thiết lập để mở sau. Hãy đặt album ở chế độ riêng tư trước.",
-    "like": "Từ những bản ghi âm có trong cửa hàng của bạn, bạn chọn những bản nào cũng sẽ được bày bán trên kệ của thị trường lớn (aimusiclist.com)."
+    "t": "Công khai / Riêng tư",
+    "what": "Ô ở mỗi dòng: Công khai = bài hát có trên trang của bạn và trên aimusiclist.com (cùng AIMusicList Player). Riêng tư = không hiện ở đâu cả.",
+    "when": "Đặt công khai cho bài bạn muốn mọi người nghe và có thể vào bảng xếp hạng. Đặt riêng tư để ẩn ở mọi nơi, chẳng hạn khi đang sửa.",
+    "care": "Bài trong album công khai đi theo album — hãy đặt album thành riêng tư trước. \"Chỉ trang của tôi\" không còn nữa — những bài đó đã thành riêng tư.",
+    "like": "Công khai là bày đĩa cùng lúc ở tủ kính cửa hàng bạn và trên kệ của chợ lớn; riêng tư là cất vào kho."
   },
   "help.tracks.col_title": {
     "t": "Tiêu đề",
@@ -847,12 +814,11 @@ AMLHelp.add('vi', {
     "like": "Nó giống như việc gom tất cả các bản ghi âm chưa dán nhãn lên một cái bàn, để bạn có thể dán nhãn cho chúng cùng một lúc."
   },
   "help.tracks.aml_box": {
-    "t": "Cũng đăng tải trên aimusiclist.com",
-    "what": "Điều này quyết định xem bài hát có được đăng tải lên aimusiclist.com hay không. Trang web của bạn luôn hiển thị bài hát đó trong cả hai trường hợp.",
-    "when": "Hãy chọn tùy chọn này cho những bài hát bạn muốn cả thế giới cùng nghe và có cơ hội lọt vào Top 100. Bỏ chọn tùy chọn này cho những bài hát bạn chỉ muốn đăng trên trang web của mình.",
-    "click": "Tệp sẽ được lưu khi bạn tải lên hoặc nhấn [[Save track]]. Các bài hát đã xuất bản sẽ hiển thị trên aimusiclist.com sau vài phút. Bạn có thể thay đổi nó sau trong danh sách bài hát.",
-    "care": "Ít nhất 10 bài hát phải được giữ ở chế độ công khai (tất cả bài hát nếu bạn có ít hơn 10 bài). Vì vậy, một bài hát mới có thể được xuất bản ngay cả khi ô này không được chọn, và việc lưu bài hát khi ô này không được chọn có thể bị từ chối. Đối với một bài hát trong album công khai, ô này vẫn được chọn và việc bỏ chọn sẽ không có tác dụng gì cho đến khi album được chuyển sang chế độ riêng tư.",
-    "like": "Đó là việc lựa chọn những bản thu âm nào từ cửa hàng của bạn cũng sẽ được bày bán trên thị trường lớn."
+    "t": "Công khai",
+    "what": "Đánh dấu = bài công khai trên trang của bạn và trên aimusiclist.com (cùng AIMusicList Player). Bỏ đánh dấu = riêng tư, ẩn ở mọi nơi.",
+    "when": "Giữ đánh dấu cho bài bạn muốn cả thế giới nghe và có cơ hội vào bảng xếp hạng.",
+    "care": "Với bài trong album công khai, ô này luôn được đánh dấu cho đến khi album thành riêng tư.",
+    "like": "Đánh dấu là bày đĩa ở tủ kính cửa hàng bạn và trên kệ của chợ lớn."
   },
   "help.tracks.upload": {
     "t": "Tải lên bài hát",
@@ -872,7 +838,7 @@ AMLHelp.add('vi', {
   },
   "help.tracks.name_tags": {
     "t": "Đọc thể loại, tâm trạng và ngôn ngữ từ ( ) trong tên tệp",
-    "what": "Khi bật chức năng này, tên tệp như “Midnight Rain (R&B, Neo Soul; Romantic, en)” sẽ tự động điền vào các ô. Tiêu đề sẽ trở thành “Midnight Rain”.",
+    "what": "Khi bật chức năng này, tên tệp như “Midnight Rain(rb ns,ro lo,en)” sẽ tự động điền vào các ô. Tiêu đề sẽ trở thành “Midnight Rain”.",
     "when": "Hãy bật tính năng này nếu bạn đặt tên bài hát bằng hướng dẫn của AI. Tắt nó đi nếu tên tệp của bạn có dấu ngoặc đơn ( ) là một phần của tiêu đề thực.",
     "click": "Danh sách sẽ được đọc lại ngay lập tức. Chỉ những tệp có ô bạn chưa thay đổi thủ công mới được điền lại. Trình duyệt này sẽ ghi nhớ lựa chọn của bạn.",
     "care": "Trước dấu chấm phẩy là các thể loại (thể loại đầu tiên là thể loại chính). Sau đó là tâm trạng và mã ngôn ngữ. Những từ mà hệ thống không biết sẽ bị bỏ qua và hiển thị bằng màu xám. Những mục như (Live) hoặc (feat. X) vẫn giữ nguyên trong tiêu đề.",
@@ -979,7 +945,7 @@ AMLHelp.add('vi', {
     "what": "Tính năng này cho phép bạn chọn một bức ảnh từ máy tính của mình và sử dụng nó làm ảnh đại diện cho bài hát.",
     "when": "Hãy sử dụng nó để tạo nên hình ảnh riêng cho bài hát, hoặc để thay thế hình ảnh mặc định của bài hát.",
     "click": "Một cửa sổ sẽ hiện ra cho phép bạn cắt hoặc thu nhỏ hình ảnh. Khi bạn nhấn [[Save image]], hình ảnh sẽ được lưu ngay lập tức và hiển thị trên trang web của bạn. Các bài hát công khai sẽ hiển thị hình ảnh đó trên aimusiclist.com sau một thời gian ngắn.",
-    "care": "Định dạng JPG, PNG, WebP hoặc GIF, dung lượng 2 MB trở xuống. Chỉ hình ảnh đã được thu nhỏ được tải lên, không phải tệp gốc của bạn.",
+    "care": "Định dạng JPG, PNG, WebP hoặc GIF, dung lượng 10 MB trở xuống. Chỉ hình ảnh đã được thu nhỏ được tải lên, không phải tệp gốc của bạn.",
     "like": "Nó đang bổ sung một chiếc áo khoác mới vào hồ sơ."
   },
   "help.tracks.image_reset": {
@@ -1230,12 +1196,11 @@ AMLHelp.add('vi', {
     "like": "Đó là kệ đĩa trong cửa hàng của bạn. Công tắc quyết định những đĩa nhạc nào cũng được đưa ra thị trường lớn."
   },
   "help.albums.pub_switch": {
-    "t": "Công khai trên aimusiclist",
-    "what": "Công tắc ở mỗi hàng quyết định xem album đó có được hiển thị trên aimusiclist.com hay không. Dù sao thì album đó cũng sẽ có trên trang web của bạn.",
-    "when": "Hãy bật tính năng này lên đối với những album bạn muốn nhiều người tìm thấy. Tắt tính năng này đi để xóa album khỏi aimusiclist.com.",
-    "click": "Album sẽ được lưu ngay khi bạn nhấn nút. Bật: album và tất cả các bài hát sẽ xuất hiện trên aimusiclist.com trong vòng một hoặc hai phút. Tắt: chúng sẽ biến mất khỏi đó. Các bài hát bạn đã công khai từng bài một vẫn sẽ được công khai.",
-    "care": "Nút chuyển đổi màu xám có nghĩa là album cần từ 6 đến 35 bài hát, tất cả đều có tệp âm thanh; chạm vào nút đó để xem lý do. Bạn có thể từ chối tắt tính năng này nếu số lượng bài hát được hiển thị công khai trên trang web của bạn ít hơn 10 bài.",
-    "like": "Bạn quyết định những đĩa nhạc nào từ cửa hàng của mình cũng được bày bán trên kệ của thị trường lớn."
+    "t": "Công khai / Riêng tư",
+    "what": "Ô ở mỗi dòng quyết định album và mọi bài trong đó là công khai (trang của bạn + aimusiclist.com) hay riêng tư (không ở đâu).",
+    "when": "Chọn Công khai khi album sẵn sàng để nghe. Chọn Riêng tư để gỡ khỏi mọi nơi.",
+    "care": "Mọi bài trong album đổi theo. Album công khai lên aimusiclist.com sau một, hai phút.",
+    "like": "Bạn quyết định cả thùng đĩa sẽ ra tủ kính và chợ, hay quay lại kho."
   },
   "help.albums.col_title": {
     "t": "Tên album",
@@ -1327,7 +1292,7 @@ AMLHelp.add('vi', {
     "what": "Ứng dụng sẽ mở ảnh trong thiết bị của bạn để bạn chọn ảnh bìa. Sau đó, một cửa sổ nhỏ sẽ hiện ra cho phép bạn chọn phần nào muốn giữ lại.",
     "when": "Nhấn vào đó để thêm bìa hoặc thay đổi bìa hiện có.",
     "click": "Sau khi bạn nhấn [[Save image]] trong cửa sổ, ảnh bìa mới sẽ hiển thị ở đây với dòng chữ 'Ảnh bìa mới'. Ảnh bìa chưa được lưu. Nó sẽ được lưu khi bạn nhấn [[Save album]]. Nhấn [[Hủy]] bên cạnh để thả ảnh bìa mới.",
-    "care": "Bạn có thể chọn ảnh định dạng JPG, PNG, WebP hoặc GIF có dung lượng 2 MB trở xuống. Ảnh gốc của bạn sẽ không được tải lên, chỉ có bản sao nhỏ được tải lên.",
+    "care": "Bạn có thể chọn ảnh định dạng JPG, PNG, WebP hoặc GIF có dung lượng 10 MB trở xuống. Ảnh gốc của bạn sẽ không được tải lên, chỉ có bản sao nhỏ được tải lên.",
     "like": "Bạn chọn một bức ảnh và cắt tỉa sao cho vừa với bìa đĩa."
   },
   "help.albums.cover_delete": {
@@ -1724,7 +1689,7 @@ AMLHelp.add('vi', {
     "what": "Hai hình ảnh cho trang web của bạn: một banner rộng ở phía trên cùng và một ảnh đại diện hình tròn.",
     "when": "Hãy thêm chúng để trang web của bạn mang đậm dấu ấn cá nhân. Bạn có thể thay đổi chúng bất cứ khi nào bạn muốn.",
     "click": "Mỗi hình ảnh sẽ được lưu ngay lập tức sau khi bạn chọn và nhấn lưu trong cửa sổ hình ảnh. Không có nút lưu riêng cho thẻ này.",
-    "care": "Bạn có thể chọn ảnh có dung lượng tối đa 2 MB (JPG, PNG, WebP hoặc GIF). Chỉ ảnh đã chỉnh sửa (kích thước nhỏ) được tải lên, chứ không phải ảnh gốc của bạn.",
+    "care": "Bạn có thể chọn ảnh có dung lượng tối đa 10 MB (JPG, PNG, WebP hoặc GIF). Chỉ ảnh đã chỉnh sửa (kích thước nhỏ) được tải lên, chứ không phải ảnh gốc của bạn.",
     "like": "Đó là mái hiên của cửa hàng phía trên cửa ra vào và bức ảnh của chủ cửa hàng đặt cạnh quầy."
   },
   "help.site.banner": {
@@ -1740,7 +1705,7 @@ AMLHelp.add('vi', {
     "what": "Mở trình chọn ảnh trên thiết bị của bạn để chọn ảnh bìa hoặc ảnh đại diện.",
     "when": "Nhấn vào đó để thêm ảnh lần đầu tiên hoặc để thay thế ảnh hiện có.",
     "click": "Sau khi bạn chọn ảnh, một cửa sổ chỉnh sửa sẽ mở ra. Mọi thứ sẽ không thay đổi cho đến khi bạn nhấn nút lưu trong cửa sổ đó ([[Save image]] cho ảnh bìa, [[Áp dụng]] cho ảnh đại diện). Sau đó, ảnh mới sẽ ngay lập tức thay thế ảnh cũ.",
-    "care": "Chọn ảnh định dạng JPG, PNG, WebP hoặc GIF có dung lượng 2 MB trở xuống. Ảnh động (GIF) sẽ trở thành ảnh tĩnh. Sử dụng Chrome, Edge hoặc Firefox nếu trình duyệt của bạn không thể hiển thị ảnh.",
+    "care": "Chọn ảnh định dạng JPG, PNG, WebP hoặc GIF có dung lượng 10 MB trở xuống. Ảnh động (GIF) sẽ trở thành ảnh tĩnh. Sử dụng Chrome, Edge hoặc Firefox nếu trình duyệt của bạn không thể hiển thị ảnh.",
     "like": "Nó giống như việc bạn lấy một bức ảnh mới ra khỏi túi để cho vào khung ảnh của cửa hàng vậy."
   },
   "help.site.image_delete": {
@@ -1753,7 +1718,7 @@ AMLHelp.add('vi', {
   },
   "help.site.profile": {
     "t": "Ảnh đại diện",
-    "what": "Hình ảnh hoặc logo của bạn, kích thước 400×400, được hiển thị dưới dạng hình tròn. aimusiclist.com cũng hiển thị nó trong mục \"Nghệ sĩ mới\" và bên cạnh trang web của bạn.",
+    "what": "Hình ảnh hoặc logo của bạn, kích thước 800×800, được hiển thị dưới dạng hình tròn. aimusiclist.com cũng hiển thị nó trong mục \"Nghệ sĩ mới\" và bên cạnh trang web của bạn.",
     "when": "Thêm hình ảnh khuôn mặt hoặc logo rõ ràng mà mọi người có thể nhận ra ngay cả khi kích thước nhỏ.",
     "click": "Nhấn [[Choose image]]. Kéo ảnh để đặt vị trí, phóng to hoặc xoay ảnh, sau đó nhấn [[Áp dụng]]. Ảnh sẽ được lưu ngay lập tức. Trang web của bạn cũng sẽ tự động chọn màu nền phù hợp. aimusiclist.com sẽ nhận được ảnh mới ngay sau đó.",
     "care": "Các góc bị cắt bởi hình tròn, vì vậy hãy giữ phần quan trọng ở giữa. Hình ảnh được lưu dưới dạng ảnh nhẹ với dung lượng tối đa 100 KB.",
@@ -1886,12 +1851,12 @@ AMLHelp.add('vi', {
     "like": "Giống như một cuốn sổ đặt ở cửa hàng, nơi khách hàng viết vài lời tốt đẹp."
   },
   "help.guestbook.on": {
-    "t": "Mở sổ lưu bút",
-    "what": "Bật hoặc tắt sổ lưu bút cho khách truy cập. Khi bật, họ sẽ thấy **Sổ lưu bút** trong menu của bạn và nút 💬 trên mỗi bài hát.",
-    "when": "Hãy bật tính năng này để nghe phản hồi từ người nghe. Tắt đi nếu bạn nhận được quá nhiều tin nhắn không mong muốn hoặc cần nghỉ ngơi.",
-    "click": "Cài đặt được lưu ngay lập tức. Khách truy cập sẽ thấy sự thay đổi trong khoảng 30 giây. Bạn có thể khôi phục lại cài đặt cũ bất cứ lúc nào.",
-    "care": "Tắt chức năng này chỉ ẩn nó đi thôi. Các tin nhắn cũ vẫn được lưu giữ và bạn vẫn có thể đọc và xóa chúng tại đây.",
-    "like": "Giống như việc bạn để cuốn sổ tay ở cửa hàng, hoặc mang nó vào trong một lúc."
+    "t": "Ai có thể viết",
+    "what": "Chọn cách sổ lưu bút hoạt động. **Mọi người**: khách chỉ cần nhập tên là viết được. **Chỉ thành viên**: chỉ thành viên aimusiclist được viết (từ AIMusicList Player); ai cũng đọc được. **Riêng tư**: không ai viết hay đọc được.",
+    "when": "Chọn Chỉ thành viên khi bắt đầu có lời nhắn không mong muốn. Chọn Riêng tư để tạm nghỉ.",
+    "click": "Lưu ngay. Khách thấy thay đổi trong khoảng 30 giây. Có thể đổi lại bất cứ lúc nào.",
+    "care": "Riêng tư chỉ ẩn đi. Lời nhắn cũ vẫn được giữ, và bạn vẫn có thể đọc, trả lời và xoá ở đây.",
+    "like": "Giống cuốn sổ trước cửa tiệm: cho mọi người, chỉ cho khách quen có thẻ, hoặc tạm cất vào trong."
   },
   "help.guestbook.list": {
     "t": "Tin nhắn",
@@ -2028,630 +1993,6 @@ AMLHelp.add('vi', {
     "care": "Tối đa 30 menu. Trước tiên, hãy chọn thể loại chính, sau đó chọn thể loại phụ nếu muốn, rồi chọn tên (tối đa 30 ký tự, tùy chọn). Việc sử dụng các thể loại của aimusiclist.com giúp trang web của bạn và aimusiclist.com được sắp xếp theo cùng một cách.",
     "like": "Đó chính là những nhãn dán trên kệ hàng trong cửa hàng của bạn: 'Nhạc R&B ở đây, nhạc Hip-hop ở đó.'"
   },
-  "help.stats.title": {
-    "t": "Thống kê trang web",
-    "what": "Tab này hiển thị số lượng người truy cập trang web của bạn và số bài hát họ đã nghe. Bạn cũng có thể xem số liệu từ aimusiclist.com tại đây.",
-    "when": "Hãy mở nó lên mỗi ngày hoặc mỗi tuần một lần. Bạn có thể xem những bài hát nào được mọi người yêu thích và liệu trang web của bạn có đang phát triển hay không.",
-    "click": "Không có gì thay đổi trên trang web của bạn khi bạn xem. Chọn một khoảng thời gian ở trên cùng, và mọi thẻ bên dưới sẽ hiển thị khoảng thời gian đó.",
-    "care": "Hầu hết các lượt tải xuống được tính **một lần mỗi ngày** (sáng sớm, giờ UTC). Bài hát bạn tải lên hôm nay sẽ được tính vào số liệu của ngày mai.",
-    "like": "Nó giống như cuốn sổ tay của một chủ cửa hàng. Mỗi sáng bạn ghi lại số lượng khách đến và những bài hát họ đã nghe."
-  },
-  "help.stats.period": {
-    "t": "Thời hạn (7 / 30 / 90 ngày)",
-    "what": "Các nút này dùng để chọn số ngày mà các con số cộng lại. Bạn có thể chọn 7 ngày, 30 ngày hoặc 90 ngày.",
-    "when": "Chọn 7 ngày để xem những gì đã xảy ra trong tuần này. Chọn 90 ngày để xem bức tranh toàn cảnh trong khoảng ba tháng.",
-    "click": "Các số liệu, biểu đồ và bảng trên tab này thay đổi ngay lập tức. Nút màu là nút đang được sử dụng. Không có dữ liệu nào được lưu hoặc gửi đi nơi khác.",
-    "care": "Khoảng thời gian kết thúc **hôm qua** (UTC). Ngày hôm nay được hiển thị riêng trong dòng nhỏ **Hôm nay** của mỗi ô. Mũi tên **so với những ngày trước đó** so sánh với cùng số ngày ngay trước đó.",
-    "like": "Nó giống như việc bạn chọn đọc bao nhiêu trang trong sổ tay cửa hàng của mình cùng một lúc: một tuần, một tháng, hay ba tháng."
-  },
-  "help.stats.note.off": {
-    "t": "Lượt xem trên trang web của tôi không được tính.",
-    "what": "Trên loại hình lưu trữ này, lượt xem trên chính trang web của bạn chưa được tính. Vì vậy, thứ hạng **Phổ biến** của trang web bạn sẽ sử dụng aimusiclist để thay thế.",
-    "when": "Thông tin này sẽ tự động hiển thị. Bạn không cần làm gì nếu hài lòng với các số aimusiclist.",
-    "click": "Hãy đọc kỹ thông báo. Nếu thông báo nêu tên một bước thiết lập (ví dụ như kết nối thiết bị xử lý âm thanh), thì việc thực hiện bước đó sẽ bật chế độ đếm. Sau đó, số thứ tự sẽ bắt đầu từ ngày tiếp theo.",
-    "care": "Các số được nhập trước khi chức năng đếm được bật không thể được điền thêm sau này.",
-    "like": "Nó giống như một cửa hàng không có quầy thu ngân. Bạn không thể biết có bao nhiêu khách đến, vì vậy bạn chỉ có thể nhìn vào số liệu của thị trường lớn mà thôi."
-  },
-  "help.stats.note.dataset": {
-    "t": "Chức năng ghi thống kê đã tắt.",
-    "what": "Trang web của bạn chưa ghi lại lượt truy cập và lượt phát. Bạn cần bật chức năng đếm lượt truy cập trong tài khoản Cloudflare của mình.",
-    "when": "Hãy làm điều đó một lần, khi bạn muốn xem số liệu của trang web của chính mình.",
-    "click": "Hãy làm theo các bước trong tin nhắn: tạo kho lưu trữ số liệu thống kê trong Cloudflare với tên chính xác như hiển thị. Sau đó, trên trang GitHub của trang web của bạn, xóa dấu \"#\" ở đầu ba dòng mà tin nhắn hiển thị và nhấn [[Commit changes]]. Trang web của bạn sẽ cập nhật trong 1-3 phút. Số liệu sẽ xuất hiện từ lần thống kê hàng ngày tiếp theo.",
-    "care": "Tên phải chính xác là **aml_site_stats**. Nếu bạn bỏ qua bước Cloudflare và chỉ thay đổi ba dòng, quá trình cập nhật trang web sẽ thất bại. Sau đó hãy thêm lại dấu \"#\".",
-    "like": "Nó giống như việc lắp đặt một quầy thu ngân ở cửa hàng của bạn. Cho đến khi lắp đặt xong, chưa ai được tính vào số lượng khách."
-  },
-  "help.stats.note.token": {
-    "t": "Khóa sử dụng bị thiếu",
-    "what": "Để đọc được số điện thoại của chính mình, trang web của bạn cần khóa sử dụng từ Cloudflare. Hiện tại khóa này chưa có.",
-    "when": "Thêm một lần. Mã này cũng hiển thị phòng miễn phí của bạn ở đầu màn hình quản trị.",
-    "click": "Vào tab **Thông tin trang web** và dán khóa vào đó. Khóa cần có quyền được hiển thị trong thông báo. Số liệu của bạn sẽ xuất hiện từ lần kiểm đếm hàng ngày tiếp theo.",
-    "care": "Hãy tạo khóa trong cùng tài khoản **Cloudflare** với trang web này. Giữ bí mật khóa. Đừng đăng tải nó ở bất cứ đâu.",
-    "like": "Nó giống như chìa khóa phòng đo điện. Không có chìa khóa, bạn không thể đọc chỉ số đồng hồ, ngay cả khi nó đang hoạt động."
-  },
-  "help.stats.note.no_visits": {
-    "t": "Lượt truy cập không được tính.",
-    "what": "Trên dịch vụ lưu trữ này, các trang được gửi dưới dạng các tệp đã được tạo sẵn. Vì vậy, số lượt truy cập không thể được tính, nhưng số lần phát lại thì có.",
-    "when": "Hiện tượng này tự động xuất hiện. Đó là điều bình thường đối với dịch vụ lưu trữ này.",
-    "click": "Không có gì để nhấn. Ô và biểu đồ **Lượt truy cập** đang bị ẩn. Số quốc gia, thiết bị và ngôn ngữ được tính dựa trên số lượt chơi.",
-    "like": "Nó giống như một cửa hàng không thể đếm được số người bước vào, nhưng lại có thể đếm được mỗi bài hát được bật trên máy phát nhạc."
-  },
-  "help.stats.note.error": {
-    "t": "Không thể đọc được số liệu thống kê.",
-    "what": "Lần kiểm đếm cuối cùng không thành công. Lý do được ghi trong tin nhắn.",
-    "when": "Điều này sẽ tự xuất hiện khi có sự cố xảy ra.",
-    "click": "Nếu hiển thị **Đang hiển thị các số liệu đã lưu gần đây nhất**, bạn sẽ thấy các số liệu hợp lệ gần nhất. Thông thường, việc kiểm đếm hàng ngày tiếp theo sẽ khắc phục được sự cố. Nếu thông báo tương tự vẫn hiển thị trong nhiều ngày, hãy kiểm tra khóa sử dụng trong **Thông tin trang web**.",
-    "care": "Những ngày bị mất sẽ không bị coi là mất trắng nếu việc tính toán được khôi phục sớm. Những ngày quá cũ có thể sẽ không quay trở lại.",
-    "like": "Nó giống như một buổi sáng khi người đọc công tơ điện không đến. Số liệu đọc của ngày hôm qua vẫn được ghi trên bảng cho đến lần đến tiếp theo."
-  },
-  "help.stats.updated": {
-    "t": "Khi các con số được tạo ra",
-    "what": "Dòng này cho biết lần cuối cùng số liệu được kiểm đếm là khi nào. Nó cũng cho biết các con số này chỉ là gần đúng, chứ không chính xác tuyệt đối.",
-    "when": "Hãy kiểm tra ở đây khi thấy một con số cũ. Nếu thời gian là từ hôm qua, thì lần kiểm kê tiếp theo vẫn chưa diễn ra.",
-    "care": "Số liệu được đếm một lần mỗi ngày, ngay sau 00:00 UTC. Mỗi trang web được tính một phút riêng, như hiển thị ở đây. **Bot** (chương trình robot) và **lượt truy cập của chính bạn** khi bạn đang đăng nhập sẽ không được tính, vì vậy con số sẽ nhỏ hơn một chút so với tổng số lượt nhấp chuột.",
-    "like": "Nó giống như ngày tháng được in trên hóa đơn. Nó cho bạn biết khi nào việc kiểm đếm được thực hiện."
-  },
-  "help.stats.csv.days": {
-    "t": "Tải xuống CSV hàng ngày",
-    "what": "Thao tác này lưu một tệp với một hàng tương ứng với mỗi ngày trong khoảng thời gian đã chọn: lượt truy cập, lượt phát, lượt phát từ aimusiclist, bài đăng trong sổ khách và số aimusiclist.",
-    "when": "Sử dụng nó để lưu giữ số liệu của bạn, hoặc để tạo biểu đồ riêng trong bảng tính như Excel hoặc Google Sheets.",
-    "click": "Tệp tin được tạo ngay trên trình duyệt của bạn và được lưu vào thư mục tải xuống. Không có gì trên trang web của bạn thay đổi.",
-    "care": "Ngày được tính theo múi giờ UTC. Trước tiên hãy chọn khoảng thời gian (7, 30 hoặc 90 ngày), vì tệp tin sẽ tuân theo khoảng thời gian đó.",
-    "like": "Nó giống như việc bạn sao chép các trang trong sổ tay cửa hàng để giữ ở nhà."
-  },
-  "help.stats.csv.tracks": {
-    "t": "Tải xuống bài hát định dạng CSV",
-    "what": "Thao tác này lưu một tệp với mỗi hàng tương ứng với một bài hát: thứ hạng, thay đổi thứ hạng, số lần phát, số lần phát từ aimusiclist và aimusiclist cùng thứ hạng.",
-    "when": "Sử dụng nó để so sánh các bài hát trong bảng tính hoặc để ghi lại kết quả của từng bài hát.",
-    "click": "Tệp tin được tạo ngay trên trình duyệt của bạn và được lưu vào thư mục tải xuống. Không có gì trên trang web của bạn thay đổi.",
-    "care": "Các lượt chơi sẽ diễn ra theo khoảng thời gian bạn đã chọn. Các số aimusiclist luôn là số của 7 ngày gần nhất. Các ô trống có nghĩa là không có số nào được nhập.",
-    "like": "Nó giống như việc bạn chép danh sách các sản phẩm bán chạy nhất từ ​​tường cửa hàng vào sổ tay của mình vậy."
-  },
-  "help.stats.refresh": {
-    "t": "Làm mới ngay",
-    "what": "Nút này sẽ đếm số lượt truy cập vào trang web của bạn và phát lại ngay lập tức, kể cả hôm nay.",
-    "when": "Hãy sử dụng chức năng này khi bạn vừa chia sẻ một bài hát và muốn xem mọi người có truy cập hay không. Nếu không có nó, số liệu chỉ thay đổi một lần mỗi ngày.",
-    "click": "Sau vài giây, các con số trên tab này sẽ thay đổi. Số lượt phát trong danh sách bài hát và trên trang web của bạn cũng thay đổi. Sau đó, nút sẽ đợi **1 phút** trước khi bạn có thể nhấn lại.",
-    "care": "Có giới hạn hàng ngày: **200 lần** mỗi ngày đối với trang web bạn tự cài đặt, **30 lần** mỗi ngày đối với meshmelo. Số aimusiclist không thay đổi khi sử dụng nút này. Chúng vẫn được tính một lần mỗi ngày. Nếu bạn không thấy nút này, nghĩa là dịch vụ lưu trữ của bạn hiện không thể tính số lần truy cập đó.",
-    "like": "Nó giống như việc bạn tự kiểm tra công tơ điện giữa trưa, thay vì chờ đến sáng hôm sau để có số liệu."
-  },
-  "help.stats.tile.visits": {
-    "t": "Lượt thăm",
-    "what": "Số lần người dùng truy cập trang web của bạn trong khoảng thời gian đã chọn. Con số này được hiển thị dưới dạng **khoảng**, vì nó chỉ là gần đúng chứ không chính xác.",
-    "when": "Hãy xem liệu việc chia sẻ của bạn trên mạng xã hội có thu hút được người xem hay không.",
-    "click": "Dưới con số lớn, bạn sẽ thấy một mũi tên: hướng lên (▲) nghĩa là nhiều hơn số ngày trước, hướng xuống (▼) nghĩa là ít hơn. **Hôm nay** hiển thị số liệu của ngày hôm nay sau [[Làm mới ngay]], hoặc – nếu chưa được tính.",
-    "care": "Số lượng càng lớn càng tốt. Số lượt truy cập từ bot và lượt truy cập của chính bạn sẽ không được tính. Nếu số lượt truy cập đột nhiên tăng vọt trong một ngày, hãy kiểm tra mục **Nguồn khách truy cập** bên dưới để xem lý do.",
-    "like": "Đó là số lượng khách hàng đã bước qua cửa hàng của bạn."
-  },
-  "help.stats.tile.plays": {
-    "t": "Các trận đấu bắt đầu",
-    "what": "Trong khoảng thời gian đã chọn, bài hát đó đã được phát lại từ đầu bao nhiêu lần trên trang web của bạn?",
-    "when": "Đây là chỉ số quan trọng nhất đối với âm nhạc của bạn. Hãy theo dõi nó sau khi bạn tải lên bài hát mới.",
-    "click": "Mũi tên so sánh với những ngày trước đó. **Hôm nay** hiển thị số của ngày hôm nay sau [[Làm mới ngay]].",
-    "care": "Càng nhiều càng tốt. Một lượt phát được tính khi bài hát **bắt đầu**, ngay cả khi người nghe dừng sớm. Lượt phát của bạn khi đang đăng nhập sẽ không được tính. Nếu số lượt phát bằng 0 trong nhiều ngày, hãy kiểm tra các thông báo ở đầu thẻ này.",
-    "like": "Đó là số lần một đĩa nhạc được đặt lên máy phát nhạc trong cửa hàng của bạn."
-  },
-  "help.stats.tile.plays_aml": {
-    "t": "Phát từ aimusiclist",
-    "what": "Các bài hát được phát trên aimusiclist.com được gửi từ trang web của bạn. Con số này thể hiện số lượt phát đó.",
-    "when": "Hãy nhìn vào đó để thấy thị trường lớn giúp âm nhạc của bạn được nhiều người biết đến như thế nào.",
-    "click": "Nhìn vào thì chẳng có gì thay đổi cả. Mũi tên chỉ sự so sánh với những ngày trước đó.",
-    "care": "Càng lớn càng tốt. Những lượt chơi này **không** được sử dụng cho thứ hạng **Phổ biến** của trang web của bạn. aimusiclist có bảng xếp hạng riêng cho chúng. Con số này có thể hơi khác so với thẻ aimusiclist bên dưới, vì hai vị trí được tính theo cách khác nhau.",
-    "like": "Những bản thu âm của bạn được phát tại một quầy hàng ở chợ lớn, nhưng âm nhạc lại phát ra từ chính kho hàng của bạn. Điều này giúp thống kê số lần điều đó xảy ra."
-  },
-  "help.stats.tile.gb": {
-    "t": "Bài đăng trong sổ khách",
-    "what": "Có bao nhiêu bài đăng mới được mọi người viết trong sổ lưu bút của bạn trong khoảng thời gian đã chọn?",
-    "when": "Hãy xem có bao nhiêu người hâm mộ đang trò chuyện với bạn.",
-    "click": "Nhìn vào thì chẳng có gì thay đổi cả. Mũi tên chỉ sự so sánh với những ngày trước đó.",
-    "care": "Số lượng bài đăng nhiều hơn thường đồng nghĩa với việc có nhiều người hâm mộ hơn. Bài đăng của chính bạn sẽ không được tính. Nếu số lượng bài đăng tăng đột biến, hãy kiểm tra mục thư rác (bài đăng không cần thiết).",
-    "like": "Đó là số lượng lời nhắn mà khách hàng để lại trong sổ lưu bút đặt cạnh cửa hàng của bạn."
-  },
-  "help.stats.trend": {
-    "t": "Biểu đồ theo ngày",
-    "what": "Mỗi thanh biểu thị một ngày. Thanh càng cao nghĩa là số lượt chơi (hoặc lượt truy cập) trong ngày đó càng nhiều.",
-    "when": "Hãy sử dụng nó để tìm những ngày tốt lành. Ví dụ, ngày bạn chia sẻ một bài hát trên mạng xã hội.",
-    "click": "Di chuột vào thanh (hoặc chạm vào thanh) để xem ngày và số. Phía bên trái hiển thị tỷ lệ.",
-    "care": "Ngày được tính theo giờ UTC, vì vậy một ngày có thể bắt đầu vào buổi sáng hoặc buổi tối ở nơi bạn sống. Ô trống có nghĩa là 0 hoặc ngày đó không được tính.",
-    "like": "Nó giống như một hàng tiền xu xếp chồng lên nhau, mỗi chồng tượng trưng cho một ngày. Những chồng tiền xu càng cao thì ngày càng bận rộn."
-  },
-  "help.stats.table_view": {
-    "t": "Hiển thị dưới dạng bảng",
-    "what": "Thao tác này hiển thị các số liệu giống như một bảng: mỗi hàng tương ứng với một ngày, ngày mới nhất được hiển thị trước.",
-    "when": "Hãy sử dụng nó khi bạn muốn có số liệu chính xác cho một ngày, hoặc khi biểu đồ khó đọc.",
-    "click": "Nhấn vào đó để mở hoặc đóng bảng. Không có gì được lưu lại.",
-    "care": "Chỉ hiển thị khoảng thời gian đã chọn. Để giữ lại các số, hãy sử dụng [[Tải CSV theo ngày]] ở phía dưới.",
-    "like": "Vẫn là cuốn sổ tay cửa hàng đó, nhưng các hình ảnh đã được thay thế bằng những dòng số đơn giản."
-  },
-  "help.stats.col.date": {
-    "t": "Ngày (UTC)",
-    "what": "Mỗi hàng đều được tính theo ngày. Ngày được tính theo múi giờ **UTC**, giờ chuẩn thế giới.",
-    "when": "Bạn có thể dùng nó để ghép một ngày với một hoạt động bạn đã làm, ví dụ như chia sẻ một bài hát.",
-    "care": "UTC không phải là giờ địa phương của bạn. Ở Hàn Quốc, một ngày theo giờ UTC bắt đầu lúc 9 giờ sáng. Vì vậy, một bài hát được chia sẻ vào đêm khuya có thể được tính vào ngày hôm sau hoặc ngày hôm trước.",
-    "like": "Nó giống như một cuốn sổ tay cửa hàng luôn sử dụng cùng một đồng hồ thế giới, vì vậy mọi cửa hàng trong siêu thị lớn đều ghi cùng một ngày tháng."
-  },
-  "help.stats.col.rank": {
-    "t": "Thứ hạng",
-    "what": "Vị trí bài hát trong bảng xếp hạng **Phổ biến** trên trang web của bạn. Bên cạnh đó, bạn có thể thấy thứ hạng của bài hát đã thay đổi như thế nào so với ngày hôm trước.",
-    "when": "Hãy xem danh sách này để tìm những bài hát yêu thích nhất của bạn.",
-    "click": "Không có gì để nhấn. ▲ nghĩa là tăng bấy nhiêu bậc, ▼ nghĩa là giảm, – nghĩa là không thay đổi. **NEW** là mục mới. **RE** nghĩa là quay lại sau khi bị xóa khỏi danh sách.",
-    "care": "Số càng nhỏ càng tốt (1 là cao nhất). – có nghĩa là bài hát không có thứ hạng vì không ai nghe nó trong 7 ngày qua.",
-    "like": "Đó là con số trên danh sách bán chạy nhất trong cửa sổ cửa hàng của bạn."
-  },
-  "help.stats.col.plays": {
-    "t": "Các vở kịch (vào những ngày đã chọn)",
-    "what": "Bài hát này đã được phát trên trang web của bạn bao nhiêu lần trong khoảng thời gian đã chọn?",
-    "when": "Sử dụng nó để so sánh các bài hát với nhau.",
-    "care": "Càng nhiều càng tốt. Các lượt phát đến từ aimusiclist sẽ hiển thị ở cột bên cạnh, không phải ở đây. Nếu một bài hát mới hiển thị 0, hãy chờ đến lượt thống kê hàng ngày tiếp theo.",
-    "like": "Đó là số lần đĩa nhạc này được phát trên máy phát nhạc của cửa hàng bạn."
-  },
-  "help.stats.col.plays_aml": {
-    "t": "Từ aimusiclist",
-    "what": "Bài hát này đã được phát bao nhiêu lần trên aimusiclist.com trong khoảng thời gian đã chọn, được gửi từ trang web của bạn?",
-    "when": "Hãy dùng nó để xem những bài hát nào được mọi người tìm kiếm nhiều trên thị trường âm nhạc lớn.",
-    "care": "Càng nhiều càng tốt. Những lượt xem này không làm thay đổi thứ hạng Phổ biến của trang web bạn. Nó có thể hơi khác so với lượt xem của **aimusiclist (7 ngày)**, vì hai vị trí này được tính theo cách khác nhau.",
-    "like": "Đó là số lần đĩa nhạc này rời khỏi kho của bạn để được phát tại thị trường lớn."
-  },
-  "help.stats.col.likes": {
-    "t": "Thích ♥",
-    "what": "Bài hát này đã nhận được bao nhiêu lượt thích ♥ trên trang của bạn, từ lúc bắt đầu đến giờ?",
-    "when": "Hãy sử dụng công cụ này để xem người hâm mộ của bạn yêu thích bài hát nào nhất.",
-    "care": "Đây là **tổng số lượt thích từ trước đến nay**, không phải là khoảng thời gian đã chọn. Lượt thích được tính một lần mỗi ngày. Lượt thích trên aimusiclist được tính riêng trong thẻ aimusiclist.",
-    "like": "Nó giống như việc đếm số trái tim mà người hâm mộ vẽ trên tấm thiệp bài hát trong cửa hàng của bạn vậy."
-  },
-  "help.stats.col.aml_plays7": {
-    "t": "aimusiclist phát (7 ngày)",
-    "what": "Bài hát này đã được phát bao nhiêu lần trên aimusiclist.com trong 7 ngày qua, theo thống kê của aimusiclist.",
-    "when": "Hãy sử dụng công cụ này để xem bài hát của bạn đang được đón nhận như thế nào trên thị trường lớn tuần này.",
-    "care": "Luôn luôn là **7 ngày**, bất kể khoảng thời gian bạn chọn là bao nhiêu. Con số này xuất hiện mỗi ngày một lần. Càng lớn càng tốt.",
-    "like": "Đó là cách mà thị trường lớn tự ghi nhận tần suất bài hát của bạn được phát ở đó trong tuần này."
-  },
-  "help.stats.col.aml_valid7": {
-    "t": "Lượt chơi hợp lệ (7 ngày)",
-    "what": "Đã phát trên aimusiclist trong 7 ngày qua với thời lượng **30 giây trở lên**.",
-    "when": "Hãy sử dụng nó để kiểm tra khả năng nghe thực sự. Việc bỏ qua một đoạn nhạc nhanh không được tính là một lượt chơi hợp lệ.",
-    "care": "Càng nhiều càng tốt. Nó luôn nhỏ hơn một chút so với tổng số lượt phát. Nếu nhỏ hơn nhiều, mọi người có thể bỏ qua sớm. Hãy thử bắt đầu bài hát mạnh mẽ hơn hoặc chọn bản cover hay hơn. aimusiclist sử dụng các lượt phát hợp lệ để tạo ra bảng xếp hạng công bằng.",
-    "like": "Đó là những vị khách đã nán lại gian hàng của bạn đủ lâu để thực sự nghe được bài hát, chứ không phải những người chỉ đi ngang qua."
-  },
-  "help.stats.col.chart": {
-    "t": "Xếp hạng trên bảng xếp hạng",
-    "what": "Vị trí của bài hát trên bảng xếp hạng hàng tuần aimusiclist (danh sách Top 100). Bên cạnh đó, bạn có thể thấy sự thay đổi vị trí của bài hát so với bảng xếp hạng trước đó.",
-    "when": "Hãy xem để biết bài hát của bạn có lọt vào bảng xếp hạng lớn hay không.",
-    "care": "Số càng nhỏ càng tốt. **MỚI** nghĩa là bài hát vừa mới được thêm vào. – nghĩa là bài hát hiện không có trong bảng xếp hạng. Điều này là bình thường đối với hầu hết các bài hát.",
-    "like": "Đó chính là vị trí của album của bạn trên bảng xếp hạng bán chạy nhất của thị trường lớn."
-  },
-  "help.stats.col.genre_rank": {
-    "t": "Xếp hạng thể loại",
-    "what": "Vị trí của bài hát trên bảng xếp hạng aimusiclist trong thể loại của nó (như R&B hoặc Hip-hop).",
-    "when": "Hãy sử dụng công cụ này để xem bài hát của bạn được đánh giá như thế nào so với các bài hát cùng thể loại.",
-    "care": "Số càng nhỏ càng tốt. Bảng xếp hạng thể loại nhỏ hơn bảng xếp hạng chính, vì vậy việc đạt thứ hạng ở đây dễ hơn. – có nghĩa là chưa có thứ hạng thể loại.",
-    "like": "Đó là vị trí của bạn trên một kệ trong thị trường lớn, ví dụ như chỉ có kệ dành cho nhạc R&B."
-  },
-  "help.stats.col.all_rank": {
-    "t": "Tất cả các bài hát đều được xếp hạng",
-    "what": "Đây là vị trí của bài hát trong số **tất cả các bài hát** mà mọi người đã nghe trên aimusiclist tuần này (từ thứ Sáu đến thứ Năm). Bên dưới là thứ hạng cao nhất mà bài hát từng đạt được.",
-    "when": "Hãy sử dụng nó ngay cả khi bài hát của bạn không nằm trong Top 100. Bạn vẫn có thể thấy nó leo hạng.",
-    "click": "Không có gì để nhấn. ▲ và một con số cho biết nó đã tăng bao nhiêu bậc so với tuần trước. ▼ cho biết nó đã giảm bao nhiêu bậc.",
-    "care": "Số càng ít càng tốt. Nó thay đổi **mỗi thứ Sáu**. Một bài hát mà không ai nghe trong tuần này sẽ được hiển thị –.",
-    "like": "Ngay cả khi hồ sơ của bạn không hiển thị trên bảng chính, bạn vẫn có thể thấy số thứ tự của nó trong danh sách đầy đủ của thị trường lớn."
-  },
-  "help.stats.tracks": {
-    "t": "Những bài hát nổi tiếng",
-    "what": "Bảng này hiển thị số lượt nghe và thứ hạng của các bài hát của bạn. Bảng hiển thị tối đa 100 bài hát, bài có thứ hạng cao nhất được hiển thị trước.",
-    "when": "Hãy sử dụng nó để xem bài hát nào đang là hit hiện tại của bạn và bài hát nào cần được nhiều người yêu thích hơn.",
-    "click": "Không có gì thay đổi khi bạn nhìn vào. Cột **Plays** sẽ hiển thị theo khoảng thời gian bạn đã chọn ở trên cùng. Các cột aimusiclist luôn hiển thị dữ liệu của 7 ngày gần nhất.",
-    "care": "Thứ hạng ở đây giống với thứ hạng của nút **Phổ biến** trên trang web của bạn. Thứ hạng này thay đổi mỗi ngày một lần. Các cột aimusiclist chỉ xuất hiện khi aimusiclist.com gửi số điện thoại của bạn.",
-    "like": "Đó là danh sách các sản phẩm bán chạy nhất mà bạn treo trên tường cửa hàng của mình."
-  },
-  "help.stats.rank_basis": {
-    "t": "Cách thức xếp hạng phổ thông được thực hiện",
-    "what": "Dòng này cho biết yếu tố quyết định thứ hạng **Phổ biến** của trang web bạn. Nó sẽ hiển thị lượt phát trên trang web của bạn, hoặc aimusiclist sẽ hiển thị nếu trang web của bạn không thể tính điểm.",
-    "when": "Hãy đọc bài viết này khi bạn thắc mắc tại sao một bài hát lại được đánh giá cao hơn bài hát khác.",
-    "care": "Chỉ số liệu của **7 ngày gần nhất** mới được tính, và chỉ những bài hát đã được phát mới được xếp hạng (tối đa 100). Nếu hai bài hát có số lượt phát bằng nhau, aimusiclist sẽ được ưu tiên, sau đó bài hát được tải lên gần đây hơn sẽ được xếp hạng trước. Các lượt phát đến từ aimusiclist sẽ không được sử dụng ở đây.",
-    "like": "Đó là tấm thẻ quy tắc nằm cạnh danh sách sách bán chạy nhất, giải thích cho mọi người biết danh sách đó được lập ra như thế nào."
-  },
-  "help.stats.albums": {
-    "t": "Album",
-    "what": "Một bảng liệt kê các album của bạn. Mỗi hàng hiển thị tổng số lượt phát của tất cả các bài hát trong album đó.",
-    "when": "Hãy sử dụng nó để xem mọi người nghe album nào nhiều nhất.",
-    "care": "Bảng được sắp xếp theo thứ tự album được phát nhiều nhất trước. Một bài hát xuất hiện trong hai album sẽ được tính trong cả hai album.",
-    "like": "Nó giống như việc tính doanh số bán hàng theo bộ sưu tập thay vì theo từng đĩa đơn."
-  },
-  "help.stats.album.plays": {
-    "t": "Album được phát (vào những ngày đã chọn)",
-    "what": "Tất cả lượt phát các bài hát trong album này trong khoảng thời gian đã chọn. Nó bao gồm lượt phát trên trang web của bạn **và** lượt phát đến từ aimusiclist.",
-    "when": "Sử dụng nó để so sánh các album.",
-    "care": "Càng nhiều càng tốt. Một album có nhiều bài hát có thể trông \"dày\" chỉ đơn giản vì nó có nhiều bài hát hơn. Hãy nhìn vào cột **Số bài hát** nữa.",
-    "like": "Đó là tổng số lượt phát của tất cả các đĩa nhạc trong một bộ hộp đã được phát, tại cửa hàng của bạn và tại quầy hàng lớn ở chợ."
-  },
-  "help.stats.album.aml_plays7": {
-    "t": "Album aimusiclist được phát trong (7 ngày)",
-    "what": "Tổng số lượt nghe các bài hát trong album này của aimusiclist trong 7 ngày qua, theo thống kê của aimusiclist.",
-    "when": "Hãy sử dụng nó để xem album nào đang được ưa chuộng trên thị trường lớn tuần này.",
-    "care": "Thời gian luôn là **7 ngày**, bất kể bạn chọn khoảng thời gian nào. Càng dài càng tốt.",
-    "like": "Đây là số lượng do chính thị trường lớn thống kê cho toàn bộ bộ hộp đĩa của bạn trong tuần này."
-  },
-  "help.stats.listeners": {
-    "t": "Người nghe (theo lượt xem)",
-    "what": "Thẻ này hiển thị thông tin về người nghe nhạc của bạn: quốc gia, thiết bị, ngôn ngữ và thời gian trong ngày.",
-    "when": "Hãy sử dụng nó để quyết định nơi bạn nên chia sẻ âm nhạc của mình và ngôn ngữ bạn nên sử dụng để viết.",
-    "care": "Máy chủ của bạn không thể đếm lượt truy cập, vì vậy thẻ này được tạo từ **lượt phát**, không phải lượt truy cập. Không có thông tin cá nhân nào được lưu giữ. Phần trăm là thị phần trong danh sách bạn thấy.",
-    "like": "Nó giống như việc để ý xem những người đưa đĩa nhạc của bạn đến từ thị trấn nào."
-  },
-  "help.stats.countries": {
-    "t": "Các quốc gia",
-    "what": "Các quốc gia mà người nghe hoặc khách truy cập của bạn đến từ. Top 10 được hiển thị, lớn nhất trước.",
-    "when": "Sử dụng chức năng này để chọn ngôn ngữ cho tiêu đề bài hát hoặc lên kế hoạch chia sẻ tại một quốc gia cụ thể.",
-    "care": "**Không xác định** có nghĩa là không tìm thấy quốc gia. Một tỷ lệ nhỏ trường hợp không xác định là bình thường.",
-    "like": "Nó giống như những chiếc ghim trên bản đồ thế giới trong cửa hàng của bạn, mỗi chiếc tượng trưng cho một quốc gia quê hương của khách hàng."
-  },
-  "help.stats.devices": {
-    "t": "Thiết bị",
-    "what": "Mọi người đã sử dụng thiết bị nào để truy cập trang web của bạn: điện thoại, máy tính bảng hoặc máy tính.",
-    "when": "Hãy sử dụng nó khi bạn chọn giao diện (thiết kế trang web). Nếu hầu hết mọi người sử dụng điện thoại, hãy kiểm tra xem trang web của bạn trông như thế nào trên điện thoại.",
-    "care": "Các thiết bị không thể phân biệt được sẽ không được hiển thị.",
-    "like": "Nó giống như việc để ý xem khách đến bằng cách đi bộ, đi xe đạp hay đi ô tô."
-  },
-  "help.stats.langs": {
-    "t": "Ngôn ngữ",
-    "what": "Ngôn ngữ được thiết lập trên điện thoại hoặc máy tính của khách truy cập. 10 ngôn ngữ phổ biến nhất được hiển thị.",
-    "when": "Hãy sử dụng công cụ này để quyết định ngôn ngữ nào phù hợp cho văn bản trên trang web và tiêu đề bài hát của bạn.",
-    "care": "Đây là ngôn ngữ của thiết bị, không phải lúc nào cũng là ngôn ngữ họ nói tốt nhất. **Không xác định** có nghĩa là thiết bị không cung cấp thông tin.",
-    "like": "Nó giống như việc bạn nghe được khách của mình nói những ngôn ngữ nào khi họ bước vào."
-  },
-  "help.stats.audience": {
-    "t": "Khán giả",
-    "what": "Thẻ này hiển thị thông tin về khách truy cập của bạn: quốc gia, nơi họ đến, thiết bị họ sử dụng, ngôn ngữ và thời gian trong ngày.",
-    "when": "Hãy sử dụng nó để quyết định nơi bạn nên chia sẻ âm nhạc của mình và ngôn ngữ bạn nên sử dụng để viết.",
-    "click": "Mọi thứ vẫn không thay đổi khi bạn nhìn vào. Mỗi danh sách đều tuân theo khoảng thời gian bạn đã chọn.",
-    "care": "Không có thông tin cá nhân nào được lưu giữ. Chỉ những nhóm lớn như \"Hàn Quốc\" hoặc \"Điện thoại\" mới được thống kê. Tỷ lệ phần trăm thể hiện thị phần trong danh sách bạn thấy.",
-    "like": "Nó giống như việc một chủ cửa hàng nhận thấy \"hôm nay có rất nhiều khách đến từ thị trấn kế bên, đi bộ vào buổi tối\"."
-  },
-  "help.stats.refs": {
-    "t": "Khách du lịch đến từ đâu",
-    "what": "Cách mọi người tìm thấy trang web của bạn, theo các nhóm lớn: nhập địa chỉ hoặc đánh dấu trang, tìm kiếm, ứng dụng mạng xã hội và âm nhạc, aimusiclist.com, các trang web khác và di chuyển bên trong trang web của bạn.",
-    "when": "Hãy sử dụng công cụ này để xem phương thức chia sẻ nào phù hợp nhất với bạn.",
-    "care": "**Trực tiếp / đánh dấu trang** cũng bao gồm các liên kết được mở từ các ứng dụng trò chuyện mà không cho biết chúng đến từ đâu. **Bên trong trang web của bạn** có nghĩa là di chuyển từ trang này sang trang khác trên trang web của bạn.",
-    "like": "Nó giống như việc hỏi từng vị khách đến cửa rằng \"Bạn biết đến cửa hàng của tôi bằng cách nào?\""
-  },
-  "help.stats.domains": {
-    "t": "Các trang web giới thiệu hàng đầu",
-    "what": "Tên của các trang web đã gửi nhiều lượt truy cập nhất đến trang web của bạn. Tối đa 10 trang web sẽ được hiển thị.",
-    "when": "Hãy sử dụng nó để tìm hiểu bài đăng hoặc trang nào đang thu hút người xem. Sau đó, bạn có thể cảm ơn họ hoặc chia sẻ lại ở đó.",
-    "care": "Chỉ hiển thị tên trang web, không hiển thị trang cụ thể. Các lượt truy cập từ bên trong trang web của chính bạn sẽ không có trong danh sách này.",
-    "like": "Nó giống như một danh sách các cửa hàng lân cận có biển chỉ dẫn đến cửa hàng của bạn."
-  },
-  "help.stats.hours": {
-    "t": "Thời gian trong ngày",
-    "what": "Mỗi thanh biểu thị một giờ trong ngày (0:00 đến 23:00). Thanh càng cao nghĩa là càng có nhiều lượt chơi hoặc lượt truy cập trong giờ đó, được tính tổng trong khoảng thời gian đã chọn.",
-    "when": "Hãy sử dụng nó để chọn thời điểm thích hợp chia sẻ bài hát mới. Chia sẻ trước giờ cao điểm nhé.",
-    "click": "Di chuột vào thanh (hoặc chạm vào đó) để xem giờ và số.",
-    "care": "Giờ được hiển thị theo **giờ của máy tính bạn**. Tiêu đề cho biết khoảng cách so với giờ UTC. Ở một số nơi sử dụng múi giờ nửa tiếng, giờ vẫn được giữ nguyên theo giờ UTC.",
-    "like": "Nó giống như việc bạn biết cửa hàng của mình đông khách nhất vào giờ ăn trưa và sau giờ học."
-  },
-  "help.stats.aml.title": {
-    "t": "Trên aimusiclist.com",
-    "what": "Thẻ này hiển thị số liệu của bạn trên aimusiclist.com: lượt phát, lượt phát hợp lệ, lượt thích và lượt thêm vào danh sách phát, kèm theo biểu đồ hàng ngày và quốc gia.",
-    "when": "Hãy sử dụng nó để xem các bài hát đã phát hành của bạn được đón nhận như thế nào trên thị trường lớn.",
-    "click": "Khi nhìn vào, mọi thứ vẫn không thay đổi. Các ô gạch vẫn theo chủ đề thời kỳ bạn đã chọn ở phía trên.",
-    "care": "Những con số này được cập nhật **một lần mỗi ngày** (vào buổi sáng). [[Làm mới ngay]] không thay đổi chúng. Nếu bạn thấy \"Chưa kết nối\", hãy kết nối trang web của bạn với aimusiclist.com trước. Chỉ những bài hát bạn đã công khai trên aimusiclist mới được tính.",
-    "like": "Đó là bản báo cáo mà chợ lớn gửi cho bạn mỗi sáng về gian hàng của bạn."
-  },
-  "help.stats.aml.plays": {
-    "t": "aimusiclist chơi",
-    "what": "Số lần bài hát của bạn được phát trên aimusiclist.com trong khoảng thời gian đã chọn.",
-    "when": "Hãy sử dụng nó để xem liệu có nhiều người nghe thấy bạn hơn ở thị trường lớn hay không.",
-    "care": "Càng lớn càng tốt. Mũi tên so sánh với số liệu của những ngày trước đó. Số liệu này chỉ tính những bài hát bạn đã công khai trên aimusiclist. Nếu nó đột nhiên giảm xuống 0, hãy kiểm tra xem các bài hát của bạn vẫn đang được công khai và trang web của bạn vẫn đang được kết nối hay không.",
-    "like": "Đó là số lần đĩa nhạc của bạn được phát tại quầy hàng của bạn ở chợ lớn."
-  },
-  "help.stats.aml.valid": {
-    "t": "Lượt chơi hợp lệ (30 giây trở lên)",
-    "what": "aimusiclist phát khi có người nghe trong 30 giây trở lên, trong khoảng thời gian đã chọn.",
-    "when": "Hãy sử dụng nó để quan sát quá trình nghe thực sự, chứ không phải những đoạn bỏ qua nhanh.",
-    "care": "Càng lớn càng tốt. Nếu nó nhỏ hơn nhiều so với **Lượt chơi**, nhiều người sẽ bỏ qua sớm. aimusiclist sử dụng các lượt chơi hợp lệ cho bảng xếp hạng công bằng của mình, vì vậy con số này quan trọng nhất đối với thứ hạng của bạn trên bảng xếp hạng.",
-    "like": "Đó là những vị khách đã nán lại gian hàng của bạn đủ lâu để thực sự nghe được bài hát ấy."
-  },
-  "help.stats.aml.likes": {
-    "t": "aimusiclist thích",
-    "what": "Số lượt thích bài hát của bạn trên aimusiclist.com trong khoảng thời gian đã chọn là bao nhiêu?",
-    "when": "Hãy sử dụng nó để xem người hâm mộ cảm nhận như thế nào về những bài hát mới của bạn.",
-    "care": "Càng nhiều càng tốt. Đây là số lượt thích trên aimusiclist, không phải trên trang web của bạn. Số lượt thích trên trang web của bạn nằm trong cột **Lượt thích ♥** của bảng Bài hát phổ biến.",
-    "like": "Nó giống như những trái tim được để lại trên tấm bảng của gian hàng bạn ở chợ lớn vậy."
-  },
-  "help.stats.aml.adds": {
-    "t": "Đã được thêm vào danh sách phát",
-    "what": "Số lần người dùng thêm bài hát của bạn vào danh sách phát của họ trên aimusiclist.com trong khoảng thời gian đã chọn.",
-    "when": "Hãy sử dụng nó để xem mọi người có muốn nghe đi nghe lại các bài hát của bạn hay không.",
-    "care": "Càng nhiều càng tốt. Việc thêm vào danh sách phát là một dấu hiệu mạnh mẽ: người đó dự định sẽ quay lại nghe bài hát đó.",
-    "like": "Nó giống như việc một vị khách mua đĩa nhạc của bạn để mang về nhà, thay vì chỉ nghe một lần tại quầy hàng."
-  },
-  "help.stats.aml.trend": {
-    "t": "aimusiclist lượt chơi mỗi ngày",
-    "what": "Mỗi cột biểu thị số lượt chơi trong một ngày trên aimusiclist.com. Cột càng cao nghĩa là số lượt chơi trong ngày đó càng nhiều.",
-    "when": "Hãy sử dụng công cụ này để xem khi nào các bài hát của bạn phổ biến trên thị trường lớn, ví dụ như tuần bài hát đó lọt vào bảng xếp hạng.",
-    "click": "Di chuột vào thanh (hoặc chạm vào thanh) để xem ngày và số.",
-    "care": "Biểu đồ kết thúc vào cùng ngày với số liệu của trang web của bạn (ngày hôm qua, UTC). Các ô trống có nghĩa là 0 hoặc không có số liệu nào trong ngày hôm đó.",
-    "like": "Đây là một dãy các chồng tiền xu dành cho gian hàng của bạn tại chợ lớn, mỗi ngày một chồng."
-  },
-  "help.stats.aml.countries": {
-    "t": "aimusiclist quốc gia người nghe",
-    "what": "Danh sách quốc gia của những người đã nghe nhạc của bạn trên aimusiclist.com. Tối đa 10 quốc gia được hiển thị, quốc gia lớn nhất được hiển thị trước.",
-    "when": "Hãy sử dụng công cụ này để tìm những quốc gia nơi âm nhạc của bạn đang phát triển mạnh trên thị trường lớn.",
-    "care": "Danh sách này do aimusiclist lập và được cập nhật mỗi ngày một lần. Danh sách này có thể khác với danh sách các quốc gia trên trang web của bạn.",
-    "like": "Đó là thị trường lớn cho bạn biết khách hàng đến gian hàng của bạn đến từ những quốc gia nào."
-  },
-  "help.stats.free.r2_storage": {
-    "t": "Không gian lưu trữ",
-    "what": "Dung lượng mà các bài hát và hình ảnh của bạn chiếm trong bộ nhớ Cloudflare. Gói miễn phí cung cấp cho bạn **10 GB**.",
-    "when": "Hãy kiểm tra trước khi tải lên nhiều bài hát hoặc các tệp tin dung lượng lớn.",
-    "care": "Nếu bạn vượt quá dung lượng miễn phí, Cloudflare sẽ tính phí vào tài khoản của bạn. Xóa những bài hát bạn không cần sẽ giải phóng dung lượng. Các tệp WAV có dung lượng lớn hơn nhiều so với các tệp MP3.",
-    "like": "Điều đó thể hiện mức độ đầy của kho hàng của bạn."
-  },
-  "help.stats.free.workers": {
-    "t": "Yêu cầu trang web hôm nay",
-    "what": "Hôm nay trang web của bạn nhận được bao nhiêu lượt truy cập (trang, bài hát, hình ảnh)? Gói miễn phí cho phép **100.000 lượt truy cập mỗi ngày**.",
-    "when": "Hãy kiểm tra vào ngày có nhiều người truy cập, ví dụ như sau khi có nhiều lượt chia sẻ.",
-    "care": "Nếu lượng truy cập vượt quá 100.000 trong một ngày, trang web của bạn sẽ **tạm dừng hoạt động trong phần còn lại của ngày hôm đó** (không tính phí). Trang web sẽ hoạt động trở lại lúc 00:00 UTC (9 giờ sáng giờ Hàn Quốc).",
-    "like": "Nó giống như cánh cửa hàng chỉ có thể mở một số lần nhất định trong ngày. Sau đó, cánh cửa sẽ đóng kín cho đến ngày mai."
-  },
-  "help.stats.free.r2_class_a": {
-    "t": "Storage viết bài này trong tháng này",
-    "what": "Số lần thao tác được lưu vào bộ nhớ của bạn trong tháng này, ví dụ như tải bài hát lên hoặc thay đổi cài đặt. Gói miễn phí cho phép **1 triệu lần lưu mỗi tháng**.",
-    "when": "Hãy kiểm tra mục này nếu bạn thường xuyên tải lên hoặc thay đổi nội dung.",
-    "care": "Mức sử dụng thông thường luôn thấp hơn nhiều so với giới hạn. Nếu bạn vượt quá, Cloudflare sẽ tính phí vào tài khoản của bạn. Quá trình tính toán sẽ bắt đầu lại mỗi tháng.",
-    "like": "Đó là số lần thùng hàng được đưa vào kho của bạn trong tháng này."
-  },
-  "help.stats.free.r2_class_b": {
-    "t": "Lượng dữ liệu lưu trữ trong tháng này",
-    "what": "Tháng này, có bao nhiêu lần dữ liệu được lấy ra khỏi bộ nhớ của bạn, chủ yếu là các bài hát được phát? Gói miễn phí cho phép **10 triệu lượt lấy mỗi tháng**.",
-    "when": "Hãy kiểm tra khi bài hát của bạn nhận được nhiều lượt nghe.",
-    "care": "Nếu bạn vượt quá số lượt chơi, Cloudflare sẽ tính phí vào tài khoản của bạn. Số lượt chơi sẽ được tính lại mỗi tháng. Nhiều lượt chơi là điều tốt, vì vậy thanh tiến độ này sẽ tăng lên khi bạn trở nên nổi tiếng.",
-    "like": "Đó là số lần hồ sơ được lấy ra khỏi kho của bạn trong tháng này."
-  },
-  "help.stats.free.ae": {
-    "t": "Số liệu thống kê hôm nay",
-    "what": "Hôm nay trang web của bạn đã ghi bao nhiêu dòng vào sổ thống kê (một dòng cho mỗi lượt truy cập, lượt chơi hoặc bài đăng trong sổ khách)? Số dòng miễn phí là **100.000 dòng mỗi ngày**.",
-    "when": "Hãy kiểm tra vào một ngày đông khách.",
-    "care": "Thanh này chỉ hiển thị khi số liệu của ngày hôm nay đã được tính, ví dụ như sau [[Làm mới ngay]]. Một trang web thông thường sẽ có số lượt truy cập thấp hơn nhiều so với mức miễn phí. Các trang khách và bài hát của bạn không phụ thuộc vào thanh này.",
-    "like": "Đó là số dòng mà nhân viên quầy tiếp tân đã ghi vào sổ tay hôm nay."
-  },
-  "help.stats.free.title": {
-    "t": "Phòng trống theo kế hoạch",
-    "what": "Các thanh biểu thị mức độ sử dụng gói miễn phí Cloudflare của trang web bạn. Trang web của bạn hoạt động miễn phí miễn là mỗi thanh này vẫn dưới 100%.",
-    "when": "Thỉnh thoảng hãy xem lại, và luôn luôn xem sau khi đã tải lên nhiều bài hát.",
-    "click": "Không có gì thay đổi khi bạn nhìn vào. Thanh hiển thị chuyển sang màu cảnh báo ở mức **70%** và màu nguy hiểm ở mức **90%**.",
-    "care": "Nếu một thanh tiến trình gần đạt 100%, hãy ngừng tải lên các tệp lớn và kiểm tra xem thanh nào đang đầy. Gói miễn phí đủ dùng cho khoảng 1.000 bài hát (khoảng 10 MB mỗi bài) và vài nghìn lượt truy cập mỗi ngày.",
-    "like": "Nó giống như đồng hồ đo nước và điện trong cửa hàng của bạn. Miễn là bạn sử dụng dưới mức miễn phí, bạn sẽ không phải trả tiền."
-  },
-  "help.an.title": {
-    "t": "Phân tích",
-    "what": "Tab này hiển thị sự thay đổi của các bài hát của bạn theo thời gian: thứ hạng tăng giảm, các bài hát đang nổi lên và tin tức từ aimusiclist.com.",
-    "when": "Mở ứng dụng này mỗi tuần một lần để xem xu hướng. Tab **Thống kê** cho bạn biết \"số lượng\". Tab này cho bạn biết \"đang tăng hay giảm\".",
-    "click": "Việc điều chỉnh giao diện không làm thay đổi gì trên trang web của bạn. Hãy chọn một khoảng thời gian ở đầu trang, và các biểu đồ và bảng sẽ hiển thị theo đó.",
-    "care": "Trang web của bạn ghi lại một dòng mỗi ngày. Vì vậy, vào ngày đầu tiên sẽ không có gì để vẽ. Từ sáng hôm sau, biểu đồ sẽ được điền dữ liệu từng ngày một. Các bản ghi cũ hơn khoảng 2 năm sẽ bị xóa.",
-    "like": "Nó giống như một cuốn nhật ký mà cửa hàng của bạn ghi chép mỗi ngày. Sau vài tuần, bạn có thể lật lại và xem mọi thứ đã thay đổi như thế nào."
-  },
-  "help.an.period": {
-    "t": "Thời hạn (7 / 30 / 90 ngày / Tất cả)",
-    "what": "Các nút này chọn số ngày mà biểu đồ và bảng hiển thị. **Tất cả** hiển thị tất cả các ngày đã được ghi nhận cho đến nay.",
-    "when": "Chọn 7 ngày cho tuần này, 30 hoặc 90 ngày để xem toàn bộ câu chuyện của một bài hát, và **Tất cả** để xem toàn bộ câu chuyện.",
-    "click": "Các biểu đồ và bảng thay đổi ngay lập tức. **Tất cả** có thể mất vài giây trong lần đầu tiên, vì các bản ghi cũ cũng được mở.",
-    "care": "Một số mục luôn hiển thị dữ liệu trong 7 ngày gần nhất, bất kể bạn chọn mục nào: **Bài hát đang lên của tôi**, cột **Thay đổi trong 7 ngày** và các số aimusiclist. **Lượt thích và thêm vào danh sách phát** hiển thị tối đa 90 ngày.",
-    "like": "Nó giống như việc bạn chọn đọc bao nhiêu trang nhật ký cửa hàng mỗi lần."
-  },
-  "help.an.note.start": {
-    "t": "Việc ghi nhận bắt đầu từ hôm nay.",
-    "what": "Trang web của bạn vừa mới bắt đầu viết nhật ký hàng ngày. Hiện chưa có nhật ký nào được hiển thị trong những ngày trước đó.",
-    "when": "Điều này sẽ hiển thị vào ngày đầu tiên sau khi bạn kích hoạt tính năng này.",
-    "click": "Không có gì để làm. Quay lại vào ngày mai. Mỗi buổi sáng, một ngày nữa được thêm vào biểu đồ.",
-    "care": "Những ngày trước hôm nay không thể được điền thêm sau, vì vậy biểu đồ bắt đầu từ ngày hôm nay.",
-    "like": "Đây là trang đầu tiên của một cuốn nhật ký hoàn toàn mới. Ngày mai nó sẽ chỉ có một dòng."
-  },
-  "help.an.note.since": {
-    "t": "Ghi âm từ",
-    "what": "Ngày đầu tiên trang web của bạn bắt đầu ghi lại dữ liệu hàng ngày. Biểu đồ không thể hiển thị dữ liệu trước ngày này.",
-    "when": "Hãy chú ý khi biểu đồ có vẻ bắt đầu muộn.",
-    "care": "Hồ sơ được lưu giữ trong khoảng 2 năm. Các tháng cũ hơn sẽ được xóa riêng.",
-    "like": "Đó là ngày được ghi trên trang đầu tiên của sổ nhật ký cửa hàng của bạn."
-  },
-  "help.an.note.feed": {
-    "t": "Dữ liệu aimusiclist",
-    "what": "Mỗi ngày, trang web của bạn sẽ nhận được một báo cáo ngắn từ aimusiclist.com: các bài hát đang nổi lên, thứ hạng trên bảng xếp hạng và tin tức. Dòng này hiển thị ngày của báo cáo mà bạn nhận được.",
-    "when": "Hãy xem lại khi danh sách tăng trưởng hoặc tin tức trông có vẻ cũ.",
-    "click": "Không có gì phải nhấn. Báo cáo sẽ tự động được gửi đến mỗi ngày một lần. Nếu báo cáo cho biết dữ liệu chưa được gửi đến, hãy kiểm tra lại vào ngày mai.",
-    "care": "Việc mở tab này nhiều lần sẽ không hỏi lại mã aimusiclist. Nó chỉ hiển thị báo cáo đã lưu. Vì vậy, bạn không mất phí gì cả.",
-    "like": "Nó giống như tờ báo mà siêu thị lớn để trước cửa hàng của bạn mỗi sáng."
-  },
-  "help.an.note.feed_old": {
-    "t": "Dữ liệu hôm nay không có sẵn.",
-    "what": "Trang web của bạn đã cố gắng tải báo cáo hôm nay từ aimusiclist.com, nhưng không thành công. Bạn đang xem báo cáo mới nhất.",
-    "when": "Điều này tự nó đã thể hiện rõ.",
-    "click": "Không có gì phải làm. Trang web của bạn sẽ tự động thử lại vào ngày mai.",
-    "care": "Các số của riêng bạn không bị ảnh hưởng. Chỉ các hộp aimusiclist mới có thể bị lỗi một ngày. Nếu lỗi kéo dài nhiều ngày, hãy kiểm tra kết nối trang web của bạn với aimusiclist.com.",
-    "like": "Sáng nay báo không đến. Tờ báo hôm qua vẫn còn nằm trên bàn."
-  },
-  "help.an.news": {
-    "t": "Tin tức aimusiclist",
-    "what": "5 tin nhắn mới nhất từ ​​aimusiclist.com. **Báo cáo biểu đồ** cung cấp thông tin về các biểu đồ. **Thông báo** thông báo về những thay đổi đối với dịch vụ.",
-    "when": "Hãy đọc khi bạn thấy dấu chấm trên tab **Phân tích**. Dấu chấm đó có nghĩa là có tin tức mới.",
-    "click": "Nhấn **Đọc thêm** để mở toàn bộ bài viết trên aimusiclist.com trong một tab mới. Việc mở tab này sẽ xóa dấu chấm.",
-    "care": "Tin tức được cập nhật mỗi ngày một lần với dữ liệu aimusiclist. Hình ảnh không được hiển thị ở đây để giữ cho màn hình sáng sủa.",
-    "like": "Đây là bảng thông báo của chợ lớn, với năm tấm áp phích mới nhất."
-  },
-  "help.an.rank.basis": {
-    "t": "Nên rút thăm hạng nào",
-    "what": "Hãy chọn thứ hạng mà biểu đồ hiển thị. **Thứ hạng aimusiclist** là vị trí của tất cả các bài hát trên aimusiclist. **Thứ hạng trang web của tôi** là thứ hạng phổ biến của trang web bạn. **Cả hai** sẽ vẽ hai biểu đồ.",
-    "when": "Hãy sử dụng thứ hạng aimusiclist để xem bạn đang hoạt động như thế nào trên thị trường lớn, và thứ hạng trang web của tôi để xem khách truy cập của bạn thích gì.",
-    "click": "Biểu đồ thay đổi ngay lập tức. Các bài hát bạn đã chọn sẽ quay lại top 3 bài hát. Lựa chọn này cũng thay đổi cột **Bài hát đang lên của tôi** và cột **Thay đổi trong 7 ngày**.",
-    "care": "Ban đầu, biểu đồ sử dụng thứ hạng aimusiclist nếu nó tồn tại. Một bài hát chưa từng được xếp hạng sẽ không xuất hiện trong danh sách để chọn.",
-    "like": "Nó giống như việc phải lựa chọn giữa bảng hiệu của siêu thị lớn và bảng hiệu của cửa hàng mình vậy."
-  },
-  "help.an.rank": {
-    "t": "Thay đổi thứ hạng",
-    "what": "Biểu đồ đường thể hiện thứ hạng các bài hát của bạn theo từng ngày. Mỗi bài hát có một màu sắc, kiểu đường và hình dạng chấm riêng.",
-    "when": "Hãy sử dụng nó để xem một bài hát đang tăng dần, giảm dần hay giữ nguyên, và để so sánh một vài bài hát.",
-    "click": "Chọn bài hát bên dưới tiêu đề. Di chuột vào dấu chấm (hoặc chạm vào đó) để xem tên bài hát, ngày phát hành và thứ hạng.",
-    "care": "**Vị trí càng cao trên biểu đồ càng tốt** (1 ở trên cùng). Nếu thứ hạng cách nhau quá xa, thang đo sẽ bị thu hẹp để tất cả các đường đều nằm gọn trên biểu đồ. Khi đó, khoảng cách giữa các vạch chia sẽ không bằng nhau.",
-    "like": "Nó giống như một bản đồ leo núi. Mỗi bài hát là một người leo núi, và đỉnh của bản đồ là ngọn núi."
-  },
-  "help.an.rank.pick": {
-    "t": "Chọn bài hát",
-    "what": "Tên các bài hát dưới dòng này là các công tắc. Bài hát được chọn sẽ được đánh dấu bằng một đường trên biểu đồ.",
-    "when": "Hãy chọn một vài bài hát mà bạn muốn so sánh, ví dụ như bài hát mới nhất và bài hát hay nhất của bạn.",
-    "click": "Chạm vào tên bài hát để thêm hoặc xóa. Biểu đồ sẽ thay đổi ngay lập tức. Ban đầu, 3 bài hát được xếp hạng cao nhất của bạn sẽ được chọn.",
-    "care": "Bạn có thể chọn **tối đa 8 bài hát**. Sau 8 bài, bạn sẽ không thể chọn thêm bài nào nữa cho đến khi bạn xóa bớt một bài. Các lựa chọn của bạn sẽ không được lưu lại. Chúng sẽ được đặt lại khi bạn thay đổi loại xếp hạng.",
-    "like": "Nó giống như việc lựa chọn nên theo dõi những người leo núi nào trên bản đồ núi vậy."
-  },
-  "help.an.rank.gap": {
-    "t": "Ngắt dòng",
-    "what": "Dấu gạch ngang nghĩa là bài hát đó không có thứ hạng nào trong ngày hôm đó.",
-    "when": "Hãy đọc khi một dòng dừng lại rồi lại bắt đầu.",
-    "care": "Điều này là bình thường. Một bài hát sẽ không được xếp hạng nếu không ai nghe nó trong 7 ngày qua, hoặc nếu số liệu của ngày đó chưa được cập nhật. Một dấu chấm đơn không có gạch ngang nghĩa là chỉ có một ngày được xếp hạng.",
-    "like": "Nó giống như một người leo núi đã rời khỏi đường mòn một lúc rồi quay trở lại."
-  },
-  "help.an.sort": {
-    "t": "Loại",
-    "what": "Chọn thứ tự hiển thị trong bảng. **Được nghe nhiều nhất**, **Thời gian nghe**, **Đang tăng** (bước nhảy hạng lớn nhất tuần này) hoặc **Mới nhất** (video mới tải lên trước).",
-    "when": "Sử dụng Rising để tìm bài hát muốn chia sẻ ngay. Sử dụng Newest để kiểm tra xem các bài hát mới đang được đón nhận như thế nào.",
-    "click": "Bảng dữ liệu thay đổi thứ tự ngay lập tức. Không có dữ liệu nào được lưu lại.",
-    "care": "Các bài hát có cùng giá trị được sắp xếp theo tiêu đề. Trong **Rising**, các bài hát vừa được xếp hạng (NEW) sẽ đứng sau mọi bài hát có sự thay đổi thực sự, và các bài hát không có thứ hạng sẽ đứng cuối cùng.",
-    "like": "Nó giống như việc sắp xếp các đĩa nhạc trên kệ của bạn theo doanh số bán ra, theo thời lượng phát, theo xu hướng hoặc theo ngày phát hành."
-  },
-  "help.an.table": {
-    "t": "Tổng quan về các bài hát của tôi",
-    "what": "Bảng tổng hợp tất cả bài hát của bạn bao gồm số lượt phát, thời gian nghe, xếp hạng aimusiclist, thay đổi trong 7 ngày và ngày tải lên.",
-    "when": "Hãy sử dụng nó để tìm những bài hát hay nhất của bạn và những bài hát đang bắt đầu nổi lên.",
-    "click": "Sử dụng các nút sắp xếp bên cạnh tiêu đề để thay đổi thứ tự hiển thị. Tối đa 200 bài hát được hiển thị.",
-    "care": "Chỉ những bài hát có file âm thanh mới được hiển thị. Trên màn hình điện thoại nhỏ, cột **Đã tải lên** được ẩn đi để tiết kiệm không gian.",
-    "like": "Đây là bảng giá đầy đủ của mọi đĩa nhạc có trên kệ cửa hàng của bạn."
-  },
-  "help.an.own_off": {
-    "t": "Lượt xem trên trang web của tôi không được tính.",
-    "what": "Trang web của bạn chưa thể tự đếm số lượt phát. Vì vậy, cột **Lượt phát** hiển thị số lượt phát của aimusiclist trong 7 ngày qua.",
-    "when": "Điều này tự nó đã thể hiện rõ.",
-    "click": "Không có gì để nhấn. Nếu bạn bật tính năng đếm lượt chơi (xem thông báo trên tab **Thống kê**), cột này sẽ chuyển sang hiển thị các lượt chơi của chính bạn.",
-    "care": "Trong trường hợp này, Plays không tuân theo các nút dấu thời gian. Nó luôn luôn là 7 ngày gần nhất.",
-    "like": "Cửa hàng của bạn không có quầy thu ngân ở cửa ra vào, vì vậy hiện tại bạn phải mượn số liệu của siêu thị lớn."
-  },
-  "help.an.col.plays": {
-    "t": "Các vở kịch",
-    "what": "Bài hát đã được phát trên trang web của bạn bao nhiêu lần trong khoảng thời gian đã chọn?",
-    "when": "Hãy sử dụng công cụ này để tìm những bài hát bạn nghe nhiều nhất.",
-    "care": "Càng nhiều càng tốt. Các lượt phát đến từ aimusiclist không có ở đây. – có nghĩa là bài hát này không có số thứ tự.",
-    "like": "Đó là số lần đĩa nhạc này được phát trên máy phát nhạc của cửa hàng bạn."
-  },
-  "help.an.col.time": {
-    "t": "Thời gian nghe",
-    "what": "Tính tổng thời gian mọi người nghe bài hát này. Công thức là **số lần phát × thời lượng bài hát**.",
-    "when": "Hãy sử dụng nó để so sánh một bài hát ngắn và một bài hát dài một cách công bằng hơn.",
-    "care": "Đây chỉ là **ước tính**. Trang web của bạn không biết liệu người nghe có dừng lại giữa chừng hay không, vì vậy thời gian thực tế có thể ngắn hơn. Những bài hát không được lưu thời lượng sẽ hiển thị -.",
-    "like": "Nó giống như việc đoán xem máy hát đĩa đã hoạt động được bao lâu: số vòng quay nhân với độ dài của một mặt đĩa."
-  },
-  "help.an.col.rank": {
-    "t": "aimusiclist rank",
-    "what": "Vị trí mới nhất của bài hát này trong số tất cả các bài hát trên aimusiclist.",
-    "when": "Hãy sử dụng nó để xem bài hát nào của bạn bán chạy nhất trên thị trường lớn.",
-    "care": "Số càng nhỏ càng tốt. Nó thay đổi mỗi tuần một lần (vào thứ Sáu). – có nghĩa là chưa có thứ hạng, điều này là bình thường đối với một bài hát không ai chơi trong tuần này.",
-    "like": "Đó là số thứ tự hồ sơ của bạn trong danh sách đầy đủ của thị trường lớn."
-  },
-  "help.an.col.rise": {
-    "t": "Thay đổi trong 7 ngày",
-    "what": "Thứ hạng bài hát đã tăng bao nhiêu bậc so với 7 ngày trước?",
-    "when": "Hãy sử dụng nó để phát hiện những bài hát đang bắt đầu nổi lên.",
-    "click": "Không có gì để nhấn. ▲ nghĩa là tăng bấy nhiêu bậc, ▼ nghĩa là giảm, – nghĩa là không thay đổi. **MỚI** nghĩa là không có thứ hạng nào cách đây 7 ngày.",
-    "care": "▲ là tốt. Nó sử dụng loại thứ hạng bạn đã chọn trong **Thay đổi thứ hạng** (aimusiclist hoặc trang web của tôi). Nếu thiếu một ngày, ngày gần nhất trong 3 ngày trước đó sẽ được sử dụng.",
-    "like": "Nó giống như việc kiểm tra xem một người leo núi đã leo được bao nhiêu bậc thang trong tuần này."
-  },
-  "help.an.col.uploaded": {
-    "t": "Đã tải lên",
-    "what": "Ngày bạn tải bài hát lên trang web của mình.",
-    "when": "Hãy dùng nó để so sánh các bài hát mới với các bài hát cũ.",
-    "care": "Trên màn hình điện thoại nhỏ, cột này bị ẩn. Hãy xoay ngang điện thoại hoặc sử dụng máy tính để xem.",
-    "like": "Đó là ngày được đóng dấu trên hộp khi đĩa nhạc đến cửa hàng của bạn."
-  },
-  "help.an.mine": {
-    "t": "Những bài hát đang lên của tôi",
-    "what": "Hiển thị tối đa 5 bài hát của bạn có thứ hạng tăng cao nhất trong tuần này, kèm theo một dòng ngắn gọn trong 14 ngày qua.",
-    "when": "Hãy dùng công cụ này để chọn bài hát muốn chia sẻ ngay bây giờ. Một bài hát đang nổi lên sẽ càng phát triển nhanh hơn với một chút hỗ trợ.",
-    "click": "Không cần nhấn nút nào. Mỗi thẻ hiển thị số bậc đã tăng và thứ hạng từ 7 ngày trước đến nay.",
-    "care": "Nó luôn xem xét **7 ngày gần nhất**. Nó tuân theo loại xếp hạng bạn đã chọn trong **Thay đổi xếp hạng**, được hiển thị ở cuối dòng nhỏ bên dưới tiêu đề. Chỉ những bài hát thực sự tăng hạng mới được liệt kê.",
-    "like": "Đây là khu vực \"hàng hot tuần này\" của cửa hàng bạn."
-  },
-  "help.an.aml.genre": {
-    "t": "Thể loại",
-    "what": "Chọn thể loại để chỉ xem những bài hát đang nổi lên thuộc thể loại đó. **Tất cả thể loại** sẽ hiển thị toàn bộ danh sách.",
-    "when": "Hãy chọn thể loại nhạc bạn thích để xem mình sẽ cạnh tranh với ai.",
-    "click": "Danh sách thay đổi ngay lập tức. Không có gì được lưu lại.",
-    "care": "Danh sách chỉ bao gồm những thể loại nhạc có những bài hát đang nổi lên hiện nay.",
-    "like": "Cảm giác như chỉ đi dọc theo lối đi dành riêng cho nhạc R&B trong siêu thị lớn vậy."
-  },
-  "help.an.aml": {
-    "t": "Tăng giá trên aimusiclist",
-    "what": "Các bài hát từ tất cả mọi người trên aimusiclist đang có thứ hạng cao nhanh chóng hiện nay. Bài hát của bạn được đánh dấu **Bài hát của tôi**.",
-    "when": "Hãy sử dụng nó để xem loại nhạc nào đang thịnh hành hiện nay và tìm kiếm những nghệ sĩ để học hỏi.",
-    "click": "Nhấn vào tiêu đề để mở trang bài hát đó trên aimusiclist trong một tab mới. Bạn có thể nghe nhạc ở đó. Nhạc sẽ không được phát trên màn hình này.",
-    "care": "Danh sách này được cập nhật mỗi ngày một lần cùng với dữ liệu aimusiclist. ▲ hiển thị số bậc tăng lên, **NEW** nghĩa là mục mới. Số người nghe thể hiện số người đã nghe.",
-    "like": "Nó giống như việc đi dạo trong khu chợ lớn để xem hôm nay gian hàng nào có nhiều người xếp hàng."
-  },
-  "help.an.s1": {
-    "t": "Bài hát mới bắt đầu",
-    "what": "Biểu đồ thể hiện số lượt phát trên trang web của bạn tăng lên trong 7 ngày đầu tiên sau khi mỗi bài hát mới được tải lên. Tối đa 6 bài hát mới nhất của bạn sẽ được hiển thị.",
-    "when": "Hãy dùng nó để so sánh phần mở đầu bài hát mới của bạn với những bài hát trước đó. Bài này có phần mở đầu mạnh mẽ hơn không?",
-    "click": "Di chuột vào một chấm (hoặc chạm vào đó) để xem tên bài hát, ngày và tổng số lượt phát. Danh sách bên dưới biểu đồ cho biết đường nào tương ứng với bài hát nào.",
-    "care": "Chỉ những bài hát được tải lên **sau khi quá trình ghi âm bắt đầu** mới hiển thị. Nếu trang web của bạn không thể tự đếm lượt phát, ô này sẽ để trống.",
-    "like": "Nó giống như một cuộc đua mà mỗi kỷ lục mới đều bắt đầu từ con số không, và bạn sẽ theo dõi xem ai chạy xa nhất trong tuần đầu tiên."
-  },
-  "help.an.s2": {
-    "t": "Khoảng cách đến Top 100",
-    "what": "Với tối đa 5 bài hát của bạn, công cụ này cho biết khoảng cách của chúng đến bảng xếp hạng Top 100 aimusiclist.",
-    "when": "Hãy sử dụng nó để đặt mục tiêu, ví dụ như \"có thêm khoảng 20 người nghe nữa trong tuần này\".",
-    "click": "Không có gì để nhấn. Mỗi dòng cho biết bài hát đã nằm trong Top 100 chưa, cần thêm bao nhiêu lượt nghe nữa, hoặc có thể sắp đạt được vị trí đó.",
-    "care": "Đây chỉ là **phỏng đoán**, không phải lời hứa. Bảng xếp hạng thực tế cũng kiểm tra nhiều yếu tố khác, vì vậy một bài hát có thể gần đạt tiêu chuẩn mà vẫn không được vào. Nếu Top 100 chưa đầy, những bài hát đáp ứng tiêu chí sẽ được vào.",
-    "like": "Nó giống như một tấm biển chỉ dẫn trên đường lên núi: \"Còn khoảng 200 bậc thang nữa là lên đến đỉnh\"."
-  },
-  "help.an.s2.note": {
-    "t": "Vì sao nó là một ước tính",
-    "what": "aimusiclist does not tell your site the exact number of listeners. So this box guesses from aimusiclist **valid plays** in the last 7 days.",
-    "when": "Hãy đọc phần này nếu bạn thấy các con số trong ô này lạ.",
-    "care": "aimusiclist chỉ tính **một lượt phát mỗi người mỗi ngày**. Vì vậy, số lượng người nghe thực tế khác nhau có thể ít hơn số lượt phát. Hãy xem kết quả này chỉ mang tính chất ước lượng.",
-    "like": "Nó giống như việc đoán xem có bao nhiêu người đã đến thăm dựa trên số lượng dấu chân. Có những người đã đi qua hai lần."
-  },
-  "help.an.s3": {
-    "t": "Lượt thích và lượt thêm vào danh sách phát",
-    "what": "Số lượt thích và lượt thêm vào danh sách phát các bài hát của bạn trên aimusiclist mỗi ngày là bao nhiêu, và bài hát nào nhận được nhiều lượt thích và lượt thêm nhất?",
-    "when": "Hãy sử dụng nó để xem những bài hát nào mọi người thực sự yêu thích, chứ không chỉ nghe một lần.",
-    "click": "Di chuột vào thanh (hoặc chạm vào thanh) để xem ngày và số.",
-    "care": "Số liệu càng lớn càng tốt. Nó chỉ hiển thị tối đa **90 ngày** gần nhất, ngay cả khi bạn chọn **Tất cả**. Số liệu được lấy một lần mỗi ngày từ aimusiclist.",
-    "like": "Nó giống như việc đếm số lượng trái tim và những miếng dán \"mang về nhà\" trên gian hàng của bạn ở chợ lớn vậy."
-  },
-  "help.an.s3.likes": {
-    "t": "Lượt thích trên aimusiclist",
-    "what": "Mỗi thanh biểu thị một ngày. Nó cho biết tổng số lượt thích mà tất cả các bài hát của bạn nhận được trên aimusiclist trong ngày hôm đó.",
-    "when": "Hãy sử dụng công cụ này để xem số lượt thích có tăng lên sau khi bạn phát hành hoặc chia sẻ bài hát hay không.",
-    "care": "Càng nhiều càng tốt. Đây chỉ là lượt thích từ aimusiclist. Lượt thích trên trang web của bạn được hiển thị trong tab **Thống kê**.",
-    "like": "Nó giống như việc đếm số lượng \"trái tim\" trên bảng hiệu gian hàng của bạn mỗi ngày."
-  },
-  "help.an.s3.adds": {
-    "t": "Đã được thêm vào danh sách phát",
-    "what": "Mỗi vạch biểu thị một ngày. Nó cho biết số lần mọi người thêm bài hát của bạn vào danh sách phát của họ trên aimusiclist trong ngày hôm đó.",
-    "when": "Hãy dùng nó để xem mọi người có muốn giữ lại các bài hát của bạn và nghe lại chúng hay không.",
-    "care": "Càng nhiều càng tốt. Việc thêm vào danh sách phát là một trong những dấu hiệu mạnh mẽ nhất cho thấy ai đó thích một bài hát.",
-    "like": "Nó giống như việc đếm số khách mua đĩa nhạc của bạn mang về nhà mỗi ngày."
-  },
-  "help.an.s3.top": {
-    "t": "Được yêu thích và thêm nhiều nhất",
-    "what": "Tối đa 5 bài hát của bạn nhận được nhiều lượt thích (♥) và lượt thêm vào danh sách phát (+) nhất trên aimusiclist trong 7 ngày qua.",
-    "when": "Hãy sử dụng nó để chọn một bài hát cho bài đăng tiếp theo của bạn hoặc để đặt bài hát đầu tiên trong một album.",
-    "care": "Luôn luôn là **7 ngày gần nhất**. Các bài hát được sắp xếp theo lượt thích và số lượt thêm vào cộng lại.",
-    "like": "Đó chính là kệ \"sản phẩm được yêu thích nhất\" trong cửa hàng của bạn."
-  },
-  "help.an.s4": {
-    "t": "Vị trí của tôi trong thể loại của tôi",
-    "what": "Đối với tối đa 6 bài hát của bạn, chức năng này hiển thị thứ hạng trên bảng xếp hạng aimusiclist của thể loại bài hát đó, và tỷ lệ phần trăm bài hát đứng đầu.",
-    "when": "Hãy sử dụng công cụ này để xem bài hát của bạn mạnh đến mức nào so với các bài hát cùng thể loại.",
-    "click": "Không có gì để nhấn. **Trong Top 20** được thêm vào khi bài hát nằm trong top 20 của thể loại nhạc đó.",
-    "care": "Thứ hạng càng thấp và tỷ lệ phần trăm càng thấp thì càng tốt (top 1% là tuyệt vời). Nếu kích thước thể loại chưa được biết, tỷ lệ phần trăm sẽ được tính trên tất cả các bài hát trên aimusiclist. Bài hát chưa có thứ hạng thể loại sẽ ghi rõ điều đó.",
-    "like": "Nó giống như việc bạn biết vị trí của mình trên kệ đĩa R&B của thị trường lớn, chứ không phải toàn bộ thị trường."
-  },
   "help.site.seo": {
     "t": "Hiển thị trong kết quả tìm kiếm (Google)",
     "what": "Các cài đặt dành cho công cụ tìm kiếm như Google. Mỗi bài hát và album trên trang web của bạn đều có trang riêng để người khác tìm thấy qua tìm kiếm.",
@@ -2704,5 +2045,18 @@ AMLHelp.add('vi', {
     "when": "Nhấn sau khi dán nội dung, trước khi nhấn [[Verify]] trong Search Console.",
     "click": "Một lát sau sẽ hiện dấu tích. Sau đó quay lại Search Console và nhấn [[Verify]].",
     "care": "Nếu thấy thông báo màu đỏ, hãy sao chép lại toàn bộ nội dung [[HTML tag]] rồi dán đầy đủ."
+  },
+  "help.site.games": {
+    "t": "Trò chơi",
+    "what": "Cài đặt nút 🎮 trong trình phát lớn. Người nghe có thể chơi trò chơi ngắn trong lúc nghe bài của bạn.",
+    "when": "Vào đây để hiện hoặc ẩn nút trò chơi."
+  },
+  "help.site.games_switch": {
+    "t": "Hiện nút 🎮 trò chơi",
+    "what": "Hiện hoặc ẩn nút 🎮 trên ảnh bài hát trong trình phát lớn (và trên thanh phát ở màn hình rộng). Ban đầu là bật.",
+    "when": "Để bật để người nghe ở lại với nhạc của bạn lâu hơn. Tắt nếu bạn không muốn có trò chơi trên trang.",
+    "click": "Lưu ngay khi bấm. Trang đổi ngay.",
+    "care": "Trò chơi đến từ máy chủ trò chơi AIMusicList riêng, không phải tài khoản Cloudflare của bạn — không thêm yêu cầu hay dung lượng. Mọi bài đều có cùng trò chơi ngẫu nhiên nên không bài nào được lợi trên bảng xếp hạng.",
+    "like": "Giống một máy trò chơi nhỏ ở góc tiệm băng đĩa: nhạc vẫn phát trong lúc chơi."
   }
 });

@@ -51,85 +51,40 @@ body{--_bg:var(--aml-bg,var(--aml-modal-bg,#fff));--_pn:var(--aml-panel,var(--am
 #aml-player .aml-player-seek::-webkit-slider-runnable-track{height:2px}
 #aml-player .aml-player-seek::-moz-range-track{height:2px}
 body.aml-has-player{padding-bottom:max(var(--aml-pad-bottom,0px),96px)}
-@media (max-width:733px){#aml-player.aml-player{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));gap:8px;padding:0 6px 0 8px}
-#aml-player .aml-prev,#aml-player .aml-player-right{display:none}#aml-player .aml-player-seek{pointer-events:none;left:12px;right:12px}}
+@media (max-width:733px){#aml-player.aml-player{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));gap:8px;padding:0 6px 0 8px}#aml-player .aml-prev,#aml-player .aml-player-right{display:none}#aml-player .aml-player-seek{pointer-events:none;left:12px;right:12px}}
 /* 전체 화면 재생 */
 #aml-fullplayer{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:calc(8px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,color-mix(in srgb,var(--_ac) 18%,var(--_bg)),var(--_bg) 80%);color:var(--_ink);font-family:var(--aml-font,inherit);transform:translateY(100%);visibility:hidden;transition:transform .4s var(--_ez),visibility 0s .4s;box-sizing:border-box}
 #aml-fullplayer.is-open{transform:none;visibility:visible;transition:transform .4s var(--_ez)}
-.aml-fp-top{width:100%;max-width:420px;display:flex;justify-content:space-between;align-items:center}
-.aml-fp-sp{width:36px}.aml-fp-grab{width:40px;height:5px;border-radius:3px;background:var(--_p3)}
-.aml-fp-art{width:min(80vw,340px,44vh);aspect-ratio:1;border-radius:12px;overflow:hidden;margin:24px 0 28px;background:var(--_p3);box-shadow:0 16px 40px rgb(0 0 0/.25);transition:transform .4s var(--_ez)}
-#aml-fullplayer:not(.is-playing) .aml-fp-art{transform:scale(.88)}
-.aml-fp-art img{width:100%;height:100%;object-fit:cover;display:block}
-.aml-fp-body{width:100%;max-width:420px;display:grid;gap:18px}
-.aml-fp-title{font-size:22px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.aml-fp-artist{color:var(--_ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.aml-fp-seek input{width:100%;height:20px;margin:0}
-.aml-fp-times{display:flex;justify-content:space-between;font-size:12px;color:var(--_ink2);font-variant-numeric:tabular-nums}
-.aml-fp-ctrl{display:flex;justify-content:center;align-items:center;gap:28px}
-#aml-fullplayer .aml-fp-ctrl .aml-player-btn{width:56px;height:56px}
 #aml-fullplayer .aml-player-btn .aml-ic{width:30px;height:30px;fill:currentColor}
-#aml-fullplayer .aml-fp-ctrl .aml-toggle{width:68px;height:68px}
-.aml-fp-more{display:flex;justify-content:center;min-height:44px}
 body.aml-lock{overflow:hidden}
 /* 창·방명록·SNS·칩 */
-.aml-banner{margin:0}.aml-banner-img{display:block;width:100%;height:auto;max-height:400px;object-fit:cover}
+.aml-banner{margin:0}
+.aml-banner-img{display:block;width:100%;height:auto;max-height:400px;object-fit:cover}
 .aml-profile{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover}
 .aml-footer{color:var(--aml-footer-color,inherit);font-size:12px;opacity:.8;text-align:center;padding:14px 16px;display:flex;gap:6px 14px;justify-content:center;flex-wrap:wrap}
 .aml-footer a{color:inherit;text-decoration:none}
 .aml-ad{margin:12px auto;max-width:100%;overflow:hidden;text-align:center}
-.aml-modal{position:fixed;inset:0;background:rgb(0 0 0/.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:80}
-.aml-modal[hidden]{display:none}
-.aml-modal-box{background:var(--aml-modal-bg,var(--_bg));color:var(--aml-modal-text,var(--_ink));width:100%;max-width:520px;max-height:80vh;overflow:auto;border-radius:16px;padding:20px 22px;position:relative;box-shadow:0 10px 40px rgb(0 0 0/.35);font-family:var(--aml-font,inherit)}
-.aml-modal-close{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
-.aml-modal-title{margin:0 40px 12px 0;font-size:17px}
-.aml-lyrics-text{white-space:pre-wrap;line-height:1.75;margin:0}
-.aml-pop{position:fixed;z-index:85;min-width:200px;max-width:calc(100vw - 16px);padding:6px;border-radius:12px;background:var(--_bg);color:var(--_ink);box-shadow:0 10px 32px rgb(0 0 0/.2),0 0 0 .5px var(--_ln);font:14px/1.3 var(--aml-font,inherit)}
-.aml-pop[hidden]{display:none}
-.aml-pop button{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:6px 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
-.aml-pop button:hover,.aml-pop button:focus-visible{background:var(--_p3);outline:none}
-.aml-pop .aml-ic{color:var(--_ink2)}
-.aml-song-card{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--aml-line,rgb(127 127 127/.3));border-radius:10px;background:var(--aml-card-bg,transparent);max-width:420px}
-.aml-song-card-img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:rgb(127 127 127/.2)}
-.aml-song-card-info{display:flex;flex-direction:column;min-width:0;flex:1}
-.aml-song-card-title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.aml-song-card-artist{font-size:13px;opacity:.75}
-.aml-song-card-play{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--aml-line,rgb(127 127 127/.45));background:transparent;color:inherit;cursor:pointer;flex:none}
-.aml-song-card-play .aml-ic{width:14px;height:14px;fill:currentColor}
-.aml-song-card.is-deleted{opacity:.6;font-size:13px}
-.aml-song-card.is-playing{border-color:var(--aml-viz-color,currentColor)}
-.aml-gb-pageno{font-size:13px;opacity:.75}
+/* (ADS-2) 제휴 광고·내 배너 */
+.aml-promos{margin:12px auto;max-width:100%;overflow:hidden;text-align:center}
+.aml-promo[hidden]{display:none}
+/* (형 11-26) 아티스트 광고 자리 안내 — 스킨 글자색(currentColor)·강조색(--accent)을 따른다 */
+.aml-promo-empty{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:960px;margin:0 auto;padding:22px 20px;border:1.5px dashed color-mix(in srgb,currentColor 28%,transparent);border-radius:16px;background:color-mix(in srgb,var(--aml-accent,var(--aml-viz-color,#6b4eff)) 7%,transparent);line-height:1.35}
+.aml-pe-k{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--aml-accent,var(--aml-viz-color,#6b4eff))}
+.aml-pe-t{font-size:clamp(17px,2.6vw,24px);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.aml-pe-r{font-size:13.5px;font-weight:600;opacity:.8}
+.aml-pe-r:before{content:'';display:inline-block;width:18px;height:2px;margin:0 8px 4px 0;vertical-align:middle;background:var(--aml-accent,var(--aml-viz-color,#6b4eff))}
+.aml-promos-left,.aml-ad-left{order:7;flex-shrink:0}
+.aml-promo-img{max-width:100%;height:auto;vertical-align:top;border:0}
+.aml-promo-frame{max-width:100%;border:0}
+.aml-promo-vid{display:inline-block;object-fit:cover;aspect-ratio:3/1;width:100%;max-width:960px}
+.aml-promo-cap{display:block;font-size:13px;margin-top:4px}
+.aml-promo-txt{display:inline-block;padding:10px 16px;border:1px solid currentColor;border-radius:8px;font-weight:600;text-decoration:none}
+.aml-promo-note{margin:4px auto 0;max-width:720px;font-size:11px;line-height:1.4;opacity:.75}
+.aml-promo-tag{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:10px;line-height:1.4;margin-right:2px}
 .aml-loading{opacity:.6}
-.aml-gb-form{display:flex;flex-direction:column;gap:8px;margin:0 0 20px;max-width:640px}
-.aml-gb-form input,.aml-gb-form textarea{font:inherit;color:inherit;background:var(--aml-card-bg,transparent);border:1px solid var(--aml-line,rgb(127 127 127/.45));border-radius:8px;padding:8px 10px;width:100%;box-sizing:border-box}
-.aml-gb-form textarea{min-height:84px;resize:vertical}
-.aml-gb-about{display:flex;align-items:center;gap:8px}
-.aml-gb-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.aml-gb-count{font-size:12px;opacity:.75}
-.aml-gb-submit,.aml-gb-pager button,.aml-gb-del{font:inherit;color:inherit;background:transparent;border:1px solid var(--aml-line,rgb(127 127 127/.45));border-radius:999px;padding:6px 16px;cursor:pointer}
-.aml-gb-submit{font-weight:600}
-.aml-gb-msg{margin:0;font-size:13px;min-height:1em}
-.aml-gb-msg.is-err{color:#d70015}
-.aml-hp{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important}
-.aml-gb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;max-width:640px}
-.aml-gb-post{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--aml-line,rgb(127 127 127/.3))}
-.aml-gb-head{display:flex;gap:10px;align-items:baseline}
-.aml-gb-time{font-size:12px;opacity:.75}
-.aml-gb-body{margin:0;white-space:pre-wrap;word-break:break-word}
-.aml-gb-pager{display:flex;gap:10px;align-items:center;margin-top:14px}
-.aml-gb-pager button:disabled{opacity:.4;cursor:default}
 .aml-socials{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0;padding:0;list-style:none}
 .aml-socials li{margin:0;padding:0}
-.aml-social{display:inline-flex;align-items:center;gap:10px;color:var(--aml-social-color,currentColor);text-decoration:none;line-height:1.2}
-.aml-social:hover,.aml-social:focus-visible{opacity:.75}
-.aml-social-icon{width:22px;height:22px;fill:currentColor;flex:none;display:block}
-.aml-social-icon .aml-yt-bg{fill:#FF0000!important}.aml-social-icon .aml-yt-fg{fill:#fff!important}
-.aml-socials .aml-social-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.aml-view-links .aml-socials{flex-direction:column;align-items:stretch;max-width:480px}
-.aml-view-links .aml-social{display:flex;color:inherit;padding:12px 14px;border:1px solid var(--aml-line,rgb(127 127 127/.35));border-radius:10px;background:var(--aml-card-bg,transparent)}
-.aml-view-links .aml-social-icon{color:var(--aml-social-color,currentColor)}
-.aml-view-links .aml-social-name{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-weight:600}
-.aml-social.is-highlight{border-color:var(--aml-social-color,currentColor);box-shadow:0 0 0 1px var(--aml-social-color,currentColor)}
+/* (형 11-17) SNS 아이콘은 각 브랜드 색 (검은 로고 TikTok·X·Threads·Suno 는 글자색) */
 .aml-links-home{display:inline-block;margin-top:8px}
 .aml-ext{display:inline-block;font-size:11px;line-height:1.4;padding:1px 7px;border-radius:999px;border:1px solid var(--aml-line,rgb(127 127 127/.35));color:var(--aml-ext-color,inherit);opacity:.8;white-space:nowrap;max-width:14em;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 .aml-empty-ic{display:none}
@@ -160,10 +115,12 @@ body.aml-lock{overflow:hidden}
 .aml-tool.aml-like{width:auto;min-width:36px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;gap:3px}
 .aml-track-tools .aml-like{min-width:50px;justify-content:flex-start;padding:0 0 0 8px}
 .aml-like.is-on{color:var(--aml-like-color,var(--_ac));opacity:1}
-.aml-like .aml-ic{fill:none}.aml-like.is-on .aml-ic{fill:currentColor}
+.aml-like .aml-ic{fill:none}
+.aml-like.is-on .aml-ic{fill:currentColor}
 .aml-like-n{font-size:12px;font-variant-numeric:tabular-nums;line-height:1;color:var(--_ink2)}
 #aml-player .aml-player-like{flex:none}
-#aml-player .aml-player-like .aml-ic{width:20px;height:20px;fill:none}#aml-player .aml-player-like.is-on .aml-ic{fill:currentColor}
+#aml-player .aml-player-like .aml-ic{width:20px;height:20px;fill:none}
+#aml-player .aml-player-like.is-on .aml-ic{fill:currentColor}
 #aml-player .aml-player-like .aml-like-n{display:none}
 /* 3-18 재생 안내 알약 */
 #aml-player .aml-player-notice{pointer-events:none}
@@ -171,13 +128,44 @@ body.aml-lock{overflow:hidden}
 @keyframes aml-toast{0%{opacity:0;transform:translate(-50%,6px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){#aml-player .aml-player-notice.is-toast{animation:none}}
 /* 3-18 방명록 쪽 번호 */
-#aml-gb-pager.aml-gb-pager{flex-wrap:wrap;justify-content:center;gap:6px}
-.aml-gb-pager .aml-gb-num,.aml-gb-pager .aml-gb-arrow{min-width:36px;height:36px;padding:0 8px;border-radius:999px;font-variant-numeric:tabular-nums;line-height:1}
-.aml-gb-pager .aml-gb-arrow{font-size:20px}
-.aml-gb-pager .aml-gb-num.is-on{background:var(--_acf);color:var(--_aci);border-color:transparent;font-weight:700;cursor:default}
-@media (max-width:400px){#aml-gb-pager.aml-gb-pager{gap:4px}.aml-gb-pager .aml-gb-num,.aml-gb-pager .aml-gb-arrow{min-width:32px;height:32px;padding:0 6px}}
-
 /* 3-24 앨범 소개글 (앨범 화면 제목 아래, 글자만 — 스킨이 몰라도 보이게. 줄바꿈 그대로) */
 .aml-album-desc{margin:0;max-width:60ch;font-size:14px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;opacity:.85}
 /* 3-27 곡 화면 */
-.aml-song-head{display:flex;gap:24px;align-items:flex-end;margin:12px 0 20px}.aml-song-art{width:220px;height:220px;flex:none;object-fit:cover;border-radius:12px}.aml-song-info>*{margin:0 0 6px}.aml-song-time:before{content:"\a0·\a0"}.aml-song-actions{display:flex;gap:10px;align-items:center}.aml-song-lyrics-text{white-space:pre-line}.aml-ssr-list{list-style:none;padding:0}.aml-ssr-row{display:flex;align-items:center;gap:12px;padding:6px 0}.aml-ssr-thumb{width:48px;height:48px;flex:none}.aml-ssr-sub{margin-left:auto;opacity:.7}@media(max-width:733px){.aml-song-head{flex-direction:column;align-items:center;text-align:center}.aml-song-art{width:70%;height:auto;aspect-ratio:1}.aml-song-actions{justify-content:center}.aml-ssr-sub{display:none}}
+.aml-ssr-list{list-style:none;padding:0}
+.aml-ssr-row{display:flex;align-items:center;gap:12px;padding:6px 0}
+.aml-ssr-thumb{width:48px;height:48px;flex:none}
+.aml-ssr-sub{margin-left:auto;opacity:.7}
+@media(max-width:733px){.aml-ssr-sub{display:none}}
+/* (SEARCH-1 3.65.0) 검색 — 메뉴 줄 오른쪽 알약(돋보기 + 입력칸), 결과 화면 머리. 색은 스킨 변수(--aml-panel·--aml-text·--aml-muted·--aml-accent)를 따른다 */
+.aml-search{flex:none;display:flex;align-items:center;min-width:0}
+.aml-search-form{position:relative;display:flex;align-items:center;margin:0}
+.aml-search-ic{position:absolute;left:11px;width:16px;height:16px;color:var(--aml-muted,currentColor);opacity:.85;pointer-events:none}
+.aml-search-input{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;color:var(--aml-text,inherit);background:var(--aml-panel,rgb(127 127 127/.12));border:1px solid transparent;border-radius:999px;height:32px;width:168px;padding:0 12px 0 32px;box-sizing:border-box;outline:none;transition:width .25s ease,border-color .2s ease,box-shadow .2s ease}
+.aml-search-input::placeholder{color:var(--aml-muted,currentColor);opacity:.8}
+.aml-search-input::-webkit-search-cancel-button{-webkit-appearance:none}
+.aml-search-input:focus{width:240px;border-color:var(--aml-accent,currentColor);box-shadow:0 0 0 3px color-mix(in srgb,var(--aml-accent,#6b4eff) 22%,transparent)}
+.aml-search-form.is-big .aml-search-input{width:100%;height:44px;font-size:16px;padding-left:40px}
+.aml-search-form.is-big .aml-search-ic{left:14px;width:18px;height:18px}
+.aml-search-form.is-big{width:min(100%,560px)}
+@media (max-width:733px){.aml-search-input{width:36px;padding-right:0;color:transparent;cursor:pointer}.aml-search-input::placeholder{color:transparent}.aml-search-input:focus{width:min(60vw,260px);padding-right:12px;color:var(--aml-text,inherit);cursor:text}.aml-search-input:focus::placeholder{color:var(--aml-muted,currentColor)}.aml-search-form.is-big .aml-search-input{width:100%;color:var(--aml-text,inherit);padding-right:12px;cursor:text}.aml-search-form.is-big .aml-search-input::placeholder{color:var(--aml-muted,currentColor)}}
+@media (prefers-reduced-motion:reduce){.aml-search-input{transition:none}}
+/* VISUALIZER-STYLES: row-only artwork; player mini bars, row geometry, and audio are unchanged. */
+.aml-track>.aml-viz:not([data-viz-style="bars"])>.aml-viz-graphic{display:block;width:100%;height:100%;min-width:0;overflow:hidden;pointer-events:none;flex:1}
+.aml-track>.aml-viz[data-viz-style="wave"]>.aml-viz-bar,.aml-track>.aml-viz[data-viz-style="ribbon"]>.aml-viz-bar,.aml-track>.aml-viz[data-viz-style="dots"]>.aml-viz-bar,.aml-track>.aml-viz[data-viz-style="pulse"]>.aml-viz-bar{display:none}
+.aml-track.aml-viz-pulse-host .aml-play:not(:focus-visible){outline:var(--aml-viz-halo,1px) solid color-mix(in srgb,var(--aml-viz-color,var(--_ac)) 32%,transparent);outline-offset:1px}
+@media(prefers-reduced-motion:reduce){.aml-track.aml-viz-pulse-host .aml-play:not(:focus-visible){outline-width:1px}}
+/* (SONG-LINK 3.73.0) 곡 줄 제목 = 곡 화면 링크(글자 폭만 — 줄의 나머지는 재생). 점수 0,0,2 = 기본 디자인의 링크 색(:where(.aml-kit) a, 0,0,1)은 이기고 스킨의 .aml-track-title(0,1,0)에는 진다 */
+html a:where(.aml-track-title){color:inherit;text-decoration:none;justify-self:start;width:fit-content;max-width:100%}
+html a:where(.aml-track-title):hover{text-decoration:underline;text-underline-offset:3px}
+/* (GENRE-CHIP 3.74.0) 「전체 곡」 위 장르 칩 — 스킨은 변수 6개로 바꾼다: --aml-chip-bg -fg -border -on-bg -on-fg -radius. 한 줄, 넘치면 옆으로 밀기 */
+.aml-gchips{display:grid;gap:8px;margin:0 0 12px;min-width:0}
+.aml-gchips-row{display:flex;gap:8px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;scroll-padding:0 24px}
+.aml-gchips-row::-webkit-scrollbar{display:none}
+.aml-gchip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:1px solid var(--aml-chip-border,var(--aml-line,rgb(128 128 128/.3)));border-radius:var(--aml-chip-radius,999px);background:var(--aml-chip-bg,var(--aml-panel,transparent));color:var(--aml-chip-fg,var(--aml-text,inherit));font-size:14px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap}
+.aml-gchip:hover{border-color:var(--aml-chip-on-bg,var(--aml-accent-fill,var(--aml-accent,currentColor)))}
+.aml-gchip.is-on{background:var(--aml-chip-on-bg,var(--aml-accent-fill,var(--aml-accent,#111)));border-color:var(--aml-chip-on-bg,var(--aml-accent-fill,var(--aml-accent,#111)));color:var(--aml-chip-on-fg,var(--aml-accent-ink,var(--aml-on-accent,#fff)))}
+.aml-gchip-n{font-size:12px;font-weight:600;opacity:.86;font-variant-numeric:tabular-nums}
+.aml-gchips-sub .aml-gchip{min-height:32px;padding:0 12px;font-size:13px}
+/* (SINGLE-MENU 3.79.0) 메뉴 말풍선 — body 에 하나, visitor.js 가 자리를 맞춤. 스킨은 --aml-tip-bg·--aml-tip-fg 로 색만 */
+.aml-tip{position:fixed;z-index:2147482000;max-width:min(320px,calc(100vw - 16px));padding:7px 11px;border-radius:8px;background:var(--aml-tip-bg,#1b1b1f);color:var(--aml-tip-fg,#fff);font-size:13px;font-weight:500;line-height:1.4;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none;writing-mode:horizontal-tb}
+.aml-tip[hidden]{display:none}

@@ -1,0 +1,16 @@
+{
+  "schema": "skin-1",
+  "id": "terminal-synth",
+  "version": "1.1.0",
+  "spec": "1.5",
+  "name": { "en": "Terminal Synth", "ko": "터미널 신스", "ja": "ターミナル・シンス" },
+  "description": {
+    "en": "An amber CRT terminal where every song is a line of output and the playing one glows in reverse video.",
+    "ko": "호박색 브라운관 터미널. 곡은 출력 한 줄, 재생 중인 곡은 반전 화면으로 빛나요.",
+    "ja": "琥珀色のCRT端末。曲は出力の一行、再生中の曲は反転表示で光ります。"
+  },
+  "mode": "dark",
+  "tags": ["synthwave", "techno", "terminal", "monospace", "retro"],
+  "author": "aimusiclist",
+  "license": "CC0-1.0"
+}

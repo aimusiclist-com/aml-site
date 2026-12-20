@@ -374,7 +374,7 @@ AMLHelp.add('id', {
     "what": "Jendela untuk menyesuaikan foto profil ke dalam lingkaran. Foto profil adalah wajah atau logomu yang ditampilkan bulat di situs dan aimusiclist.com.",
     "when": "Terbuka otomatis setelah kamu memilih foto profil.",
     "click": "Lingkaran tetap di tengah dan kamu menggeser foto di belakangnya. Seret foto, gunakan penggeser zoom, roda mouse atau dua jari, atau tombol panah dan + / −. Tekan [[Terapkan]] untuk menyimpan, atau [[Batal]] / Esc untuk menutup tanpa perubahan.",
-    "care": "Hanya bagian dalam lingkaran yang dipakai. Yang diunggah salinan kecil 400×400, bukan foto asli.",
+    "care": "Hanya bagian dalam lingkaran yang dipakai. Yang diunggah salinan kecil 800×800, bukan foto asli.",
     "like": "Seperti menggeser foto di balik jendela bundar sampai wajahmu tepat di tengah."
   },
   "help.img.crop_zoom": {
@@ -416,22 +416,6 @@ AMLHelp.add('id', {
     "care": "Kamu bisa mengganti atau menghapusnya nanti di Info situs.",
     "like": "Seperti memberikan foto kepada pembuat papan nama toko."
   },
-  "help.tab.tracks": {
-    "t": "Lagu",
-    "what": "Tempat mengurus lagu: mengunggah, memperbaiki judul, genre, bahasa, gambar dan lirik, serta memilih lagu publik di aimusiclist.com.",
-    "when": "Buka untuk menambah lagu baru atau mengubah lagu lama.",
-    "click": "Menekan tab hanya mengganti tampilan. Di dalamnya sebagian besar perubahan langsung tersimpan.",
-    "care": "Sekali unggah maksimal 20 lagu, masing-masing 15 MB dan berdurasi 30 detik hingga 15 menit. Setiap lagu memiliki genre utama dan maksimal 2 tambahan. Setidaknya 10 lagu harus tetap publik (semuanya jika jumlahnya kurang dari 10). Lagu yang dihapus tidak bisa dikembalikan.",
-    "like": "Seperti gudang tempat menerima rekaman, memberi label, dan memilih yang akan dipajang di pasar."
-  },
-  "help.tab.albums": {
-    "t": "Album",
-    "what": "Tempat mengelompokkan lagu menjadi album dengan judul, gambar sampul, dan deskripsi pendek.",
-    "when": "Buka jika ingin menampilkan beberapa lagu sebagai satu kumpulan.",
-    "click": "Menekan tab hanya mengganti tampilan. Album berisi 6–35 lagu yang semuanya memiliki audio dapat diterbitkan di aimusiclist.com setelah disimpan atau pada waktu pilihanmu.",
-    "care": "Album dengan kurang dari 6 lagu bisa dibuat, tetapi tetap privat. Deskripsi maksimal 200 karakter. Saat album publik, lagunya tidak bisa diubah menjadi privat.",
-    "like": "Seperti menaruh beberapa rekaman dalam satu kotak dengan sampul sendiri."
-  },
   "help.tab.skins": {
     "t": "Tema",
     "what": "Tempat mengatur tampilan situs: warna, huruf, dan tata letak. Kamu bisa memakai tema bawaan, memasang dari galeri, atau mengunggah sendiri.",
@@ -463,22 +447,6 @@ AMLHelp.add('id', {
     "click": "Menekan tab hanya mengganti tampilan. Panduan menunjukkan langkahnya (sekitar 10 menit). Saat dihubungkan, alamat diperiksa dahulu, lalu aimusiclist.com diberi tahu alamat baru.",
     "care": "Pengunjung alamat lama diarahkan ke alamat baru, dan lagu dalam daftar putar tetap bisa diputar. Pada situs meshmelo, hubungkan domain lewat akun meshmelo.",
     "like": "Seperti memberi toko alamat jalan yang singkat dan mudah diingat."
-  },
-  "help.tab.stats": {
-    "t": "Statistik",
-    "what": "Angka tentang situsmu: kunjungan dan pemutaran harian, lagu dan album populer, negara, asal pengunjung, perangkat, dan bahasa. Angka dari aimusiclist.com juga tersedia.",
-    "when": "Buka untuk mengetahui siapa mendengarkan apa dan apakah tautan yang kamu bagikan mendatangkan pengunjung.",
-    "click": "Menekan tab memuat angka. Angka berubah sekali sehari. [[Segarkan sekarang]] menghitung angka hari ini, paling sering sekali per menit.",
-    "care": "Kunjunganmu sendiri saat masuk tidak dihitung. Angka aimusiclist.com diperbarui pagi hari sekali sehari. Pada beberapa pengaturan, kunjungan atau putar tidak dapat dihitung; tab ini menjelaskan penyebab dan cara mengaktifkannya.",
-    "like": "Seperti buku tamu dan catatan penjualan toko yang sudah dijumlahkan."
-  },
-  "help.tab.analysis": {
-    "t": "Analisis",
-    "what": "Melihat lebih jauh kinerja lagu di aimusiclist.com: perubahan peringkat, lagu yang naik, perkembangan lagu baru, jarak menuju Top 100, suka, tambahan daftar putar, dan peringkat genre. Berita aimusiclist juga ada di sini.",
-    "when": "Buka untuk mengetahui lagu yang berkembang dan apa yang sebaiknya dibagikan berikutnya.",
-    "click": "Menekan tab membuka angka tersimpan. Angka dikumpulkan sekali sehari, jadi membuka berkali-kali tidak mengubahnya. Titik pada tab berarti ada berita baru dari aimusiclist; titik hilang setelah tab dibuka.",
-    "care": "Situs yang baru dibuat belum memiliki banyak data. Gambar dan grafik akan terisi seiring waktu.",
-    "like": "Seperti laporan mingguan dari pasar besar tentang penjualan rekamanmu."
   },
   "help.top.mm_two_screens": {
     "t": "Ada dua tempat pengelolaan",
@@ -689,12 +657,11 @@ AMLHelp.add('id', {
     "like": "Seperti menunjuk rekaman yang ingin diubah sebelum mengambil stikernya."
   },
   "help.tracks.pub": {
-    "t": "Publik di aimusiclist",
-    "what": "Sakelar di setiap baris menentukan apakah lagu ikut tampil di aimusiclist.com. Lagu selalu ada di situsmu sendiri, baik sakelar hidup maupun mati.",
-    "when": "Aktifkan untuk lagu yang ingin kamu perdengarkan lebih luas. Matikan jika hanya ingin menyimpannya di situsmu.",
-    "click": "Langsung tersimpan saat ditekan. Jika aktif, lagu muncul di aimusiclist.com dalam 1–2 menit. Jika dimatikan, lagu dihapus dari sana.",
-    "care": "Jika punya setidaknya 10 lagu, 10 harus tetap publik sehingga tidak boleh mengurangi lebih jauh. Jika kurang dari 10, semuanya tetap publik (aturan saat ini terlihat pada baris kecil di bawah judul). Sakelar redup berarti lagu berada di album publik atau album yang dijadwalkan. Jadikan album privat terlebih dahulu.",
-    "like": "Dari rekaman di tokomu, kamu memilih mana yang juga akan dipajang di rak pasar besar (aimusiclist.com)."
+    "t": "Publik / Privat",
+    "what": "Kotak di setiap baris: Publik = lagu ada di situsmu dan di aimusiclist.com (serta AIMusicList Player). Privat = tidak tampil di mana pun.",
+    "when": "Jadikan publik lagu yang ingin didengar orang dan bisa masuk tangga lagu. Jadikan privat untuk menyembunyikannya di mana pun, misalnya saat kamu memperbaikinya.",
+    "care": "Lagu dalam album publik mengikuti album — jadikan albumnya privat dulu. \"Hanya situsku\" sudah tidak ada — lagu seperti itu menjadi privat.",
+    "like": "Publik berarti menaruh piringan di etalase tokomu dan di rak pasar besar sekaligus; privat berarti menyimpannya di gudang."
   },
   "help.tracks.col_title": {
     "t": "Judul",
@@ -848,12 +815,11 @@ AMLHelp.add('id', {
     "like": "Seperti mengumpulkan semua rekaman tanpa label di satu meja untuk diberi label sekaligus."
   },
   "help.tracks.aml_box": {
-    "t": "Juga terbitkan di aimusiclist.com",
-    "what": "Menentukan apakah lagu ini juga dikirim ke aimusiclist.com. Situsmu sendiri tetap menampilkan lagunya.",
-    "when": "Biarkan dicentang jika ingin lagu didengar dunia dan punya peluang masuk Top 100. Lepaskan jika hanya ingin lagunya di situsmu.",
-    "click": "Disimpan ketika mengunggah atau menekan [[Simpan lagu]]. Lagu publik muncul di aimusiclist.com beberapa menit kemudian. Kamu bisa mengubahnya nanti di daftar lagu.",
-    "care": "Setidaknya 10 lagu harus tetap publik (semua lagu jika jumlahnya kurang dari 10). Karena itu, lagu baru mungkin tetap diterbitkan meskipun tidak dicentang, atau penyimpanan bisa ditolak. Jika lagu berada dalam album publik, kotak tetap dicentang sampai album dijadikan privat.",
-    "like": "Seperti memilih rekaman dari tokomu yang juga akan ditempatkan di rak pasar besar."
+    "t": "Publik",
+    "what": "Dicentang = lagu publik di situsmu dan di aimusiclist.com (serta AIMusicList Player). Tidak dicentang = privat, tersembunyi di mana pun.",
+    "when": "Biarkan dicentang untuk lagu yang ingin didengar dunia dan berpeluang masuk tangga lagu.",
+    "care": "Untuk lagu dalam album publik, kotak ini tetap tercentang sampai albumnya dijadikan privat.",
+    "like": "Mencentang menaruh piringan di etalase tokomu dan di rak pasar besar."
   },
   "help.tracks.upload": {
     "t": "Unggah lagu",
@@ -873,7 +839,7 @@ AMLHelp.add('id', {
   },
   "help.tracks.name_tags": {
     "t": "Baca genre, suasana, dan bahasa dari ( ) pada nama file",
-    "what": "Jika aktif, nama file seperti “Midnight Rain (R&B, Neo Soul; Romantic, en)” mengisi kolom secara otomatis. Judul menjadi “Midnight Rain”.",
+    "what": "Jika aktif, nama file seperti “Midnight Rain(rb ns,ro lo,en)” mengisi kolom secara otomatis. Judul menjadi “Midnight Rain”.",
     "when": "Biarkan aktif jika kamu menamai lagu memakai panduan AI. Matikan jika tanda ( ) merupakan bagian judul sebenarnya.",
     "click": "Daftar langsung dibaca ulang. Hanya file yang kolomnya belum kamu ubah sendiri yang diisi kembali. Browser mengingat pilihan ini.",
     "care": "Bagian sebelum “;” berisi genre (yang pertama adalah genre utama). Sesudahnya berisi suasana dan kode bahasa. Kata tak dikenal dilewati dan ditampilkan abu-abu. Bagian seperti (Live) atau (feat. X) tetap berada di judul.",
@@ -980,7 +946,7 @@ AMLHelp.add('id', {
     "what": "Memilih gambar dari komputer untuk digunakan sebagai gambar lagu.",
     "when": "Gunakan untuk memberi gambar khusus atau mengganti gambar lama.",
     "click": "Jendela terbuka untuk memangkas atau mengecilkan gambar. Setelah menekan [[Simpan gambar]], gambar langsung disimpan dan tampil di situs. Lagu publik menampilkannya di aimusiclist.com sesaat kemudian.",
-    "care": "Boleh JPG, PNG, WebP, atau GIF maksimal 2 MB. Hanya gambar yang diperkecil yang diunggah, bukan file asli.",
+    "care": "Boleh JPG, PNG, WebP, atau GIF maksimal 10 MB. Hanya gambar yang diperkecil yang diunggah, bukan file asli.",
     "like": "Seperti memasangkan sampul baru pada rekaman."
   },
   "help.tracks.image_reset": {
@@ -1231,12 +1197,11 @@ AMLHelp.add('id', {
     "like": "Seperti rak album di toko. Sakelar menentukan album mana yang juga dijual di pasar besar."
   },
   "help.albums.pub_switch": {
-    "t": "Publik di aimusiclist",
-    "what": "Sakelar tiap baris menentukan apakah album tampil di aimusiclist.com. Album tetap ada di situsmu.",
-    "when": "Aktifkan untuk album yang ingin lebih mudah ditemukan. Matikan untuk menarik album dari aimusiclist.com.",
-    "click": "Langsung disimpan. Aktif: album beserta seluruh lagunya muncul di aimusiclist.com dalam satu atau dua menit. Mati: album hilang dari sana. Lagu yang kamu terbitkan sendiri tetap publik.",
-    "care": "Sakelar abu-abu berarti album perlu 6–35 lagu dan semuanya punya audio; tekan untuk melihat sebabnya. Mematikannya bisa ditolak jika jumlah lagu publik situs menjadi kurang dari 10.",
-    "like": "Kamu memilih rekaman dari tokomu yang juga akan dipajang di pasar besar."
+    "t": "Publik / Privat",
+    "what": "Kotak di setiap baris menentukan apakah album dan semua lagunya Publik (situsmu + aimusiclist.com) atau Privat (tidak di mana pun).",
+    "when": "Pilih Publik saat album siap didengar. Pilih Privat untuk menurunkannya di mana pun.",
+    "care": "Semua lagu di album ikut berubah. Album publik muncul di aimusiclist.com dalam satu atau dua menit.",
+    "like": "Kamu memutuskan apakah seluruh kotak piringan masuk etalase dan pasar, atau kembali ke gudang."
   },
   "help.albums.col_title": {
     "t": "Judul album",
@@ -1328,7 +1293,7 @@ AMLHelp.add('id', {
     "what": "Membuka gambar di perangkatmu untuk memilih sampul, lalu jendela kecil membantu menentukan bagian gambar yang digunakan.",
     "when": "Tekan untuk menambah atau mengganti sampul.",
     "click": "Setelah menekan [[Simpan gambar]], sampul baru terlihat di sini dengan tulisan 'Sampul baru'. Belum tersimpan sampai menekan [[Simpan album]]. [[Batal]] di sampingnya membuang gambar baru.",
-    "care": "Kamu boleh memilih JPG, PNG, WebP, atau GIF maksimal 2 MB. Hanya salinan kecil yang diunggah, bukan gambar asli.",
+    "care": "Kamu boleh memilih JPG, PNG, WebP, atau GIF maksimal 10 MB. Hanya salinan kecil yang diunggah, bukan gambar asli.",
     "like": "Seperti memilih foto dan memangkasnya agar pas pada sampul album."
   },
   "help.albums.cover_delete": {
@@ -1725,7 +1690,7 @@ AMLHelp.add('id', {
     "what": "Dua gambar untuk situsmu: banner lebar di paling atas dan foto profil berbentuk lingkaran.",
     "when": "Tambahkan agar situs memiliki ciri khasmu. Kamu bisa menggantinya kapan saja.",
     "click": "Setiap gambar langsung disimpan setelah dipilih dan kamu menekan simpan pada jendela gambar. Kartu ini tidak punya tombol simpan terpisah.",
-    "care": "Pilih gambar maksimal 2 MB (JPG, PNG, WebP, atau GIF). Hanya gambar akhir yang kecil yang diunggah, bukan gambar asli.",
+    "care": "Pilih gambar maksimal 10 MB (JPG, PNG, WebP, atau GIF). Hanya gambar akhir yang kecil yang diunggah, bukan gambar asli.",
     "like": "Seperti kanopi di atas pintu toko dan foto pemilik di dekat meja layanan."
   },
   "help.site.banner": {
@@ -1741,7 +1706,7 @@ AMLHelp.add('id', {
     "what": "Membuka pemilih gambar di perangkatmu untuk banner atau foto profil.",
     "when": "Gunakan untuk menambahkan pertama kali atau mengganti gambar lama.",
     "click": "Setelah memilih gambar, jendela edit terbuka. Belum ada perubahan sampai menekan tombol di jendela itu ([[Simpan gambar]] untuk banner, [[Terapkan]] untuk profil). Setelah itu gambar baru langsung menggantikan yang lama.",
-    "care": "Pilih JPG, PNG, WebP, atau GIF maksimal 2 MB. GIF bergerak menjadi gambar diam. Gunakan Chrome, Edge, atau Firefox jika browser tidak dapat mengolahnya.",
+    "care": "Pilih JPG, PNG, WebP, atau GIF maksimal 10 MB. GIF bergerak menjadi gambar diam. Gunakan Chrome, Edge, atau Firefox jika browser tidak dapat mengolahnya.",
     "like": "Seperti mengambil foto baru dari tas untuk dipasang pada bingkai toko."
   },
   "help.site.image_delete": {
@@ -1754,7 +1719,7 @@ AMLHelp.add('id', {
   },
   "help.site.profile": {
     "t": "Foto profil",
-    "what": "Gambar diri atau logo berukuran 400×400 yang ditampilkan bulat. aimusiclist.com juga menampilkannya pada \"Artis baru\" dan di samping situsmu.",
+    "what": "Gambar diri atau logo berukuran 800×800 yang ditampilkan bulat. aimusiclist.com juga menampilkannya pada \"Artis baru\" dan di samping situsmu.",
     "when": "Tambahkan wajah atau logo yang jelas meskipun terlihat kecil.",
     "click": "Tekan [[Pilih gambar]]. Geser foto, perbesar atau putar, lalu tekan [[Terapkan]]. Gambar langsung disimpan. Situs juga memilih warna latar yang cocok. aimusiclist.com menerima gambar baru sesaat kemudian.",
     "care": "Sudut foto terpotong oleh lingkaran, jadi letakkan bagian penting di tengah. Ukuran gambar akhir maksimal 100 KB.",
@@ -1887,12 +1852,12 @@ AMLHelp.add('id', {
     "like": "Seperti buku catatan di pintu toko untuk tamu menulis pesan baik."
   },
   "help.guestbook.on": {
-    "t": "Buka buku tamu",
-    "what": "Mengaktifkan atau mematikan buku tamu bagi pengunjung. Saat aktif, pengunjung melihat **Buku tamu** di menu dan tombol 💬 pada tiap lagu.",
-    "when": "Aktifkan agar pendengar bisa menulis pesan. Matikan jika terlalu banyak pesan tak diinginkan atau ingin beristirahat.",
-    "click": "Langsung tersimpan. Pengunjung melihat perubahan dalam sekitar 30 detik. Kamu dapat mengaktifkan kembali kapan saja.",
-    "care": "Mematikan hanya menyembunyikannya. Pesan lama tetap ada dan masih bisa kamu baca atau hapus di sini.",
-    "like": "Seperti meletakkan buku tamu di pintu toko atau menyimpannya sebentar."
+    "t": "Siapa yang bisa menulis",
+    "what": "Pilih cara kerja buku tamu. **Siapa saja**: pengunjung menulis hanya dengan nama. **Hanya anggota**: hanya anggota aimusiclist yang bisa menulis (dari AIMusicList Player); semua bisa membaca. **Pribadi**: tidak ada yang bisa menulis atau membaca.",
+    "when": "Pakai Hanya anggota kalau pesan yang tidak diinginkan mulai masuk. Pakai Pribadi untuk istirahat.",
+    "click": "Langsung tersimpan. Pengunjung melihat perubahannya dalam sekitar 30 detik. Bisa dikembalikan kapan saja.",
+    "care": "Pribadi hanya menyembunyikan. Pesan lama tetap disimpan, dan kamu tetap bisa membaca, membalas, dan menghapusnya di sini.",
+    "like": "Seperti buku catatan di pintu toko: untuk semua, hanya untuk pelanggan bertanda kartu, atau disimpan di dalam sebentar."
   },
   "help.guestbook.list": {
     "t": "Pesan",
@@ -2029,630 +1994,6 @@ AMLHelp.add('id', {
     "care": "Maksimal 30 menu. Pilih genre utama, genre tambahan jika ingin, dan nama (maksimal 30 karakter, opsional). Memakai genre aimusiclist.com membuat pengelompokan di kedua situs konsisten.",
     "like": "Seperti label rak toko: 'R&B di sini, Hip-hop di sana'."
   },
-  "help.stats.title": {
-    "t": "Statistik situs",
-    "what": "Tab ini menunjukkan jumlah orang yang mengunjungi situs dan jumlah pemutaran lagu. Angka dari aimusiclist.com juga tersedia.",
-    "when": "Buka sekali sehari atau seminggu untuk melihat lagu yang disukai dan perkembangan situs.",
-    "click": "Melihat angka tidak mengubah apa pun pada situs. Pilih periode di atas dan semua kartu akan menampilkan angka untuk periode itu.",
-    "care": "Sebagian besar angka dihitung **sekali sehari** (pagi hari menurut waktu UTC). Lagu yang diunggah hari ini masuk perhitungan mulai besok.",
-    "like": "Seperti buku catatan pemilik toko yang mencatat pengunjung dan lagu yang didengarkan setiap pagi."
-  },
-  "help.stats.period": {
-    "t": "Periode (7 / 30 / 90 hari)",
-    "what": "Tombol untuk memilih rentang perhitungan: 7, 30, atau 90 hari.",
-    "when": "Pilih 7 hari untuk melihat minggu ini, atau 90 hari untuk gambaran besar sekitar tiga bulan.",
-    "click": "Angka, grafik, dan tabel pada tab ini langsung berubah. Tombol berwarna menunjukkan pilihan aktif. Tidak ada yang disimpan atau dikirim.",
-    "care": "Periode berakhir **kemarin** (UTC). Hari ini ditampilkan terpisah pada baris kecil **Hari ini** setiap kartu. Panah **dibanding hari sebelumnya** membandingkan dengan jumlah hari yang sama tepat sebelumnya.",
-    "like": "Seperti memilih berapa halaman buku toko yang dibaca sekaligus: seminggu, sebulan, atau tiga bulan."
-  },
-  "help.stats.note.off": {
-    "t": "Pemutaran di situs saya tidak dihitung",
-    "what": "Pada jenis hosting ini, pemutaran di situs sendiri belum bisa dihitung. Karena itu urutan **Populer** situs menggunakan pemutaran aimusiclist sebagai gantinya.",
-    "when": "Pesan muncul otomatis. Tidak perlu berbuat apa-apa jika angka aimusiclist sudah cukup.",
-    "click": "Baca pesannya. Jika menyebut langkah penyiapan (misalnya menghubungkan Worker audio), lakukan untuk mengaktifkan perhitungan. Angka mulai tersedia keesokan hari.",
-    "care": "Angka sebelum perhitungan diaktifkan tidak dapat diisi kembali.",
-    "like": "Seperti toko tanpa penghitung pintu. Karena jumlah tamu tak diketahui, kamu memakai angka pasar besar."
-  },
-  "help.stats.note.dataset": {
-    "t": "Pencatatan statistik belum aktif",
-    "what": "Situsmu belum mencatat kunjungan dan pemutaran. Aktifkan perhitungan satu kali pada akun Cloudflare.",
-    "when": "Lakukan sekali jika ingin melihat angka situs sendiri.",
-    "click": "Ikuti petunjuk: buat penyimpanan statistik di Cloudflare dengan nama yang ditampilkan persis. Lalu pada halaman GitHub situsmu, hapus tanda \"# \" di awal tiga baris yang ditunjukkan dan tekan [[Commit changes]]. Situs diperbarui dalam 1–3 menit. Angka muncul pada perhitungan harian berikutnya.",
-    "care": "Nama harus tepat **aml_site_stats**. Jika langkah Cloudflare dilewati dan tiga baris saja diubah, pembaruan situs gagal. Kembalikan tanda \"# \" jika itu terjadi.",
-    "like": "Seperti memasang alat penghitung tamu di pintu toko. Sebelum dipasang, tidak ada yang dihitung."
-  },
-  "help.stats.note.token": {
-    "t": "Kunci penggunaan belum ada",
-    "what": "Untuk membaca angka situs sendiri, kamu memerlukan kunci penggunaan Cloudflare yang belum ditambahkan.",
-    "when": "Tambahkan sekali. Kunci yang sama juga memperlihatkan sisa kapasitas paket gratis di bagian atas halaman admin.",
-    "click": "Buka tab **Info situs** lalu tempel kunci di sana. Kunci memerlukan izin yang ditunjukkan pada pesan. Angka muncul mulai perhitungan harian berikutnya.",
-    "care": "Buat kunci pada **akun Cloudflare yang sama** dengan situs ini. Rahasiakan kunci dan jangan unggah ke mana pun.",
-    "like": "Seperti kunci ruang meteran. Tanpa kunci kamu tidak bisa membaca angkanya, meskipun meteran bekerja."
-  },
-  "help.stats.note.no_visits": {
-    "t": "Kunjungan tidak dihitung",
-    "what": "Pada hosting ini, halaman dikirim sebagai file yang sudah jadi. Karena itu kunjungan tidak bisa dihitung, tetapi pemutaran bisa.",
-    "when": "Pesan muncul otomatis dan merupakan hal normal untuk jenis hosting ini.",
-    "click": "Tidak ada yang perlu ditekan. Kartu dan grafik **Kunjungan** disembunyikan. Negara, perangkat, dan bahasa dihitung berdasarkan pemutaran.",
-    "like": "Seperti toko yang tidak bisa menghitung orang masuk tetapi bisa menghitung setiap rekaman yang diputar."
-  },
-  "help.stats.note.error": {
-    "t": "Statistik tidak bisa dibaca",
-    "what": "Perhitungan terakhir gagal. Alasannya tertulis pada pesan.",
-    "when": "Pesan muncul otomatis saat terjadi masalah.",
-    "click": "Jika tertulis **Menampilkan angka terakhir tersimpan**, kamu melihat angka terakhir yang berhasil. Biasanya perhitungan harian berikutnya memperbaikinya. Jika pesan bertahan berhari-hari, periksa kunci penggunaan di **Info situs**.",
-    "care": "Hari yang terlewat tidak hilang jika perhitungan segera kembali. Hari yang sangat lama mungkin tidak dapat dipulihkan.",
-    "like": "Seperti pagi saat petugas meteran tidak datang. Angka kemarin tetap dipajang sampai pemeriksaan berikutnya."
-  },
-  "help.stats.updated": {
-    "t": "Waktu angka dibuat",
-    "what": "Baris ini menunjukkan waktu angka terakhir dihitung. Juga memberi tahu bahwa angka merupakan perkiraan, bukan hitungan mutlak.",
-    "when": "Lihat jika angka terasa lama. Jika waktunya kemarin, perhitungan berikutnya belum berlangsung.",
-    "care": "Angka dihitung sekali sehari, sedikit setelah 00:00 UTC. Setiap situs mendapatkan menit pemeriksaan sendiri yang ditampilkan di sini. **Bot** (program otomatis) dan **kunjunganmu sendiri** saat masuk tidak dihitung, sehingga angka lebih kecil daripada semua klik.",
-    "like": "Seperti tanggal yang dicetak pada struk untuk menunjukkan kapan perhitungan dilakukan."
-  },
-  "help.stats.csv.days": {
-    "t": "Unduh CSV harian",
-    "what": "Menyimpan file berisi satu baris untuk tiap hari periode pilihan: kunjungan, pemutaran, pemutaran dari aimusiclist, pesan buku tamu, dan angka aimusiclist.",
-    "when": "Gunakan untuk menyimpan angka atau membuat grafik sendiri di Excel atau Google Sheets.",
-    "click": "File dibuat di browser dan disimpan ke folder unduhan. Situs tidak berubah.",
-    "care": "Hari mengikuti waktu UTC. Pilih periode dahulu (7, 30, atau 90 hari) karena file menyesuaikannya.",
-    "like": "Seperti memfotokopi halaman buku toko untuk disimpan di rumah."
-  },
-  "help.stats.csv.tracks": {
-    "t": "Unduh CSV lagu",
-    "what": "Menyimpan file berisi satu baris tiap lagu: peringkat, perubahan peringkat, pemutaran, pemutaran dari aimusiclist, serta angka dan peringkat aimusiclist.",
-    "when": "Gunakan untuk membandingkan lagu lewat spreadsheet atau menyimpan catatan kinerjanya.",
-    "click": "File dibuat di browser dan disimpan ke folder unduhan. Situs tidak berubah.",
-    "care": "Pemutaran mengikuti periode pilihanmu. Angka aimusiclist selalu untuk 7 hari terakhir. Sel kosong berarti tidak ada angka.",
-    "like": "Seperti menyalin daftar lagu terlaris dari dinding toko ke buku pribadi."
-  },
-  "help.stats.refresh": {
-    "t": "Segarkan sekarang",
-    "what": "Menghitung ulang kunjungan dan pemutaran situsmu, termasuk hari ini, saat ini juga.",
-    "when": "Gunakan setelah membagikan lagu dan ingin tahu apakah pengunjung datang. Tanpa ini, angka hanya berubah sekali sehari.",
-    "click": "Dalam beberapa detik angka pada tab berubah. Jumlah putar pada daftar lagu dan situs juga berubah. Lalu tombol menunggu **1 menit** sebelum bisa ditekan lagi.",
-    "care": "Ada batas harian: **200 kali** untuk situs yang dipasang sendiri dan **30 kali** pada meshmelo. Angka aimusiclist tidak berubah melalui tombol ini; tetap sehari sekali. Jika tombol tidak ada, hostingmu belum bisa menghitungnya.",
-    "like": "Seperti membaca meteran listrik sendiri di siang hari tanpa menunggu pemeriksaan esok pagi."
-  },
-  "help.stats.tile.visits": {
-    "t": "Kunjungan",
-    "what": "Jumlah pengunjung membuka situs dalam periode pilihan. Ditampilkan sebagai **sekitar** suatu angka karena hanya perkiraan.",
-    "when": "Lihat untuk mengetahui apakah berbagi di media sosial mendatangkan orang.",
-    "click": "Di bawah angka besar ada panah: naik (▲) berarti lebih banyak daripada periode sebelumnya, turun (▼) berarti lebih sedikit. **Hari ini** muncul setelah [[Segarkan sekarang]], atau – jika belum dihitung.",
-    "care": "Lebih besar biasanya lebih baik. Bot dan kunjunganmu sendiri tidak dihitung. Jika satu hari tiba-tiba melonjak, periksa **Asal pengunjung** di bawah untuk mencari penyebab.",
-    "like": "Seperti jumlah tamu yang masuk melalui pintu toko."
-  },
-  "help.stats.tile.plays": {
-    "t": "Pemutaran dimulai",
-    "what": "Jumlah lagu mulai diputar dari awal di situsmu selama periode pilihan.",
-    "when": "Ini salah satu angka terpenting untuk musik. Periksa setelah mengunggah lagu baru.",
-    "click": "Panah membandingkan dengan periode sebelumnya. **Hari ini** menunjukkan angka hari ini setelah [[Segarkan sekarang]].",
-    "care": "Lebih besar lebih baik. Satu putar dihitung ketika lagu **dimulai**, meskipun pendengar segera berhenti. Putarmu sendiri saat masuk tidak dihitung. Jika 0 berhari-hari, lihat pemberitahuan di atas kartu.",
-    "like": "Seperti jumlah rekaman yang diletakkan pada pemutar di tokomu."
-  },
-  "help.stats.tile.plays_aml": {
-    "t": "Pemutaran dari aimusiclist",
-    "what": "Lagu yang diputar di aimusiclist.com dikirim dari situsmu sendiri. Angka ini menghitung pemutaran tersebut.",
-    "when": "Lihat untuk mengetahui seberapa banyak pasar besar membantu musikmu didengar.",
-    "click": "Melihat angka tidak mengubah apa pun. Panah membandingkan dengan periode sebelumnya.",
-    "care": "Lebih besar lebih baik. Pemutaran ini **tidak** digunakan untuk urutan **Populer** situs. aimusiclist punya tangga lagu sendiri. Angka ini mungkin sedikit berbeda dari kartu aimusiclist di bawah karena cara menghitungnya berbeda.",
-    "like": "Rekaman diputar di kios pasar besar, tetapi suaranya berasal dari gudangmu. Angka ini menghitung kejadian itu."
-  },
-  "help.stats.tile.gb": {
-    "t": "Pesan buku tamu",
-    "what": "Jumlah pesan baru di buku tamu selama periode pilihan.",
-    "when": "Lihat untuk mengetahui banyaknya penggemar yang menyapa.",
-    "click": "Melihat angka tidak mengubah apa pun. Panah membandingkan dengan periode sebelumnya.",
-    "care": "Lebih besar biasanya berarti lebih banyak penggemar. Pesanmu sendiri tidak dihitung. Jika melonjak tajam, periksa buku tamu untuk spam.",
-    "like": "Seperti jumlah catatan yang ditinggalkan pengunjung dalam buku tamu di pintu toko."
-  },
-  "help.stats.trend": {
-    "t": "Grafik per hari",
-    "what": "Setiap batang mewakili satu hari. Batang lebih tinggi berarti lebih banyak pemutaran (atau kunjungan) pada hari itu.",
-    "when": "Gunakan untuk menemukan hari-hari ramai, misalnya setelah membagikan lagu di media sosial.",
-    "click": "Arahkan mouse ke batang (atau sentuh) untuk melihat tanggal dan angka. Sisi kiri menunjukkan skala.",
-    "care": "Hari mengikuti waktu UTC, jadi awal hari bisa terjadi pada pagi atau malam di tempatmu. Ruang kosong berarti 0 atau tidak dihitung pada hari itu.",
-    "like": "Seperti tumpukan koin untuk tiap hari. Tumpukan tinggi berarti lebih ramai."
-  },
-  "help.stats.table_view": {
-    "t": "Tampilkan sebagai tabel",
-    "what": "Membuka angka yang sama dalam tabel: satu baris setiap hari, mulai dari yang terbaru.",
-    "when": "Gunakan jika ingin angka pasti suatu hari atau sulit membaca grafik.",
-    "click": "Tekan untuk membuka atau menutup tabel. Tidak ada yang disimpan.",
-    "care": "Hanya periode pilihan yang ditampilkan. Untuk menyimpan angka, gunakan [[Unduh CSV harian]] di bawah.",
-    "like": "Seperti buku toko yang sama, tetapi gambar diganti baris angka biasa."
-  },
-  "help.stats.col.date": {
-    "t": "Tanggal (UTC)",
-    "what": "Hari yang dihitung oleh tiap baris. Mengikuti **UTC**, waktu standar dunia.",
-    "when": "Gunakan untuk mencocokkan suatu hari dengan kegiatanmu, seperti membagikan lagu.",
-    "care": "UTC berbeda dari waktu setempat. Di Korea, hari UTC dimulai pukul 9 pagi. Lagu yang dibagikan larut malam mungkin masuk hari sebelum atau sesudahnya.",
-    "like": "Seperti buku toko yang selalu memakai jam dunia yang sama agar semua toko di pasar menulis tanggal seragam."
-  },
-  "help.stats.col.rank": {
-    "t": "Peringkat",
-    "what": "Posisi lagu dalam urutan **Populer** situs. Di sampingnya bisa terlihat perubahan dibanding hari sebelumnya.",
-    "when": "Lihat untuk menemukan lagu paling populer.",
-    "click": "Tidak ada yang perlu ditekan. ▲ berarti naik sejumlah posisi, ▼ turun, – tetap. **NEW** berarti baru masuk. **RE** berarti masuk lagi setelah keluar dari daftar.",
-    "care": "Angka lebih kecil lebih baik (1 tertinggi). – berarti lagu tidak punya peringkat karena tidak diputar dalam 7 hari terakhir.",
-    "like": "Seperti nomor pada daftar rekaman terlaris di etalase."
-  },
-  "help.stats.col.plays": {
-    "t": "Pemutaran (hari pilihan)",
-    "what": "Jumlah lagu mulai diputar di situsmu selama periode pilihan.",
-    "when": "Gunakan untuk membandingkan lagu satu sama lain.",
-    "care": "Lebih besar lebih baik. Pemutaran melalui aimusiclist ada di kolom berikutnya, bukan di sini. Jika lagu baru menunjukkan 0, tunggu perhitungan harian berikutnya.",
-    "like": "Seperti jumlah satu rekaman diputar di pemutar tokomu."
-  },
-  "help.stats.col.plays_aml": {
-    "t": "Dari aimusiclist",
-    "what": "Jumlah lagu ini diputar di aimusiclist.com selama periode pilihan, dikirim dari situsmu.",
-    "when": "Gunakan untuk melihat lagu yang ditemukan pendengar di pasar besar.",
-    "care": "Lebih besar lebih baik. Pemutaran ini tidak mengubah urutan Populer situs. Angka bisa sedikit berbeda dari **pemutaran aimusiclist (7 hari)** karena cara menghitungnya berbeda.",
-    "like": "Seperti jumlah rekamanmu dibawa dari gudang untuk diputar di pasar besar."
-  },
-  "help.stats.col.likes": {
-    "t": "Suka ♥",
-    "what": "Jumlah ♥ yang diterima lagu ini di situsmu sendiri sejak pertama kali hingga sekarang.",
-    "when": "Gunakan untuk mengetahui lagu yang paling disukai penggemar.",
-    "care": "Ini adalah **jumlah sepanjang waktu**, bukan periode pilihan. Dihitung sekali sehari. Suka dari aimusiclist dihitung terpisah pada kartu aimusiclist.",
-    "like": "Seperti menghitung gambar hati yang ditinggalkan penggemar pada kartu lagu di toko."
-  },
-  "help.stats.col.aml_plays7": {
-    "t": "Pemutaran aimusiclist (7 hari)",
-    "what": "Jumlah lagu ini diputar di aimusiclist.com dalam 7 hari terakhir menurut hitungan aimusiclist.",
-    "when": "Gunakan untuk melihat perkembangan lagumu di pasar besar minggu ini.",
-    "care": "Selalu **7 hari**, apa pun periode pilihanmu. Angka datang sekali sehari. Lebih besar lebih baik.",
-    "like": "Seperti catatan pasar besar tentang berapa kali rekamanmu diputar minggu ini."
-  },
-  "help.stats.col.aml_valid7": {
-    "t": "Pemutaran valid (7 hari)",
-    "what": "Pemutaran di aimusiclist dalam 7 hari terakhir saat orang mendengarkan **30 detik atau lebih**.",
-    "when": "Gunakan untuk mengetahui pendengar sungguhan. Lagu yang langsung dilewati tidak dihitung valid.",
-    "care": "Angka lebih besar lebih baik. Biasanya sedikit lebih kecil daripada semua putar. Jika jauh lebih kecil, pendengar mungkin cepat melewati lagu. Cobalah pembukaan lagu lebih menarik atau sampul lebih baik. aimusiclist memakai putar valid untuk peringkat yang adil.",
-    "like": "Seperti tamu yang berhenti cukup lama untuk mendengarkan di kios, bukan yang sekadar lewat."
-  },
-  "help.stats.col.chart": {
-    "t": "Peringkat tangga lagu",
-    "what": "Posisi lagu pada tangga mingguan aimusiclist (Top 100). Di sampingnya terlihat perubahan sejak tangga sebelumnya.",
-    "when": "Lihat untuk mengetahui apakah lagumu masuk tangga besar.",
-    "care": "Angka lebih kecil lebih baik. **NEW** berarti baru masuk. – berarti belum masuk tangga saat ini; itu normal untuk kebanyakan lagu.",
-    "like": "Seperti posisi rekaman di papan terlaris utama pasar besar."
-  },
-  "help.stats.col.genre_rank": {
-    "t": "Peringkat genre",
-    "what": "Posisi lagu pada tangga aimusiclist untuk genrenya sendiri (misalnya R&B atau Hip-hop).",
-    "when": "Gunakan untuk membandingkan dengan lagu-lagu bergaya sama.",
-    "care": "Angka lebih kecil lebih baik. Tangga genre lebih kecil daripada tangga utama sehingga lebih mudah mendapat peringkat. – berarti belum memiliki peringkat genre.",
-    "like": "Seperti posisi rekamanmu pada satu rak khusus R&B di pasar besar."
-  },
-  "help.stats.col.all_rank": {
-    "t": "Peringkat semua lagu",
-    "what": "Posisi lagu di antara **semua lagu** yang didengarkan di aimusiclist minggu ini (Jumat sampai Kamis). Di bawahnya terlihat peringkat terbaik sepanjang waktu.",
-    "when": "Gunakan meskipun lagu belum masuk Top 100. Kamu masih bisa melihatnya naik.",
-    "click": "Tidak ada yang perlu ditekan. ▲ dan angka menunjukkan berapa posisi naik sejak minggu lalu, ▼ menunjukkan penurunan.",
-    "care": "Angka lebih kecil lebih baik. Berubah **setiap Jumat**. Lagu yang tidak diputar minggu ini menunjukkan –.",
-    "like": "Meski rekaman belum ada di papan utama, kamu bisa melihat nomornya pada daftar lengkap pasar besar."
-  },
-  "help.stats.tracks": {
-    "t": "Lagu populer",
-    "what": "Tabel berisi lagu, jumlah putar, dan peringkatnya. Menampilkan hingga 100 lagu dengan peringkat terbaik di atas.",
-    "when": "Gunakan untuk melihat lagu yang sedang berhasil dan lagu yang membutuhkan lebih banyak perhatian.",
-    "click": "Melihatnya tidak mengubah apa pun. Kolom **Pemutaran** mengikuti periode pilihan di atas. Kolom aimusiclist selalu 7 hari terakhir.",
-    "care": "Peringkat di sini sama dengan urutan **Populer** di situsmu. Berubah sehari sekali. Kolom aimusiclist hanya muncul jika aimusiclist.com mengirim datanya.",
-    "like": "Seperti daftar rekaman terlaris yang digantung pada dinding toko."
-  },
-  "help.stats.rank_basis": {
-    "t": "Cara urutan Populer ditentukan",
-    "what": "Baris ini menjelaskan dasar urutan **Populer** situs: pemutaran di situs sendiri atau, jika tidak bisa dihitung, pemutaran aimusiclist.",
-    "when": "Baca jika bertanya-tanya mengapa satu lagu berada di atas yang lain.",
-    "care": "Hanya **7 hari terakhir** yang dihitung dan hanya lagu yang diputar mendapat peringkat (maksimal 100). Jika jumlah sama, pemutaran valid aimusiclist lalu unggahan terbaru didahulukan. Pemutaran melalui aimusiclist tidak digunakan di sini.",
-    "like": "Seperti kartu aturan di sebelah daftar terlaris yang menjelaskan cara penyusunannya."
-  },
-  "help.stats.albums": {
-    "t": "Album",
-    "what": "Tabel album milikmu. Setiap baris menjumlahkan pemutaran seluruh lagu di album.",
-    "when": "Gunakan untuk melihat album paling banyak didengarkan.",
-    "care": "Tabel diurutkan mulai dari album paling sering diputar. Lagu dalam dua album dihitung pada keduanya.",
-    "like": "Seperti menghitung penjualan per kotak album, bukan per rekaman tunggal."
-  },
-  "help.stats.album.plays": {
-    "t": "Pemutaran album (hari pilihan)",
-    "what": "Total pemutaran lagu-lagu album selama periode pilihan, termasuk pemutaran di situsmu **dan** melalui aimusiclist.",
-    "when": "Gunakan untuk membandingkan album.",
-    "care": "Lebih besar lebih baik. Album dengan banyak lagu mungkin tampak besar hanya karena jumlah lagunya. Lihat juga kolom **Lagu**.",
-    "like": "Seperti jumlah semua rekaman dalam satu kotak album yang diputar di toko dan kios pasar besar."
-  },
-  "help.stats.album.aml_plays7": {
-    "t": "Pemutaran album di aimusiclist (7 hari)",
-    "what": "Total pemutaran lagu album di aimusiclist selama 7 hari terakhir menurut hitungan aimusiclist.",
-    "when": "Gunakan untuk melihat album populer di pasar besar minggu ini.",
-    "care": "Selalu **7 hari** meskipun memilih periode lain. Lebih besar lebih baik.",
-    "like": "Seperti hitungan pasar besar untuk seluruh album koleksimu minggu ini."
-  },
-  "help.stats.listeners": {
-    "t": "Pendengar (berdasarkan pemutaran)",
-    "what": "Kartu ini menunjukkan asal pendengar: negara, perangkat, bahasa, dan jam mendengarkan.",
-    "when": "Gunakan untuk memilih tempat berbagi musik dan bahasa tulisan.",
-    "care": "Hostingmu tidak bisa menghitung kunjungan, jadi kartu ini berdasarkan **pemutaran**, bukan kunjungan. Tidak menyimpan informasi pribadi. Persentase menunjukkan bagian dari daftar yang terlihat.",
-    "like": "Seperti memperhatikan kota asal orang-orang yang memutar rekamanmu."
-  },
-  "help.stats.countries": {
-    "t": "Negara",
-    "what": "Negara asal pendengar atau pengunjung. Sepuluh teratas terlihat, mulai dari yang terbanyak.",
-    "when": "Gunakan untuk memilih bahasa judul lagu atau merencanakan berbagi ke negara tertentu.",
-    "care": "**Tidak diketahui** berarti negara tidak dapat ditemukan. Sedikit persentase yang tidak diketahui adalah hal wajar.",
-    "like": "Seperti jarum pada peta dunia di toko yang menandai negara asal tamu."
-  },
-  "help.stats.devices": {
-    "t": "Perangkat",
-    "what": "Perangkat yang digunakan untuk membuka situs: ponsel, tablet, atau komputer.",
-    "when": "Gunakan saat memilih tema. Jika kebanyakan pengunjung memakai ponsel, periksa tampilan situs di ponsel.",
-    "care": "Perangkat yang jenisnya tidak bisa diketahui tidak ditampilkan.",
-    "like": "Seperti memperhatikan apakah tamu datang berjalan kaki, bersepeda, atau bermobil."
-  },
-  "help.stats.langs": {
-    "t": "Bahasa",
-    "what": "Bahasa yang diatur pada ponsel atau komputer pengunjung. Sepuluh teratas ditampilkan.",
-    "when": "Gunakan untuk memilih bahasa teks situs dan judul lagu.",
-    "care": "Ini bahasa perangkat, belum tentu bahasa yang paling mereka kuasai. **Tidak diketahui** berarti perangkat tidak memberi tahu.",
-    "like": "Seperti mendengar bahasa apa yang diucapkan tamu ketika masuk."
-  },
-  "help.stats.audience": {
-    "t": "Pengunjung",
-    "what": "Kartu ini menunjukkan negara pengunjung, asal kedatangan, perangkat, bahasa, dan jam kunjungan.",
-    "when": "Gunakan untuk memilih tempat membagikan musik dan bahasa tulisan.",
-    "click": "Melihatnya tidak mengubah apa pun. Setiap daftar mengikuti periode pilihanmu.",
-    "care": "Tidak ada informasi pribadi yang disimpan. Hanya kelompok besar yang dihitung, misalnya \"Korea\" atau \"Ponsel\". Persentase menunjukkan bagian dari daftar yang terlihat.",
-    "like": "Seperti pemilik toko yang melihat banyak tamu hari ini datang dari kota sebelah pada malam hari."
-  },
-  "help.stats.refs": {
-    "t": "Asal pengunjung",
-    "what": "Cara orang menemukan situsmu, dikelompokkan menjadi alamat langsung atau bookmark, pencarian, sosial dan aplikasi musik, aimusiclist.com, situs lain, serta perpindahan di dalam situs.",
-    "when": "Gunakan untuk mengetahui cara membagikan musik yang paling berhasil.",
-    "care": "**Langsung / bookmark** termasuk tautan dari aplikasi chat yang tidak memberitahu sumber. **Di dalam situs** berarti berpindah antara halaman dalam situsmu.",
-    "like": "Seperti bertanya pada tiap tamu di pintu, 'Dari mana kamu tahu toko saya?'"
-  },
-  "help.stats.domains": {
-    "t": "Situs perujuk teratas",
-    "what": "Nama situs web yang paling banyak mengirim pengunjung ke situsmu. Hingga 10 ditampilkan.",
-    "when": "Gunakan untuk mengetahui unggahan atau halaman yang mendatangkan orang, lalu mengucapkan terima kasih atau membagikan di sana lagi.",
-    "care": "Hanya nama situs yang ditampilkan, bukan halaman tepatnya. Kunjungan dari dalam situsmu sendiri tidak termasuk.",
-    "like": "Seperti daftar toko tetangga yang papannya menunjukkan jalan ke tokomu."
-  },
-  "help.stats.hours": {
-    "t": "Waktu dalam sehari",
-    "what": "Setiap batang adalah satu jam (0:00 sampai 23:00). Batang tinggi berarti lebih banyak pemutaran atau kunjungan pada jam itu selama periode pilihan.",
-    "when": "Gunakan untuk memilih waktu membagikan lagu baru. Bagikan sedikit sebelum jam tersibuk.",
-    "click": "Arahkan mouse atau ketuk batang untuk melihat jam dan angkanya.",
-    "care": "Jam ditampilkan menurut **waktu komputermu**. Judul menunjukkan selisihnya dari UTC. Di beberapa tempat dengan zona waktu setengah jam, angka tetap memakai UTC.",
-    "like": "Seperti mengetahui toko paling ramai saat makan siang dan sepulang sekolah."
-  },
-  "help.stats.aml.title": {
-    "t": "Di aimusiclist.com",
-    "what": "Kartu ini memperlihatkan angka lagu di aimusiclist.com: pemutaran, putar valid, suka, tambahan daftar putar, grafik harian, dan negara.",
-    "when": "Gunakan untuk melihat kinerja lagu publik di pasar besar.",
-    "click": "Melihatnya tidak mengubah apa pun. Kartu angka mengikuti periode pilihan di bagian atas.",
-    "care": "Angka diperbarui **sekali sehari** (pagi hari). [[Segarkan sekarang]] tidak mengubahnya. Jika terlihat \"Tidak terhubung\", hubungkan situs ke aimusiclist.com terlebih dahulu. Hanya lagu publik di aimusiclist yang dihitung.",
-    "like": "Seperti laporan dari pasar besar tentang kiosmu setiap pagi."
-  },
-  "help.stats.aml.plays": {
-    "t": "Pemutaran aimusiclist",
-    "what": "Jumlah lagu-lagumu diputar di aimusiclist.com selama periode pilihan.",
-    "when": "Gunakan untuk mengetahui apakah semakin banyak orang mendengarkanmu di pasar besar.",
-    "care": "Lebih besar lebih baik. Panah membandingkan dengan hari sebelumnya. Hanya lagu publik di aimusiclist yang dihitung. Jika tiba-tiba menjadi 0, periksa apakah lagu masih publik dan situs masih terhubung.",
-    "like": "Seperti jumlah rekaman yang diputar di kiosmu di pasar besar."
-  },
-  "help.stats.aml.valid": {
-    "t": "Pemutaran valid (30 dtk+)",
-    "what": "Pemutaran aimusiclist ketika orang mendengarkan sedikitnya 30 detik selama periode pilihan.",
-    "when": "Gunakan untuk melihat pendengar sungguhan, bukan yang cepat melewati lagu.",
-    "care": "Lebih besar lebih baik. Jika jauh lebih kecil daripada **Pemutaran**, banyak pendengar melewati lagu lebih awal. aimusiclist memakai putar valid untuk tangga yang adil, jadi angka ini penting untuk peringkatmu.",
-    "like": "Seperti tamu yang tinggal cukup lama di kios untuk benar-benar mendengar lagu."
-  },
-  "help.stats.aml.likes": {
-    "t": "Suka di aimusiclist",
-    "what": "Jumlah suka yang diterima lagu-lagumu di aimusiclist.com selama periode pilihan.",
-    "when": "Gunakan untuk mengetahui tanggapan penggemar terhadap lagu baru.",
-    "care": "Lebih besar lebih baik. Ini suka di aimusiclist, bukan di situs sendiri. Suka situsmu ada pada kolom **Suka ♥** di tabel Lagu populer.",
-    "like": "Seperti hati yang ditinggalkan orang pada papan kiosmu di pasar besar."
-  },
-  "help.stats.aml.adds": {
-    "t": "Ditambahkan ke daftar putar",
-    "what": "Jumlah orang memasukkan lagumu ke daftar putar mereka di aimusiclist.com selama periode pilihan.",
-    "when": "Gunakan untuk melihat apakah orang ingin mendengarkan lagumu lagi dan lagi.",
-    "care": "Lebih besar lebih baik. Menambahkan ke daftar putar adalah tanda kuat seseorang berencana kembali mendengarkan lagu.",
-    "like": "Seperti tamu membeli rekaman untuk dibawa pulang, bukan hanya mendengarnya sekali di kios."
-  },
-  "help.stats.aml.trend": {
-    "t": "Pemutaran aimusiclist per hari",
-    "what": "Setiap batang mewakili satu hari pemutaran di aimusiclist.com. Batang tinggi berarti lebih banyak pemutaran.",
-    "when": "Gunakan untuk melihat hari lagu populer di pasar besar, misalnya minggu lagu masuk tangga.",
-    "click": "Arahkan mouse atau ketuk batang untuk melihat tanggal dan angka.",
-    "care": "Grafik berakhir pada hari yang sama dengan angka situsmu (kemarin, UTC). Bagian kosong berarti 0 atau tidak ada angka hari itu.",
-    "like": "Seperti tumpukan koin untuk kios di pasar besar, satu tumpukan per hari."
-  },
-  "help.stats.aml.countries": {
-    "t": "Negara pendengar aimusiclist",
-    "what": "Negara asal orang yang memutar lagumu di aimusiclist.com. Ditampilkan hingga 10, yang terbanyak lebih dulu.",
-    "when": "Gunakan untuk menemukan negara tempat musikmu berkembang di pasar besar.",
-    "care": "Daftar dibuat oleh aimusiclist dan datang sekali sehari. Bisa berbeda dari negara pengunjung situsmu sendiri.",
-    "like": "Seperti pasar besar memberi tahu negara asal tamu kiosmu."
-  },
-  "help.stats.free.r2_storage": {
-    "t": "Ruang penyimpanan",
-    "what": "Jumlah ruang yang dipakai lagu dan gambar di penyimpanan Cloudflare. Paket gratis memberi **10 GB**.",
-    "when": "Periksa sebelum mengunggah banyak lagu atau file sangat besar.",
-    "care": "Jika melebihi jatah gratis, Cloudflare menagih akunmu. Menghapus lagu yang tak diperlukan membebaskan ruang. WAV jauh lebih besar daripada MP3.",
-    "like": "Seperti melihat seberapa penuh gudangmu."
-  },
-  "help.stats.free.workers": {
-    "t": "Permintaan situs hari ini",
-    "what": "Jumlah permintaan ke situsmu hari ini (halaman, lagu, gambar). Paket gratis mengizinkan **100.000 sehari**.",
-    "when": "Periksa saat banyak pengunjung datang, misalnya setelah membagikan tautan secara luas.",
-    "care": "Jika melebihi 100.000 sehari, situs **berhenti selama sisa hari itu** (tanpa biaya). Mulai lagi pukul 00:00 UTC (09.00 di Korea).",
-    "like": "Seperti pintu toko yang hanya bisa dibuka sekian kali sehari. Setelah penuh, pintu tertutup sampai besok."
-  },
-  "help.stats.free.r2_class_a": {
-    "t": "Penulisan penyimpanan bulan ini",
-    "what": "Jumlah penyimpanan ke gudang bulan ini, misalnya saat unggah lagu atau mengubah pengaturan. Paket gratis mencakup **1 juta sebulan**.",
-    "when": "Periksa jika sering mengunggah atau mengubah sesuatu.",
-    "care": "Penggunaan biasa jauh di bawah batas. Jika terlewati, Cloudflare menagih akunmu. Hitungan dimulai dari awal tiap bulan.",
-    "like": "Seperti jumlah kotak yang dimasukkan ke gudang bulan ini."
-  },
-  "help.stats.free.r2_class_b": {
-    "t": "Pembacaan penyimpanan bulan ini",
-    "what": "Jumlah pengambilan dari penyimpanan bulan ini, biasanya saat lagu diputar. Paket gratis mencakup **10 juta sebulan**.",
-    "when": "Periksa saat lagumu banyak diputar.",
-    "care": "Jika terlewati, Cloudflare menagih akunmu. Hitungan diulang tiap bulan. Banyak putar adalah hal baik, jadi bilah bertambah saat kamu populer.",
-    "like": "Seperti jumlah rekaman yang diambil dari gudang bulan ini."
-  },
-  "help.stats.free.ae": {
-    "t": "Catatan statistik hari ini",
-    "what": "Jumlah baris yang ditulis situs pada buku statistik hari ini (satu baris untuk tiap kunjungan, putar, atau pesan buku tamu). Jatah gratis **100.000 baris sehari**.",
-    "when": "Periksa pada hari yang sangat ramai.",
-    "care": "Bilah hanya muncul setelah angka hari ini dihitung, misalnya sesudah [[Segarkan sekarang]]. Situs biasa jauh di bawah jatah gratis. Halaman pengunjung dan lagu tidak bergantung pada bilah ini.",
-    "like": "Seperti jumlah baris yang ditulis alat penghitung tamu pada buku hari ini."
-  },
-  "help.stats.free.title": {
-    "t": "Sisa paket gratis",
-    "what": "Bilah yang menunjukkan besarnya penggunaan paket gratis Cloudflare. Situs berjalan gratis selama semua bilah di bawah 100%.",
-    "when": "Lihat sesekali, terutama setelah mengunggah banyak lagu.",
-    "click": "Melihatnya tidak mengubah apa pun. Bilah berubah menjadi warna peringatan pada **70%** dan warna bahaya pada **90%**.",
-    "care": "Jika mendekati 100%, berhenti mengunggah file besar dan periksa bilah yang penuh. Paket gratis cukup untuk sekitar 1.000 lagu (sekitar 10 MB per lagu) dan beberapa ribu pengunjung sehari.",
-    "like": "Seperti meteran air dan listrik toko. Selama masih dalam jatah gratis, tidak ada biaya."
-  },
-  "help.an.title": {
-    "t": "Analisis",
-    "what": "Tab ini menunjukkan perubahan lagu dari waktu ke waktu: peringkat naik-turun, lagu yang berkembang, dan berita aimusiclist.com.",
-    "when": "Buka sekali seminggu untuk melihat arah perkembangan. Tab **Statistik** menjawab \"berapa banyak\", sedangkan tab ini menjawab \"naik atau turun\".",
-    "click": "Melihatnya tidak mengubah situs. Pilih periode di atas agar grafik dan tabel mengikuti.",
-    "care": "Situs mencatat satu baris sehari. Karena itu hari pertama belum ada grafik. Mulai esok pagi, grafik terisi hari demi hari. Catatan lebih lama daripada sekitar dua tahun dihapus.",
-    "like": "Seperti buku harian toko. Setelah beberapa minggu kamu bisa membacanya kembali untuk melihat perubahan."
-  },
-  "help.an.period": {
-    "t": "Periode (7 / 30 / 90 hari / Semua)",
-    "what": "Tombol untuk memilih rentang grafik dan tabel. **Semua** menampilkan seluruh hari yang pernah dicatat.",
-    "when": "Pilih 7 hari untuk minggu ini, 30 atau 90 hari untuk pandangan lebih panjang, dan **Semua** untuk riwayat lengkap lagu.",
-    "click": "Grafik dan tabel langsung berubah. **Semua** mungkin memerlukan beberapa detik pertama kali karena catatan lama juga dibuka.",
-    "care": "Beberapa kotak selalu memakai 7 hari terakhir apa pun pilihanmu: **Lagu saya yang naik**, kolom **Perubahan 7 hari**, dan angka aimusiclist. **Suka dan tambahan daftar putar** paling lama 90 hari.",
-    "like": "Seperti memilih jumlah halaman buku harian toko yang dibaca sekaligus."
-  },
-  "help.an.note.start": {
-    "t": "Pencatatan dimulai hari ini",
-    "what": "Situsmu baru mulai menulis catatan harian sehingga belum ada riwayat sebelumnya.",
-    "when": "Pesan muncul pada hari pertama setelah fitur tersedia.",
-    "click": "Tidak perlu melakukan apa pun. Kembali besok. Setiap pagi satu hari ditambahkan pada grafik.",
-    "care": "Hari sebelum hari ini tidak dapat diisi belakangan, sehingga grafik dimulai hari ini.",
-    "like": "Seperti halaman pertama buku harian baru. Besok ada satu baris tambahan."
-  },
-  "help.an.note.since": {
-    "t": "Dicatat sejak",
-    "what": "Hari pertama situs mulai menyimpan catatan harian. Grafik tidak bisa menampilkan hari sebelum tanggal ini.",
-    "when": "Lihat jika grafik tampak dimulai terlalu baru.",
-    "care": "Catatan disimpan sekitar dua tahun. Bulan yang lebih lama otomatis dihapus.",
-    "like": "Seperti tanggal pada halaman pertama buku harian toko."
-  },
-  "help.an.note.feed": {
-    "t": "Data aimusiclist",
-    "what": "Sekali sehari situs mengambil laporan kecil dari aimusiclist.com: lagu yang naik, garis tangga, dan berita. Baris ini menunjukkan tanggal laporan yang tersedia.",
-    "when": "Lihat jika daftar lagu naik atau berita tampak lama.",
-    "click": "Tidak ada yang perlu ditekan. Laporan datang otomatis sekali sehari. Jika belum tiba, periksa lagi besok.",
-    "care": "Membuka tab berkali-kali tidak meminta laporan ulang. Hanya laporan tersimpan yang ditampilkan sehingga tidak menambah biaya.",
-    "like": "Seperti koran yang diantar pasar besar ke pintu toko tiap pagi."
-  },
-  "help.an.note.feed_old": {
-    "t": "Data hari ini belum tiba",
-    "what": "Situs mencoba mengambil laporan hari ini dari aimusiclist.com tetapi gagal. Laporan terakhir tetap ditampilkan.",
-    "when": "Pesan ini muncul otomatis.",
-    "click": "Tidak perlu melakukan apa pun. Situs mencoba lagi sendiri besok.",
-    "care": "Angka situs sendiri tidak terpengaruh. Hanya kotak aimusiclist mungkin tertinggal sehari. Jika berhari-hari, periksa sambungan ke aimusiclist.com.",
-    "like": "Seperti pagi ketika koran tidak datang. Koran kemarin masih ada di meja."
-  },
-  "help.an.news": {
-    "t": "Berita aimusiclist",
-    "what": "Lima pesan terbaru dari aimusiclist.com. **Laporan tangga** menjelaskan peringkat; **Pengumuman** menjelaskan perubahan layanan.",
-    "when": "Baca jika ada titik pada tab **Analisis**. Titik berarti berita baru.",
-    "click": "Tekan **Baca selengkapnya** untuk membuka berita lengkap di aimusiclist.com pada tab baru. Membuka tab ini menghapus titik.",
-    "care": "Berita datang sekali sehari bersama data aimusiclist. Gambar tidak ditampilkan agar halaman tetap ringan.",
-    "like": "Seperti papan pengumuman pasar besar dengan lima poster terbaru."
-  },
-  "help.an.rank.basis": {
-    "t": "Peringkat yang ingin digambar",
-    "what": "Pilih dasar peringkat untuk grafik. **Peringkat aimusiclist** adalah posisi di antara semua lagu aimusiclist. **Peringkat situs saya** adalah urutan Populer situsmu. **Keduanya** menggambar dua grafik.",
-    "when": "Gunakan peringkat aimusiclist untuk perkembangan di pasar besar, atau peringkat situs untuk kesukaan pengunjung sendiri.",
-    "click": "Grafik langsung berubah. Pilihan lagu kembali ke tiga teratas. Pilihan ini juga mengubah **Lagu saya yang naik** dan kolom **Perubahan 7 hari**.",
-    "care": "Awalnya memakai peringkat aimusiclist jika ada. Lagu yang tidak pernah punya peringkat tidak muncul dalam daftar pilihan.",
-    "like": "Seperti memilih antara papan peringkat pasar besar atau papan toko sendiri."
-  },
-  "help.an.rank": {
-    "t": "Perubahan peringkat",
-    "what": "Grafik garis peringkat lagu hari demi hari. Tiap lagu memiliki warna, bentuk garis, dan titik sendiri.",
-    "when": "Gunakan untuk melihat lagu naik, turun, atau tetap dan membandingkan beberapa lagu.",
-    "click": "Pilih lagu di bawah judul. Arahkan mouse atau ketuk titik untuk melihat lagu, tanggal, dan peringkat.",
-    "care": "**Semakin tinggi di grafik semakin baik** (nomor 1 paling atas). Jika jarak peringkat sangat jauh, skala dipadatkan agar semua garis muat; jarak antargaris skala jadi tidak sama.",
-    "like": "Seperti peta pendakian gunung. Setiap lagu adalah pendaki dan puncak grafik adalah puncak gunung."
-  },
-  "help.an.rank.pick": {
-    "t": "Pilih lagu",
-    "what": "Nama lagu di bawah bagian ini merupakan sakelar. Lagu yang dicentang memiliki garis pada grafik.",
-    "when": "Pilih beberapa lagu untuk dibandingkan, seperti lagu terbaru dan terbaik.",
-    "click": "Ketuk nama lagu untuk menambah atau menghapusnya. Grafik langsung berubah. Awalnya tiga lagu berperingkat terbaik dipilih.",
-    "care": "Kamu bisa memilih **maksimal 8 lagu**. Setelah delapan, nama lain tidak dapat dipilih sampai satu dilepas. Pilihan tidak disimpan dan diatur ulang saat mengganti jenis peringkat.",
-    "like": "Seperti memilih pendaki mana yang ingin diikuti pada peta gunung."
-  },
-  "help.an.rank.gap": {
-    "t": "Garis terputus",
-    "what": "Garis yang terputus berarti lagu tersebut tidak punya peringkat pada hari itu.",
-    "when": "Baca jika garis berhenti lalu dimulai lagi.",
-    "care": "Ini normal. Lagu tidak mendapat peringkat jika tidak diputar dalam tujuh hari terakhir atau data harian tidak tiba. Satu titik tanpa garis berarti hanya satu hari mempunyai peringkat.",
-    "like": "Seperti pendaki keluar jalur sebentar lalu kembali."
-  },
-  "help.an.sort": {
-    "t": "Urutkan",
-    "what": "Memilih urutan tabel: **Paling banyak diputar**, **Waktu mendengarkan**, **Naik** (lonjakan peringkat terbesar minggu ini), atau **Terbaru** (unggahan terbaru dulu).",
-    "when": "Gunakan Naik untuk menemukan lagu yang cocok dibagikan sekarang, atau Terbaru untuk memeriksa lagu baru.",
-    "click": "Urutan tabel langsung berubah. Tidak ada yang disimpan.",
-    "care": "Lagu dengan nilai sama diurutkan menurut judul. Dalam **Naik**, lagu yang baru mendapat peringkat (NEW) berada setelah lagu dengan perubahan nyata, dan yang tidak berperingkat paling belakang.",
-    "like": "Seperti menyusun rak berdasarkan penjualan, durasi mendengarkan, tren, atau tanggal masuk."
-  },
-  "help.an.table": {
-    "t": "Sekilas lagu saya",
-    "what": "Tabel semua lagu beserta pemutaran, waktu mendengarkan, peringkat aimusiclist, perubahan tujuh hari, dan tanggal unggah.",
-    "when": "Gunakan untuk menemukan lagu terkuat dan lagu yang mulai naik.",
-    "click": "Gunakan tombol urutan di samping judul. Maksimal 200 lagu ditampilkan.",
-    "care": "Hanya lagu dengan audio yang ditampilkan. Pada ponsel kecil, kolom **Diunggah** disembunyikan agar cukup ruang.",
-    "like": "Seperti daftar lengkap harga setiap rekaman pada rak toko."
-  },
-  "help.an.own_off": {
-    "t": "Pemutaran situs saya tidak dihitung",
-    "what": "Situsmu belum bisa menghitung pemutaran sendiri. Karena itu kolom **Pemutaran** memakai angka aimusiclist tujuh hari terakhir sebagai gantinya.",
-    "when": "Pesan muncul otomatis.",
-    "click": "Tidak ada yang perlu ditekan. Jika mengaktifkan perhitungan putar (lihat pemberitahuan pada tab **Statistik**), kolom beralih ke angka situs sendiri.",
-    "care": "Dalam keadaan ini Pemutaran tidak mengikuti tombol periode. Selalu memakai tujuh hari terakhir.",
-    "like": "Toko tanpa penghitung pintu meminjam angka pasar besar untuk sementara."
-  },
-  "help.an.col.plays": {
-    "t": "Pemutaran",
-    "what": "Jumlah lagu diputar di situsmu selama periode pilihan.",
-    "when": "Gunakan untuk menemukan lagu paling sering didengarkan.",
-    "care": "Lebih besar lebih baik. Pemutaran melalui aimusiclist tidak termasuk. – berarti tidak ada angka untuk lagu ini.",
-    "like": "Seperti jumlah rekaman diputar di pemutar toko."
-  },
-  "help.an.col.time": {
-    "t": "Waktu mendengarkan",
-    "what": "Perkiraan total waktu orang mendengarkan lagu. Dihitung dengan **pemutaran × durasi lagu**.",
-    "when": "Gunakan untuk membandingkan lagu pendek dan panjang dengan lebih adil.",
-    "care": "Ini hanya **perkiraan**. Situs tidak tahu jika pendengar berhenti di tengah lagu sehingga waktu sebenarnya bisa lebih pendek. Lagu tanpa durasi tersimpan menunjukkan –.",
-    "like": "Seperti memperkirakan lama pemutar bekerja: jumlah putar dikali durasi satu rekaman."
-  },
-  "help.an.col.rank": {
-    "t": "Peringkat aimusiclist",
-    "what": "Posisi terakhir lagu di antara semua lagu aimusiclist.",
-    "when": "Gunakan untuk melihat lagu mana yang paling baik di pasar besar.",
-    "care": "Angka lebih kecil lebih baik. Berubah sekali seminggu (Jumat). – berarti belum ada peringkat, normal bagi lagu yang tak diputar minggu ini.",
-    "like": "Seperti nomor rekamanmu pada daftar lengkap pasar besar."
-  },
-  "help.an.col.rise": {
-    "t": "Perubahan 7 hari",
-    "what": "Jumlah posisi peringkat lagu bergerak dibanding tujuh hari lalu.",
-    "when": "Gunakan untuk menemukan lagu yang mulai naik.",
-    "click": "Tidak ada yang perlu ditekan. ▲ berarti naik sekian posisi, ▼ berarti turun, – tetap. **NEW** berarti belum berperingkat tujuh hari lalu.",
-    "care": "▲ adalah hasil baik. Memakai jenis peringkat pilihan di **Perubahan peringkat** (aimusiclist atau situs saya). Jika data satu hari hilang, digunakan hari terdekat dari tiga hari sebelumnya.",
-    "like": "Seperti melihat berapa anak tangga gunung yang dinaiki pendaki minggu ini."
-  },
-  "help.an.col.uploaded": {
-    "t": "Diunggah",
-    "what": "Tanggal lagu diunggah ke situsmu.",
-    "when": "Gunakan untuk membandingkan lagu baru dan lagu lama.",
-    "care": "Pada layar ponsel kecil, kolom ini tersembunyi. Putar ponsel mendatar atau gunakan komputer untuk melihatnya.",
-    "like": "Seperti tanggal yang dicap pada kotak rekaman ketika tiba di toko."
-  },
-  "help.an.mine": {
-    "t": "Lagu saya yang naik",
-    "what": "Maksimal lima lagumu yang peringkatnya paling banyak naik minggu ini, dengan grafik kecil 14 hari terakhir.",
-    "when": "Gunakan untuk memilih lagu yang sebaiknya dibagikan sekarang. Lagu yang sudah naik bisa berkembang lebih cepat dengan sedikit dorongan.",
-    "click": "Tidak ada yang perlu ditekan. Setiap kartu menunjukkan kenaikan posisi dan peringkat dari tujuh hari lalu sampai sekarang.",
-    "care": "Selalu memakai **7 hari terakhir**. Mengikuti jenis peringkat pilihanmu pada **Perubahan peringkat**, seperti ditulis di akhir baris kecil bawah judul. Hanya lagu yang benar-benar naik yang ditampilkan.",
-    "like": "Seperti sudut \"sedang populer minggu ini\" di tokomu."
-  },
-  "help.an.aml.genre": {
-    "t": "Genre",
-    "what": "Memilih genre untuk melihat hanya lagu yang naik dalam genre tersebut. **Semua genre** menunjukkan seluruh daftar.",
-    "when": "Pilih genremu untuk melihat lagu yang menjadi pesaing.",
-    "click": "Daftar langsung berubah. Tidak ada yang disimpan.",
-    "care": "Hanya genre yang memiliki lagu naik hari ini yang muncul.",
-    "like": "Seperti berjalan di lorong R&B saja di pasar besar."
-  },
-  "help.an.aml": {
-    "t": "Sedang naik di aimusiclist",
-    "what": "Lagu semua orang di aimusiclist yang saat ini cepat naik peringkat. Lagumu sendiri ditandai **Lagu saya**.",
-    "when": "Gunakan untuk mengetahui gaya musik yang sedang populer dan menemukan artis untuk dipelajari.",
-    "click": "Tekan judul untuk membuka halaman lagu di aimusiclist pada tab baru dan mendengarkannya. Lagu tidak diputar pada halaman ini.",
-    "care": "Daftar datang sekali sehari bersama data aimusiclist. ▲ menunjukkan jumlah posisi naik, **NEW** berarti baru masuk. Angka pendengar menunjukkan jumlah orang yang mendengarkan.",
-    "like": "Seperti berjalan di pasar besar untuk melihat kios mana yang antreannya panjang hari ini."
-  },
-  "help.an.s1": {
-    "t": "Awal perkembangan lagu baru",
-    "what": "Grafik jumlah pemutaran di situsmu yang terkumpul selama tujuh hari pertama setelah setiap lagu diunggah. Menampilkan hingga enam lagu terbaru.",
-    "when": "Gunakan untuk membandingkan awal lagu baru dengan lagu sebelumnya. Apakah awal lagu ini lebih kuat?",
-    "click": "Arahkan mouse atau ketuk titik untuk melihat lagu, hari, dan total putar. Daftar di bawah grafik menunjukkan garis untuk tiap lagu.",
-    "care": "Hanya lagu yang diunggah **setelah pencatatan dimulai** yang muncul. Jika situs belum bisa menghitung pemutaran sendiri, kotak ini kosong.",
-    "like": "Seperti perlombaan saat setiap rekaman baru mulai dari nol dan kamu melihat siapa yang melaju paling jauh dalam minggu pertama."
-  },
-  "help.an.s2": {
-    "t": "Jarak ke Top 100",
-    "what": "Untuk hingga lima lagumu, bagian ini memperkirakan seberapa jauh lagu dari tangga Top 100 aimusiclist.",
-    "when": "Gunakan untuk membuat target, misalnya \"sekitar 20 pendengar lagi minggu ini\".",
-    "click": "Tidak ada yang perlu ditekan. Setiap baris menunjukkan apakah lagu sudah masuk Top 100, kira-kira berapa pendengar lagi yang diperlukan, atau apakah sudah dekat.",
-    "care": "Ini hanya **perkiraan**, bukan janji. Tangga lagu sesungguhnya mempertimbangkan hal lain, jadi lagu yang dekat belum tentu masuk. Jika Top 100 belum penuh, lagu yang memenuhi ketentuan bisa masuk.",
-    "like": "Seperti papan di jalur mendaki: \"sekitar 200 langkah lagi ke puncak\"."
-  },
-  "help.an.s2.note": {
-    "t": "Mengapa hanya perkiraan",
-    "what": "aimusiclist tidak memberi tahu situsmu jumlah pendengar yang tepat. Jadi bagian ini memperkirakan dari **pemutaran valid** aimusiclist selama tujuh hari terakhir.",
-    "when": "Baca jika angka di kotak ini terasa aneh.",
-    "care": "aimusiclist menghitung **satu pemutaran per orang per hari**. Jadi jumlah pendengar berbeda yang sebenarnya bisa lebih kecil dari jumlah putar. Anggap hasil ini petunjuk kasar saja.",
-    "like": "Seperti memperkirakan jumlah pengunjung dari jejak kaki. Ada orang yang lewat dua kali."
-  },
-  "help.an.s3": {
-    "t": "Suka dan tambahan daftar putar",
-    "what": "Jumlah suka dan tambahan daftar putar yang diterima lagu-lagumu di aimusiclist hari demi hari, dan lagu mana yang terbanyak.",
-    "when": "Gunakan untuk menemukan lagu yang benar-benar disukai, bukan sekadar sekali didengar.",
-    "click": "Arahkan mouse atau ketuk batang untuk melihat tanggal dan angka.",
-    "care": "Angka lebih besar lebih baik. Menampilkan paling lama **90 hari terakhir**, meskipun kamu memilih **Semua**. Angka datang sekali sehari dari aimusiclist.",
-    "like": "Seperti menghitung hati dan stiker \"bawa pulang\" pada kiosmu di pasar besar."
-  },
-  "help.an.s3.likes": {
-    "t": "Suka di aimusiclist",
-    "what": "Setiap batang mewakili satu hari dan menunjukkan jumlah suka untuk semua lagumu di aimusiclist pada hari itu.",
-    "when": "Gunakan untuk melihat apakah suka bertambah setelah merilis atau membagikan lagu.",
-    "care": "Lebih besar lebih baik. Ini hanya suka di aimusiclist. Suka di situsmu sendiri ada di tab **Statistik**.",
-    "like": "Seperti hitungan hati harian pada papan kios."
-  },
-  "help.an.s3.adds": {
-    "t": "Ditambahkan ke daftar putar",
-    "what": "Setiap batang mewakili satu hari dan menunjukkan berapa kali orang menambahkan lagumu ke daftar putar aimusiclist hari itu.",
-    "when": "Gunakan untuk mengetahui apakah orang ingin menyimpan dan mendengarkan kembali lagu-lagumu.",
-    "care": "Lebih besar lebih baik. Penambahan ke daftar putar merupakan salah satu tanda terkuat bahwa orang menyukai lagu.",
-    "like": "Seperti menghitung tamu yang membeli rekaman untuk dibawa pulang setiap hari."
-  },
-  "help.an.s3.top": {
-    "t": "Paling banyak disukai dan ditambahkan",
-    "what": "Hingga lima lagumu yang memperoleh suka (♥) dan tambahan daftar putar (+) terbanyak di aimusiclist selama tujuh hari terakhir.",
-    "when": "Gunakan untuk memilih lagu untuk unggahan berikutnya atau menaruhnya di urutan awal album.",
-    "care": "Selalu memakai **7 hari terakhir**. Lagu diurutkan berdasarkan jumlah suka dan tambahan daftar putar yang digabung.",
-    "like": "Seperti rak \"favorit penggemar\" di tokomu."
-  },
-  "help.an.s4": {
-    "t": "Posisi saya dalam genre",
-    "what": "Untuk hingga enam lagu, bagian ini menunjukkan peringkat di tangga aimusiclist sesuai genre masing-masing dan persentase teratas di antara lagu.",
-    "when": "Gunakan untuk melihat seberapa kuat lagumu dibandingkan lagu dengan gaya yang sama.",
-    "click": "Tidak ada yang perlu ditekan. **di Top 20** ditambahkan jika lagu masuk 20 besar dalam genrenya.",
-    "care": "Peringkat dan persentase lebih kecil lebih baik (1% teratas sangat bagus). Jika ukuran genre tidak diketahui, persentase dihitung di antara semua lagu aimusiclist. Lagu tanpa peringkat genre akan diberi keterangan.",
-    "like": "Seperti mengetahui posisimu di rak R&B pasar besar, bukan keseluruhan pasar."
-  },
   "help.site.seo": {
     "t": "Tampilkan situs di hasil pencarian (Google)",
     "what": "Pengaturan untuk mesin pencari seperti Google. Setiap lagu dan album di situsmu punya halaman sendiri yang bisa ditemukan lewat pencarian.",
@@ -2706,4 +2047,17 @@ AMLHelp.add('id', {
     "click": "Sebentar lagi tanda centang akan muncul. Lalu kembali ke Search Console dan tekan [[Verify]].",
     "care": "Jika muncul pesan merah, salin lagi teks [[HTML tag]] dan tempel seluruhnya."
   },
+  "help.site.games": {
+    "t": "Game",
+    "what": "Pengaturan tombol 🎮 di pemutar besar. Pendengar bisa main game singkat sambil mendengarkan lagumu.",
+    "when": "Ke sini untuk menampilkan atau menyembunyikan tombol game."
+  },
+  "help.site.games_switch": {
+    "t": "Tampilkan tombol 🎮 game",
+    "what": "Menampilkan atau menyembunyikan tombol 🎮 di atas gambar lagu di pemutar besar (dan di bilah pemutar pada layar lebar). Awalnya menyala.",
+    "when": "Biarkan menyala agar orang lebih lama mendengarkan musikmu. Matikan kalau tidak ingin ada game di situsmu.",
+    "click": "Tersimpan saat diklik. Halaman langsung berubah.",
+    "care": "Game datang dari server game AIMusicList yang terpisah, bukan akun Cloudflare-mu — tidak ada tambahan permintaan atau ruang. Semua lagu mendapat game acak yang sama, jadi tidak ada lagu yang diuntungkan di tangga lagu.",
+    "like": "Seperti mesin game kecil di sudut toko kaset: musik tetap terdengar saat bermain."
+  }
 });

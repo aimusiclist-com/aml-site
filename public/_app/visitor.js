@@ -89,6 +89,13 @@
     var key = m.sub || m.main;
     return D.tracks.filter(function (tr) { return tr.genres.indexOf(key) >= 0; });
   }
+  // (SINGLE-MENU 3.79.0, 형 12-18) 싱글 = 공개곡 중 어느 앨범에도 들어 있지 않은 곡. 따로 저장하지 않고 그때그때 센다
+  //   (D.tracks = 방문자에게 보이는 공개곡, D.albums = 보이는 앨범). 최근에 올린 곡부터(D.tracks 가 이미 최신순).
+  function singleTracks() {
+    var inAlb = {};
+    D.albums.forEach(function (a) { a.track_ids.forEach(function (i) { inAlb[i] = 1; }); });
+    return D.tracks.filter(function (tr) { return !inAlb[tr.id]; });
+  }
   function shuffled(a) {
     a = a.slice();
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
@@ -101,7 +108,7 @@
   var PATHS = { song: '/song/', album: '/album/', m: '/m/' };
   function link(view, id, top) {
     var q = top ? '?sort=top' : '';
-    if (view === 'gb' || view === 'links') return (REAL ? '/' : '') + '#/' + view + (id ? '/' + encodeURIComponent(id) : '');
+    if (view === 'gb' || view === 'links' || view === 'search' || view === 'games' || view === 'singles') return (REAL ? '/' : '') + '#/' + view + (id ? '/' + encodeURIComponent(id) : '');
     if (!REAL) {   // 옛 해시 주소 그대로 (#/top · #/tracks/top · #/m/{메뉴}/top)
       if (!view) return top ? '#/top' : '#/';
       return '#/' + view + (id ? '/' + encodeURIComponent(id) : '') + (top && (view === 'tracks' || view === 'm') ? '/top' : '');
@@ -113,6 +120,7 @@
   }
   function fromHash(h) {
     var p = h.replace(/^#\/?/, '').split('/'), view = p[0] || '', id = decodeURIComponent(p[1] || ''), top = false;
+    if (view === 'search') { try { id = decodeURIComponent(h.replace(/^#\/?search\/?/, '')); } catch (e) { id = ''; } }   // (SEARCH-1) 검색어에 / 가 있어도
     if (view === 'top') { view = ''; top = true; } else if (view === 'tracks') top = p[1] === 'top'; else if (view === 'm') top = p[2] === 'top';
     if (view === 'tracks') id = '';
     return { view: view, id: id, top: top };
@@ -130,7 +138,7 @@
   (function upgrade() {
     if (!REAL || !/^#\/./.test(location.hash)) return;
     var h = fromHash(location.hash);
-    if (h.view === 'gb' || h.view === 'links' || ['', 'tracks', 'albums', 'album', 'm', 'song'].indexOf(h.view) < 0) return;
+    if (h.view === 'gb' || h.view === 'links' || h.view === 'search' || h.view === 'games' || h.view === 'singles' || ['', 'tracks', 'albums', 'album', 'm', 'song'].indexOf(h.view) < 0) return;
     try { history.replaceState(history.state, '', link(h.view, h.id, h.top)); } catch (e) { /* 그대로 해시 */ }
   })();
   function go(href) {
@@ -157,14 +165,21 @@
   // 그린 목록을 기억해 두었다가, 누르면 그 목록을 재생 대기열로 쓴다.
   var lists = [];
   var GB_ON = D.site.guestbook !== false;
+  var GB_MEM = D.site.gb_mode === 'members';   // (GB-MODE 3.66.0) 회원만 쓰기 — 웹은 읽기만 (회원증은 피씨판에만)
   var eager = 0; // 화면 위쪽 이미지 6장만 바로 받고 나머지는 lazy
-  function imgOf(tr) {
+  // (11-18) ○○.aimusiclist.com 처럼 중계 주소로 볼 때는 그림을 원래 주소에서 바로 받는다(중계 요청 0). 중계가 <html data-aml-o="원래 주소"> 를 붙인다
+  var MB = (function () { var o = document.documentElement.getAttribute('data-aml-o') || ''; return /^https:\/\/[^\s"'<>]+$/.test(o) ? o.replace(/\/+$/, '') : ''; })();
+  function mu(p) { return p && p.charAt(0) === '/' ? MB + p : p; }
+  function rawImg(tr) {
     var s = tr && tr.img;
     return typeof s === 'string' && (/^\/i\/[a-z0-9_-]+\?v=[0-9a-f]{8}$/.test(s) || /^https:\/\/[^\s"'<>]+\.webp$/.test(s) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/[^\s"'<>]+\.webp$/.test(s)) ? s : '';
   }
+  function imgOf(tr) { return mu(rawImg(tr)); }
+  // (IMG-HOME 3.75.0) 앨범 표지 = 서버가 준 /c/{id}?v= 주소(1년 캐시). 모양이 다르면 예전처럼 /c/{id}
+  function coverOf(a) { var c = a && a.cover; return mu(typeof c === 'string' && /^\/c\/[a-z0-9_-]+\?v=[0-9a-f]{8}$/.test(c) ? c : '/c/' + encodeURIComponent(a.id)); }
   // 3-16 큰 재생 화면용 큰 그림 (있는 곡만, 화면을 열었을 때만 받는다 — 목록·작은 재생 바는 그대로 작은 그림)
   function bigOf(tr) {
-    return tr && /^[0-9a-f]{8}$/.test(tr.il || '') && imgOf(tr).indexOf('/i/') === 0 ? '/i/' + encodeURIComponent(tr.id) + '?s=l&v=' + tr.il : imgOf(tr);
+    return tr && /^[0-9a-f]{8}$/.test(tr.il || '') && rawImg(tr).indexOf('/i/') === 0 ? mu('/i/' + encodeURIComponent(tr.id) + '?s=l&v=' + tr.il) : imgOf(tr);
   }
   function fullArt() {
     var el = $('.aml-fp-art img', $full), tr = pos >= 0 ? trackById[queue[pos]] : null, s = bigOf(tr);
@@ -239,6 +254,17 @@
   // 이 기기에서 누른 곡 = localStorage aml_likes {id: 누른 날(UTC)}. 막혀 있으면 이 화면에서만 기억한다(화면은 정상).
   // 서버에는 누를 때만 POST /api/like {id, on} 1번(0.7초 안에 여러 번 누르면 마지막 것만). 숫자는 하루 1번 집계라 화면에서만 +1.
   var LIKE_ON = !!(D.site && D.site.likes === true);
+  var LKA = D.lka && /^https:\/\/[^\s"'<>]+\/api\/v1\/likes$/.test(D.lka.u || '') && /^s_[a-z0-9]{4,20}$/.test(D.lka.s || '') ? D.lka : null;
+  var amlLk = {};   // (11-18) aimusiclist 가 돌려준 지금 하트 수 (누른 곡만)
+  function devId() {   // aimusiclist 비회원 좋아요 = 기기 1개당 곡 1번
+    var k = 'aml_dev', v = '';
+    try { v = localStorage.getItem(k) || ''; } catch (e) { /* */ }
+    if (!/^[A-Za-z0-9-]{8,40}$/.test(v)) {
+      v = 'p' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+      try { localStorage.setItem(k, v); } catch (e) { /* */ }
+    }
+    return v;
+  }
   var LK_KEY = 'aml_likes', liked = {}, likeT = {}, likeSent = {};
   var ID_OK = /^[a-z0-9_-]{1,64}$/, DAY_OK = /^\d{4}-\d{2}-\d{2}$/;
   try {
@@ -247,6 +273,7 @@
   } catch (e) { /* 저장소 없음 */ }
   function utcDay() { return new Date().toISOString().slice(0, 10); }
   function likeCount(tr) {
+    if (tr && typeof amlLk[tr.id] === 'number') return amlLk[tr.id];
     var n = tr.lk >= 1 ? tr.lk | 0 : 0;
     // 누른 날이 집계(D.lkd 전날까지)에 아직 안 들어갔으면 +1 (같은 날 누르고 취소하면 서버도 0)
     if (liked[tr.id] && !(DAY_OK.test(D.lkd || '') && liked[tr.id] < D.lkd)) n++;
@@ -284,10 +311,23 @@
       var on = !!liked[id];
       if (likeSent[id] === on) return;   // 눌렀다 바로 되돌린 것 — 보낼 것 없음
       likeSent[id] = on;
-      try {
-        fetch('/api/like', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, on: on }) })
-          .catch(function () { delete likeSent[id]; });
-      } catch (e) { /* 표시는 그대로 */ }
+      var tr = trackById[id];
+      // (11-18) aimusiclist 공개곡이면 aimusiclist 좋아요로 바로 (aimusiclist 순위·하트 수와 같은 것). 로그인 쿠키는 보내지 않는다(기기 1개 = 1번)
+      if (LKA && tr && tr.add) {
+        try {
+          fetch(LKA.u, { method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ site: LKA.s, key: id, device_id: devId(), liked: on }) })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) { if (j && j.ok && typeof j.likes === 'number') { amlLk[id] = j.likes; paintLike(id); } })
+            .catch(function () { delete likeSent[id]; });
+        } catch (e) { /* 표시는 그대로 */ }
+      }
+      if (D.lkl !== false && (D.lkl || !LKA)) {
+        try {
+          fetch('/api/like', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, on: on }) })
+            .catch(function () { delete likeSent[id]; });
+        } catch (e) { /* 표시는 그대로 */ }
+      }
     }, 700);
   }
   // 처음 상태: 이 기기에서 누른 곡은 서버도 on 으로 알고 있다고 본다(같은 것을 다시 보내지 않게)
@@ -385,7 +425,7 @@
       // 오른쪽 둥근 버튼: 가사(있을 때) · 방명록(켰을 때) · + aimusiclist(3-25, 이 곡이 공개일 때) · ♥(3-18, 켰을 때) · ⋯(다음에 재생 등). 휴대폰은 ♥ · ⋯ 만.
       var n = 1, m = 1, x = 0, tools = '';
       if (tr.ly) { n++; tools += '<button type="button" class="aml-tool aml-lyrics-btn" data-lyrics="' + esc(tr.id) + '" aria-label="' + esc(t('lyrics.open', { title: tr.title })) + '" title="SRT">' + ic('lyrics') + '</button>'; }
-      if (GB_ON) { n++; tools += '<button type="button" class="aml-tool aml-gb-btn" data-gb="' + esc(tr.id) + '" aria-label="' + esc(t('gb.about_song', { title: tr.title })) + '">' + ic('chat') + '</button>'; }
+      if (GB_ON && !GB_MEM) { n++; tools += '<button type="button" class="aml-tool aml-gb-btn" data-gb="' + esc(tr.id) + '" aria-label="' + esc(t('gb.about_song', { title: tr.title })) + '">' + ic('chat') + '</button>'; }
       if (ADD_ON && tr.add) { n++; tools += addBtn(tr); }
       if (LIKE_ON) { n++; m++; x = 14; tools += likeBtn(tr); }   // ♥ 칸은 50px (36 + 14)
       tools += '<button type="button" class="aml-tool aml-more-btn" data-more="' + esc(tr.id) + '" aria-haspopup="menu" aria-label="' + esc(t('track.more', { title: tr.title })) + '">' + ic('more') + '</button>';
@@ -393,7 +433,7 @@
       return '<li class="aml-track has-tools' + (plays ? ' has-plays' : '') + '" style="--aml-tools-n:' + n + ';--aml-tools-m:' + m + (x ? ';--aml-tools-x:' + x + 'px' : '') + '" data-id="' + esc(tr.id) + '" data-i="' + i + '">' +
         '<button type="button" class="aml-play" aria-label="' + esc(t('track.play', { title: tr.title })) + '">' + thumb(tr) + '</button>' +
         '<span class="aml-track-main">' +
-          '<span class="aml-track-title">' + esc(tr.title) + '</span>' +
+          '<a class="aml-track-title" href="' + esc(link('song', tr.id)) + '">' + esc(tr.title) + '</a>' +   // (SONG-LINK 3.73.0) 제목 = 곡 화면(큰 그림·가사), 줄의 다른 곳 = 재생
           '<span class="aml-track-artist">' + esc(tr.artist) + '</span>' +
           '<span class="aml-track-tools">' + tools + '</span>' +
         '</span>' +
@@ -415,7 +455,7 @@
     return '<div class="aml-albums">' + albums.map(function (a) {
       return '<a class="aml-album" href="' + esc(link('album', a.id)) + '">' +
         (a.has_cover
-          ? '<img class="aml-album-cover" loading="lazy" decoding="async" alt="" width="200" height="200" src="/c/' + encodeURIComponent(a.id) + '">'
+          ? '<img class="aml-album-cover" loading="lazy" decoding="async" alt="" width="200" height="200" src="' + esc(coverOf(a)) + '">'
           : '<span class="aml-album-cover is-empty"></span>') +
         '<span class="aml-album-title">' + esc(a.title) + '</span>' +
         '<span class="aml-album-artist">' + esc(a.artist) + '</span>' +
@@ -451,7 +491,7 @@
     var al = albumOfTrack(tr.id), big = bigOf(tr), more = songMore(tr);
     var genres = aiBadge(tr) + tr.genres.map(function (k, gi) { return '<span class="aml-genre' + (gi === 0 ? ' is-main' : '') + '">' + esc(AML.genreName(k)) + '</span>'; }).join('');
     var tools = '';
-    if (GB_ON) tools += '<button type="button" class="aml-tool aml-gb-btn" data-gb="' + esc(tr.id) + '" aria-label="' + esc(t('gb.about_song', { title: tr.title })) + '">' + ic('chat') + '</button>';
+    if (GB_ON && !GB_MEM) tools += '<button type="button" class="aml-tool aml-gb-btn" data-gb="' + esc(tr.id) + '" aria-label="' + esc(t('gb.about_song', { title: tr.title })) + '">' + ic('chat') + '</button>';
     if (ADD_ON && tr.add) tools += addBtn(tr);
     if (LIKE_ON) tools += likeBtn(tr);
     var ly = '';
@@ -551,14 +591,99 @@
   //       누르면 주소만 바꾸고(replaceState — 뒤로 가기 기록이 늘지 않는다) 그 자리에서 다시 그린다(처음 10곡부터).
   function sortBar(top, view, id) {
     var base = link(view, id, false), pop = link(view, id, true);
+    if (view === '' || view === 'tracks') { var cs0 = chipSel(); base = withChip(base, cs0); pop = withChip(pop, cs0); }   // (GENRE-CHIP) 정렬을 바꿔도 고른 칩 그대로
     var b = function (href, on, key) {
       return '<button type="button" class="aml-sort-btn' + (on ? ' is-on' : '') + '" data-sort="' + esc(href) + '" aria-pressed="' + on + '">' + esc(t(key)) + '</button>';
     };
     return '<span class="aml-sort" role="group" aria-label="' + esc(t('sort.label')) + '">' + b(base, !top, 'sort.latest') + b(pop, top, 'sort.popular') + '</span>';
   }
   // 곡 목록 칸 하나: 제목 옆 정렬 버튼(곡이 있을 때) + 목록. top 이면 누적 재생 순.
-  function listSection(title, tracks, cls, top, view, id, more) {
-    return section(title, trackList(top ? byPop(tracks) : tracks), cls + (top ? ' aml-view-top' : ''), (tracks.length ? sortBar(top, view, id) : '') + (more || ''));
+  function listSection(title, tracks, cls, top, view, id, more, pre) {
+    return section(title, (pre || '') + trackList(top ? byPop(tracks) : tracks), cls + (top ? ' aml-view-top' : ''), (tracks.length ? sortBar(top, view, id) : '') + (more || ''));
+  }
+
+  // ── (GENRE-CHIP 3.74.0, 형 12-15) 「전체 곡」 위 장르 칩 ───────────────────────────────────────
+  //   D.gchips = [{g, n, subs?}] (서버가 페이지를 만들 때 센 것, 장르 2개 이상일 때만). 주소 ?g={큰 장르}&s={세부 장르}.
+  //   칩은 <a href> (서버도 같은 링크를 미리 그림 → 스크립트 없이도 됨). 누르면 페이지를 다시 받지 않고 목록만 거른다(음악 계속, 뒤로 가기 됨).
+  //   D.tracks 는 공개 곡 전부라 거른 뒤 10곡씩 이어 보기 → 빠지는 곡 없음. 홈·/songs 만(메뉴·곡·게임 화면은 칩 없음).
+  var CHIPS = Array.isArray(D.gchips) && D.gchips.length >= 2 ? D.gchips.filter(function (c) { return c && /^[a-z0-9_-]{1,64}$/.test(c.g || ''); }) : [];
+  var chipHash = { g: '', s: '' };   // 미리보기 창(해시 주소)은 주소 대신 여기
+  function chipOf(g) { for (var i = 0; i < CHIPS.length; i++) if (CHIPS[i].g === g) return CHIPS[i]; return null; }
+  function chipSel() {
+    var g = '', s = '', m;
+    if (!CHIPS.length) return { g: '', s: '' };
+    if (REAL && !/^#\/./.test(location.hash)) {
+      m = /(?:^|&)g=([a-z0-9_-]{1,64})(?:&|$)/.exec(location.search.slice(1)); g = m ? m[1] : '';
+      m = /(?:^|&)s=([a-z0-9_-]{1,64})(?:&|$)/.exec(location.search.slice(1)); s = m ? m[1] : '';
+    } else { g = chipHash.g; s = chipHash.s; }
+    var c = chipOf(g);
+    if (!c) return { g: '', s: '' };
+    var ok = false;
+    if (s && c.subs) for (var i = 0; i < c.subs.length; i++) if (c.subs[i].s === s) ok = true;
+    return { g: g, s: ok ? s : '' };
+  }
+  function chipGenres(tr) {   // 곡의 큰 장르들 (세부 장르는 그 큰 장르로)
+    var out = [];
+    (tr.genres || []).forEach(function (k) { var mk = chipMain(k); if (out.indexOf(mk) < 0) out.push(mk); });
+    return out;
+  }
+  var CHIP_MAIN = null;
+  function chipMain(k) {
+    if (!CHIP_MAIN) {   // 세부 장르 → 큰 장르 (서버가 센 그대로 D.gmap — 없으면 칩 목록에서)
+      CHIP_MAIN = {};
+      CHIPS.forEach(function (c) { (c.subs || []).forEach(function (x) { CHIP_MAIN[x.s] = c.g; }); });
+      if (D.gmap && typeof D.gmap === 'object') Object.keys(D.gmap).forEach(function (k) { if (typeof D.gmap[k] === 'string') CHIP_MAIN[k] = D.gmap[k]; });
+    }
+    return Object.prototype.hasOwnProperty.call(CHIP_MAIN, k) ? CHIP_MAIN[k] : k;
+  }
+  function chipFilter(tracks, cs) {
+    if (!cs.g) return tracks;
+    return tracks.filter(function (tr) { return cs.s ? (tr.genres || []).indexOf(cs.s) >= 0 : chipGenres(tr).indexOf(cs.g) >= 0; });
+  }
+  function chipQuery(cs) { return cs.g ? 'g=' + cs.g + (cs.s ? '&s=' + cs.s : '') : ''; }
+  function withChip(href, cs) {   // 진짜 주소에 고른 칩을 붙임 (정렬 버튼·「모두 보기」)
+    var q = chipQuery(cs);
+    if (!q || !REAL || href.indexOf('#') >= 0) return href;
+    return href + (href.indexOf('?') >= 0 ? '&' : '?') + q;
+  }
+  function chipHref(view, top, g, s) {
+    if (!REAL) return '#';
+    return withChip(link(view, '', top), { g: g, s: s });
+  }
+  function chipsHtml(view, top, cs) {
+    if (!CHIPS.length) return '';
+    var nf = null; try { nf = new Intl.NumberFormat(AML.lang || 'en'); } catch (e) { nf = null; }
+    var n = function (x) { return '<span class="aml-gchip-n">' + esc(nf ? nf.format(x) : String(x)) + '</span>'; };
+    var a = function (g, s, on, label, cnt) {
+      return '<a class="aml-gchip' + (on ? ' is-on' : '') + '" href="' + esc(chipHref(view, top, g, s)) + '" data-g="' + esc(g) + '"' + (s !== null ? ' data-s="' + esc(s) + '"' : '') +
+        (on ? ' aria-current="true"' : '') + '>#' + esc(label) + (cnt === null ? '' : n(cnt)) + '</a>';
+    };
+    var h = '<nav class="aml-gchips" aria-label="' + esc(t('chips.label')) + '"><div class="aml-gchips-row">' + a('', null, !cs.g, t('chips.all'), D.tracks.length);
+    CHIPS.forEach(function (c) { h += a(c.g, null, cs.g === c.g, AML.genreName(c.g), c.n); });
+    h += '</div>';
+    var c = chipOf(cs.g);
+    if (c && c.subs && c.subs.length >= 2) {
+      h += '<div class="aml-gchips-row aml-gchips-sub">' + a(c.g, '', !cs.s, t('chips.sub_all', { genre: AML.genreName(c.g) }), null);
+      c.subs.forEach(function (x) { h += a(c.g, x.s, cs.s === x.s, AML.genreName(x.s), x.n); });
+      h += '</div>';
+    }
+    return h + '</nav>';
+  }
+  function chipSection(title, cls, top, view, moreFn) {
+    var cs = chipSel(), list = chipFilter(D.tracks, cs);
+    return listSection(title, list, cls + (cs.g ? ' is-chip' : ''), top, view, '', moreFn ? moreFn(list, cs) : '', chipsHtml(view, top, cs));
+  }
+  function pickChip(a) {
+    var g = a.getAttribute('data-g') || '', s = a.getAttribute('data-s') || '', y = window.scrollY;
+    if (REAL) {
+      var href = a.getAttribute('href');
+      if (href === location.pathname + location.search) return;
+      try { history.pushState(null, '', href); } catch (e) { location.href = href; return; }   // 뒤로 가기로 앞 칩
+    } else { chipHash = { g: g, s: s }; }
+    render(true);
+    window.scrollTo(0, y);
+    var on = $content.querySelector('.aml-gchip[data-g="' + g + '"]' + (s || a.hasAttribute('data-s') ? '[data-s="' + s + '"]' : ':not([data-s])'));
+    if (on) { try { on.focus({ preventScroll: true }); } catch (e) { on.focus(); } }
   }
   function resort(href) {
     var y = window.scrollY;
@@ -574,9 +699,29 @@
     try { on.focus({ preventScroll: true }); } catch (e) { on.focus(); }
   }
 
+  // ── (E-3, 총괄 12-15) 첫 화면에 없는 화면의 꾸밈 /_app/views.css — 첫 화면 base.css 를 가볍게(20KB 안쪽).
+  //   base.css <link> 바로 뒤에 넣는다(스킨 <style> 보다 앞 → 스킨 규칙이 그대로 이김). 첫 화면을 그린 뒤 한가할 때 받고,
+  //   곡·방명록·SNS 모음·검색 화면·큰 재생 화면·창·⋯ 메뉴를 열 때 아직이면 그때 받는다(한 번만, 브라우저가 기억).
+  var VIEWS_ON = { song: 1, gb: 1, links: 1, search: 1 }, VCSS = null;
+  function idle(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 2500 }); else setTimeout(f, 1200); }
+  function viewsCss(cb) {
+    if (VCSS) { if (cb) { if (VCSS.ok) cb(); else VCSS.q.push(cb); } return; }
+    var pre = document.querySelector('link[href*="/_app/views.css"]');   // 곡 화면은 서버가 이미 걸어 둠(seo.js)
+    if (pre) { VCSS = { ok: true, q: [] }; if (cb) cb(); return; }
+    VCSS = { ok: false, q: cb ? [cb] : [] };
+    var base = document.querySelector('link[href*="/_app/base.css"]'), l = document.createElement('link');
+    var v = base && /[?&]v=([^&#]+)/.exec(base.getAttribute('href') || '');
+    l.rel = 'stylesheet'; l.href = '/_app/views.css' + (v ? '?v=' + v[1] : '');
+    var done = function () { if (VCSS.ok) return; VCSS.ok = true; VCSS.q.splice(0).forEach(function (f) { try { f(); } catch (e) { /* 그리기 오류는 따로 */ } }); };
+    l.onload = done; l.onerror = done; setTimeout(done, 1500);   // 못 받아도 1.5초 뒤엔 그냥 그림
+    if (base && base.parentNode) base.parentNode.insertBefore(l, base.nextSibling); else document.head.appendChild(l);
+  }
+
   // ── 화면(라우트) ────────────────────────────────────────────────────────────
   function render(keep) {
     var at = here(), view = at.view, id = at.id, top = at.top;   // 3-27: 진짜 주소(또는 해시)
+    if (VIEWS_ON[view]) viewsCss();   // (E-3) 아직 안 받았으면 지금
+    roomLeave();   // (GAME-WEB) 게임 화면을 떠나면 그 칸의 게임을 닫는다(칸이 지워지기 전에)
     lists = []; pages = []; eager = 0;
     var html = '', title = D.site.name, sub = '';   // sub = 곡·앨범 화면의 아티스트 (탭 제목 "제목 — 아티스트 | 사이트")
 
@@ -586,7 +731,11 @@
       else html = empty(t('menu.not_found'));
     } else if (view === 'tracks') {
       title = t('home.tracks');
-      html = listSection(title, D.tracks, 'aml-view-tracks', top, 'tracks', '');
+      html = chipSection(title, 'aml-view-tracks', top, 'tracks');   // (GENRE-CHIP) 장르 칩 + 거른 목록
+    } else if (view === 'singles') {
+      title = t('nav.singles');
+      var sl = singleTracks();
+      html = section(title, sl.length ? trackList(sl) : empty(t('singles.empty')), 'aml-view-singles');
     } else if (view === 'albums') {
       title = t('nav.albums');
       html = section(title, albumCards(D.albums), 'aml-view-albums');
@@ -600,7 +749,7 @@
         title = a.title; sub = a.artist;
         var tracks = a.track_ids.map(function (i) { return trackById[i]; }).filter(Boolean);
         html = '<section class="aml-section aml-view-album"><div class="aml-album-head">' +
-          (a.has_cover ? '<img class="aml-album-cover" alt="" width="200" height="200" src="/c/' + encodeURIComponent(a.id) + '">' : '<span class="aml-album-cover is-empty"></span>') +
+          (a.has_cover ? '<img class="aml-album-cover" alt="" width="200" height="200" src="' + esc(coverOf(a)) + '">' : '<span class="aml-album-cover is-empty"></span>') +
           '<div class="aml-album-info"><h2 class="aml-section-title">' + esc(a.title) + '</h2>' +
           (a.desc ? '<p class="aml-album-desc">' + esc(a.desc) + '</p>' : '') +   // 3-24 앨범 소개글 (글자만, 줄바꿈은 CSS pre-line)
           '<p class="aml-album-artist">' + esc(a.artist) + '</p>' +
@@ -609,8 +758,17 @@
           trackList(tracks, true) + '</section>';
       } else html = empty(t('album.not_found'), 'album');
     } else if (view === 'links') {
+      // (형 11-17) #/links/youtube 처럼 SNS 하나를 가리키면 모음 화면을 거치지 않고 바로 그 주소로
+      var go = id && id !== 'more' && SOCIALS.filter(function (x) { return x.key === id; })[0];
+      if (go && /^https:\/\//.test(go.url)) { location.replace(go.url); return; }
       title = t('links.title');
       html = linksView(id);
+    } else if (view === 'search') {
+      title = id ? t('search.title_q', { q: id }) : t('search.title');
+      html = searchView(id);
+    } else if (view === 'games' && GAMES) {
+      title = t('nav.games');
+      html = gamesView();
     } else if (view === 'gb' && GB_ON) {
       title = t('gb.title');
       html = gbView(id);
@@ -620,7 +778,7 @@
       // 3-13 홈: 앨범 선반(12개까지, 4개 넘으면 "모두 보기") → 곡 목록(10곡씩 이어 보기). 곡이 많아도 앨범이 첫 화면에 보이게 앨범이 먼저.
       view = '';
       if (D.albums.length) html += section(t('home.albums'), albumCards(D.albums.slice(0, 12)), 'aml-view-home-albums', D.albums.length > 4 ? seeAll(link('albums')) : '');
-      html += listSection(t('home.tracks'), D.tracks, 'aml-view-home-tracks', top, '', '', D.tracks.length > PAGE ? seeAll(link('tracks', '', top)) : '');
+      html += chipSection(t('home.tracks'), 'aml-view-home-tracks', top, '', function (list, cs) { return list.length > PAGE ? seeAll(withChip(link('tracks', '', top), cs)) : ''; });   // (GENRE-CHIP)
     }
 
     $content.innerHTML = html;
@@ -638,6 +796,9 @@
     closePop();
     markPlaying();
     if (view === 'gb' && GB_ON) gbLoad(gb.page || 1);
+    if (view === 'games' && GAMES) gamesFill();
+    srch.sync(view === 'search' ? id : '');
+    if (view === 'search' && id) { searchSnips(id); if (srch.ly()) srch.loadLyrics(id); }
     // 화면 이동: 머리 영역({{hero}})이 있으면 그 아래(메뉴 막대·본문)부터 보이게. 첫 화면·홈은 맨 위.
     var hero = document.querySelector('.aml-hero');
     if (!keep) window.scrollTo(0, view && hero && rendered ? Math.max(0, hero.getBoundingClientRect().bottom + window.scrollY) : 0);
@@ -647,15 +808,163 @@
 
   function renderMenu(view, id) {
     var items = [{ href: link(''), label: t('nav.home'), on: view === '' || view === 'tracks' }];
+    items.push({ href: link('singles'), label: t('nav.singles'), on: view === 'singles', tip: t('nav.singles_tip') });   // (SINGLE-MENU) 홈 바로 다음, 0곡이어도 늘
     D.menus.forEach(function (m) { items.push({ href: link('m', m.id), label: menuLabel(m), on: view === 'm' && id === m.id }); });
     if (D.albums.length) items.push({ href: link('albums'), label: t('nav.albums'), on: view === 'albums' || view === 'album' });
+    if (GAMES) items.push({ href: link('games'), label: t('nav.games'), on: view === 'games' });   // (GAME-WEB 3.73.0) 게임 (게임 서버가 있고 아티스트가 끄지 않았을 때)
     if (GB_ON) items.push({ href: link('gb'), label: t('gb.title'), on: view === 'gb' });
     if (SOCIALS.length) items.push({ href: link('links'), label: t('nav.links'), on: view === 'links' });
     $menu.innerHTML = items.map(function (x) {
-      return '<a class="aml-menu-item' + (x.on ? ' is-active' : '') + '" href="' + esc(x.href) + '"' + (x.on ? ' aria-current="page"' : '') + '>' + esc(x.label) + '</a>';
+      return '<a class="aml-menu-item' + (x.on ? ' is-active' : '') + (x.tip ? ' aml-has-tip' : '') + '" href="' + esc(x.href) + '"' + (x.on ? ' aria-current="page"' : '') +
+        (x.tip ? ' data-tip="' + esc(x.tip) + '" aria-describedby="aml-tip"' : '') + '>' + esc(x.label) + '</a>';
     }).join('');
+    menuTip.hide();
     var on = $menu.querySelector('.is-active');
     if (on && on.scrollIntoView && $menu.scrollWidth > $menu.clientWidth) { try { on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* */ } }
+  }
+
+  // (SINGLE-MENU, 형 12-18 16:38) 메뉴 말풍선: 마우스를 올리거나 키보드로 오면 바로(지연 없이) 뜬다. 브라우저 title 은 늦게 떠서 안 씀.
+  //   메뉴 줄은 가로로 밀리는(overflow) 스킨이 많아 말풍선 하나를 body 에 두고 자리만 맞춘다. 휴대폰(마우스 없음)은 안 띄움.
+  var menuTip = (function () {
+    var box = null, HOVER = window.matchMedia ? matchMedia('(hover: hover)') : { matches: true };
+    function hide() { if (box) box.hidden = true; }
+    function show(a, kb) {
+      var txt = a.getAttribute('data-tip'); if (!txt || (!kb && !HOVER.matches)) return;
+      if (!box) { box = document.createElement('div'); box.id = 'aml-tip'; box.className = 'aml-tip'; box.setAttribute('role', 'tooltip'); document.body.appendChild(box); }
+      box.textContent = txt; box.hidden = false;
+      var r = a.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      var x = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = r.bottom + 8;
+      if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 8);
+      box.style.left = Math.round(x) + 'px'; box.style.top = Math.round(y) + 'px';
+    }
+    function tipOf(e) { return e.target && e.target.closest ? e.target.closest('.aml-has-tip') : null; }
+    $menu.addEventListener('mouseover', function (e) { var a = tipOf(e); if (a) show(a, false); });
+    $menu.addEventListener('mouseout', function (e) { var a = tipOf(e); if (a && !(e.relatedTarget && a.contains(e.relatedTarget))) hide(); });
+    $menu.addEventListener('focusin', function (e) { var a = tipOf(e); if (a && a.matches && a.matches(':focus-visible')) show(a, true); });
+    $menu.addEventListener('focusout', hide);
+    $menu.addEventListener('click', hide);
+    $menu.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('scroll', hide, { passive: true });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    return { hide: hide };
+  })();
+
+  // ── (SEARCH-1 3.65.0, 형 11-28) 검색 ─────────────────────────────────────────────
+  //   메뉴 줄 {{menu}} 옆 자리(#aml-search — 모든 스킨에 있음)에 돋보기 + 입력칸. 결과 = #/search/{검색어} (해시 주소라 재생이 끊기지 않음).
+  //   기본: 곡 제목 · 앨범 이름 · 장르(모든 언어 이름). 「가사도 찾기」를 켜면 이 채널의 가사 전체(GET /api/lyrics, 곡 바뀔 때만 새로) 도.
+  //   모두 브라우저 안에서 찾는다 — aimusiclist 서버 요청 0, 이 채널 요청은 가사 모음 1번(켰을 때·같은 화면에서는 다시 안 받음).
+  var srch = (function () {
+    var box = document.getElementById('aml-search'), LYK = 'aml_search_ly', lyIdx = null, lyLoading = null;
+    function norm(x) { var s2 = String(x == null ? '' : x); try { s2 = s2.normalize('NFKC'); } catch (e) { /* */ } return s2.toLowerCase().replace(/\s+/g, ' ').trim(); }
+    function ly() { try { return localStorage.getItem(LYK) === '1'; } catch (e) { return false; } }
+    function setLy(on) { try { localStorage.setItem(LYK, on ? '1' : '0'); } catch (e) { /* */ } }
+    // 곡마다 찾을 글자 (제목 · 그 곡이 든 앨범 이름 · 장르 키와 모든 언어 이름) — 한 번만 만든다
+    var hay = null;
+    function hayOf() {
+      if (hay) return hay;
+      var albumsOf = {};
+      D.albums.forEach(function (a) { a.track_ids.forEach(function (i) { (albumsOf[i] = albumsOf[i] || []).push(a.title); }); });
+      hay = {};
+      D.tracks.forEach(function (tr) {
+        var g = (tr.genres || []).map(function (k) { var o = D.genres[k] || {}; return k + ' ' + Object.keys(o).map(function (l) { return o[l]; }).join(' '); }).join(' ');
+        hay[tr.id] = { t: norm(tr.title), a: norm((albumsOf[tr.id] || []).join(' ')), g: norm(g) };
+      });
+      return hay;
+    }
+    function terms(q) { return norm(q).split(' ').filter(Boolean); }
+    function hit(text, ts) { if (!text) return false; var flat = text.replace(/ /g, ''); return ts.every(function (w) { return text.indexOf(w) >= 0 || flat.indexOf(w.replace(/ /g, '')) >= 0; }); }
+    // [제목에 있음, 앨범·장르에 있음, 가사에만 있음] 세 묶음 + 이름이 맞는 앨범
+    function find(q) {
+      var ts = terms(q), H = hayOf(), out = { title: [], meta: [], lyr: [], albums: [] };
+      if (!ts.length) return out;
+      D.tracks.forEach(function (tr) {
+        var h = H[tr.id];
+        if (hit(h.t, ts)) out.title.push(tr);
+        else if (hit(h.t + ' ' + h.a + ' ' + h.g, ts)) out.meta.push(tr);
+        else if (lyIdx && lyIdx[tr.id] && hit(lyIdx[tr.id].n, ts)) out.lyr.push(tr);
+      });
+      out.albums = D.albums.filter(function (a) { return hit(norm(a.title), ts); });
+      return out;
+    }
+    function snippet(tr, q) {
+      var L = lyIdx && lyIdx[tr.id]; if (!L) return '';
+      var ts = terms(q), lines = L.raw.split('\n');
+      for (var i = 0; i < lines.length; i++) { var nl = norm(lines[i]); if (ts.some(function (w) { return nl.indexOf(w) >= 0; })) return lines[i]; }
+      return '';
+    }
+    function form(q, big) {
+      return '<form class="aml-search-form' + (big ? ' is-big' : '') + '" role="search" novalidate>' + ic('search', 'aml-search-ic') +
+        '<input class="aml-search-input" type="search" name="q" maxlength="80" autocomplete="off" enterkeyhint="search" value="' + esc(q || '') + '" placeholder="' + esc(t('search.placeholder')) + '" aria-label="' + esc(t('search.placeholder')) + '">' +
+        '</form>';
+    }
+    if (box) box.innerHTML = form('');
+    function sync(q) {
+      var i = box && box.querySelector('input'); if (!i) return;
+      if (document.activeElement !== i) i.value = q || '';
+      var ph = t('search.placeholder'); if (i.placeholder !== ph) { i.placeholder = ph; i.setAttribute('aria-label', ph); }   // 언어팩이 늦게 오거나 언어를 바꿔도 (3.66.0)
+    }
+    function loadLyrics(q) {
+      if (lyIdx) return;
+      var v = D.tracks.filter(function (x) { return x.ly; }).map(function (x) { return x.id + ':' + x.ly; }).join('|'), h = 0;
+      for (var i = 0; i < v.length; i++) h = (h * 31 + v.charCodeAt(i)) | 0;
+      if (!v) { lyIdx = {}; return; }
+      var st = $content.querySelector('.aml-search-status'); if (st) st.textContent = t('search.lyrics_loading');
+      lyLoading = lyLoading || fetch('/api/lyrics?v=' + (h >>> 0).toString(36), { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (d) { var o = {}; Object.keys((d && d.l) || {}).forEach(function (id) { o[id] = { raw: String(d.l[id]), n: norm(d.l[id]) }; }); lyIdx = o; })
+        .catch(function () { lyIdx = null; });
+      lyLoading.then(function () {
+        lyLoading = null;
+        var at = here();
+        if (at.view === 'search' && at.id === q) { lists = []; pages = []; $content.innerHTML = searchView(q, true); watchLoads(); searchSnips(q); }
+        if (!lyIdx) { var s4 = $content.querySelector('.aml-search-status'); if (s4) s4.textContent = t('search.lyrics_fail'); }
+        markPlaying();
+      });
+    }
+    document.addEventListener('submit', function (e) {
+      var f = e.target.closest && e.target.closest('.aml-search-form');
+      if (!f) return;
+      e.preventDefault();
+      var q = String(f.elements.q.value || '').trim();
+      if (!q) { f.elements.q.focus(); return; }
+      f.elements.q.blur();
+      var href = link('search', q);
+      if (here().view === 'search' && here().id === q) render(true);
+      else if (REAL) location.hash = href.replace(/^\/?#?/, '#'); else location.hash = href.replace(/^#?/, '#');
+    });
+    document.addEventListener('change', function (e) {
+      if (!e.target.matches || !e.target.matches('[data-search-ly]')) return;
+      setLy(e.target.checked);
+      var at = here();
+      if (at.view === 'search') { lists = []; pages = []; $content.innerHTML = searchView(at.id); watchLoads(); searchSnips(at.id); markPlaying(); if (e.target.checked) loadLyrics(at.id); }
+    });
+    return { form: form, find: find, snippet: snippet, sync: sync, ly: ly, loadLyrics: loadLyrics, ready: function () { return !!lyIdx; } };
+  })();
+  function searchView(q, after) {
+    var on = srch.ly();
+    var head = '<div class="aml-search-head">' + srch.form(q, true) +
+      '<label class="aml-search-ly"><input type="checkbox" data-search-ly' + (on ? ' checked' : '') + '> ' + esc(t('search.lyrics')) + '</label>' +
+      '<p class="aml-search-status" role="status">' + (on && !srch.ready() && q ? esc(t('search.lyrics_loading')) : '') + '</p></div>';
+    if (!q) return '<section class="aml-section aml-view-search"><h2 class="aml-section-title"><span>' + esc(t('search.title')) + '</span></h2>' + head + '</section>';
+    var r = srch.find(q), n = r.title.length + r.meta.length + r.lyr.length + r.albums.length, html = '';
+    html += '<section class="aml-section aml-view-search"><h2 class="aml-section-title"><span>' + esc(t('search.title_q', { q: q })) + '</span></h2>' + head;
+    if (!n) html += empty(on && !srch.ready() ? t('search.lyrics_loading') : t('search.none'), 'search');
+    html += '</section>';
+    if (r.albums.length) html += section(t('nav.albums'), albumCards(r.albums), 'aml-view-search-albums');
+    var songs = r.title.concat(r.meta);
+    if (songs.length) html += section(t('search.songs'), trackList(songs, songs.length <= 50), 'aml-view-search-songs');
+    if (r.lyr.length) {
+      html += section(t('search.in_lyrics'), trackList(r.lyr, true), 'aml-view-search-lyrics');
+    }
+    return html;
+  }
+  // 「가사에서 찾은 곡」 줄마다 찾은 가사 한 줄 (글자만 — textContent)
+  function searchSnips(q) {
+    Array.prototype.forEach.call($content.querySelectorAll('.aml-view-search-lyrics .aml-track[data-id]'), function (li) {
+      var tr = trackById[li.getAttribute('data-id')], line = tr && srch.snippet(tr, q), main = li.querySelector('.aml-track-artist');   // 아티스트 줄 끝에 붙임 (스킨마다 곡 줄 배치가 달라도 같은 자리)
+      if (!line || !main || main.querySelector('.aml-search-snip')) return;
+      var p2 = document.createElement('span'); p2.className = 'aml-search-snip'; p2.textContent = ' \u00B7 \u201C' + line + '\u201D'; main.appendChild(p2);
+    });
   }
 
   // ── 재생 바 (3-9: 우리사이트 재생 바와 같은 모양, 사이트가 그린다 — 스킨은 색 변수만) ──────────
@@ -708,6 +1017,113 @@
   document.body.appendChild($full);
   var $fSeek = $('.aml-fp-seek input', $full), $fToggle = $('.aml-toggle', $full);
 
+  // (GAME-1, 형 11-21) 🎮 게임: 큰 재생 화면의 곡 그림 자리에서 — 누를 때마다 무작위 게임 하나(곡마다 정해진 게임 없음 — 순위 공정).
+  //   게임 서버 주소(D.games)가 있을 때만 단추가 보인다. 화면 코드(/_app/games.js)는 처음 누를 때만 받는다(첫 화면 무게 +0).
+  //   게임 파일은 게임 서버의 iframe(sandbox=allow-scripts) → 이 사이트 요청·R2 +0. 음악은 그대로 흐른다.
+  var GAMES = typeof D.games === 'string' && D.games.length < 300 && /^(https:\/\/[a-z0-9.-]+(:\d+)?|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)\/([A-Za-z0-9._~-]+\/)*games\/$/.test(D.games) ? D.games : '';
+  // (GAME-2) 결과 화면의 세계 순위 1~10위 + [World 순위]: 순위 파일 자리(r)·만든 때(rt)·우리사이트(w) — 모양이 맞을 때만
+  var GRANK = GAMES && D.gr && typeof D.gr.r === 'string' && /^(https:\/\/[a-z0-9.-]+(:\d+)?|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)\/([A-Za-z0-9._~-]+\/)*games-rank\/$/.test(D.gr.r)
+    && typeof D.gr.w === 'string' && /^https?:\/\/[a-z0-9.:-]+$/i.test(D.gr.w) ? { r: D.gr.r, rt: typeof D.gr.rt === 'string' ? D.gr.rt : '', w: D.gr.w } : null;
+  var GAMES_V = '5', gLoad = null, $fArt = $('.aml-fp-art', $full), $gBtn = null, $gBar = null;
+  function gamesJs() {
+    if (!gLoad) gLoad = new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = '/_app/games.js?v=' + GAMES_V; s.async = true;
+      s.onload = function () { if (window.AML_GAMES) ok(window.AML_GAMES); else { gLoad = null; no(); } };
+      s.onerror = function () { gLoad = null; no(); };
+      document.head.appendChild(s);
+    });
+    return gLoad;
+  }
+  function gameSize(on) {   // 게임 칸은 한 변 280px 이상(크기가 0 이면 게임이 돌기만 하고 안 보인다)
+    $full.classList.toggle('is-game', on);
+    $fArt.style.width = on ? 'max(280px, min(94vw, 440px, 60vh))' : '';
+    $fArt.style.transform = on ? 'none' : '';
+  }
+  function openGame() {
+    if (!GAMES || pos < 0) return;
+    if ($full.hidden || !$full.classList.contains('is-open')) openFull();
+    gameSize(true);
+    gamesJs().then(function (G) {
+      G.open(gameOpts({ box: $fArt, onClose: function () { gameSize(false); } }));
+    }).catch(function () { gameSize(false); });
+  }
+  function gamePause() { if (window.AML_GAMES && AML_GAMES.active) AML_GAMES.pause(); }
+
+  // ── (GAME-WEB 3.73.0, 형 12-15) 메뉴 「게임」 화면 — 게임 서버의 모든 게임 · 고르면 이 화면 안에서 · 음악은 계속 ──
+  //   곡이 안 나오고 있으면 게임을 고를 때 내 곡 전체를 틀어 준다(노래 들으며 게임). 게임 파일·목록·아이콘은 게임 서버에서만(이 사이트 요청 +0).
+  //   「순위에 올리기」: 판이 끝난 순간 나오던 곡과 함께 aimusiclist /game-score 작은 창(로그인·동의·한 번 누르기) — 자동 전송 없음(순위 공정).
+  function gameOpts(o) {
+    o.base = GAMES; o.rank = GRANK;
+    o.levels = function () { return viz.lv.slice(0, 7); };
+    o.now = function () { var tr = pos >= 0 ? trackById[queue[pos]] : null; return tr && !audio.paused ? tr.id : ''; };   // 멈춰 있으면 「나오던 곡」 없음
+    if (GSC) {
+      o.submit = function (g, r) {
+        var tr = r.track && trackById[r.track], lg = AML.lang && AML.lang !== 'en' && /^[a-z]{2}(-[a-z]{2})?$/.test(AML.lang) ? '&lang=' + AML.lang : '';
+        return GSC + '&g=' + encodeURIComponent(g.id) + '&sv=' + (+g.sv || 1) + '&s=' + Math.max(0, Math.floor(+r.score || 0)) + '&ms=' + Math.max(0, Math.floor(+r.ms || 0)) +
+          '&at=' + Math.floor((+r.at || Date.now()) / 1000) + (tr && tr.add ? '&track=' + encodeURIComponent(tr.id) : '') + lg;
+      };
+      o.openWin = function (u) { if (MOBILE.matches) window.open(u, '_blank'); else window.open(u, 'amlGameScore', 'width=420,height=640,noopener,noreferrer'); };   // 담기(3-25)와 같은 창
+    }
+    return o;
+  }
+  var GSC = GAMES && typeof D.gsc === 'string' && /^https?:\/\/[a-z0-9.:-]+\/game-score\?site=[A-Za-z0-9_-]{1,16}$/.test(D.gsc) ? D.gsc : '', room = null;
+  function gamesView() {
+    return '<section class="aml-section aml-view-games"><h2 class="aml-section-title"><span>' + esc(t('nav.games')) + '</span></h2>' +
+      '<p class="aml-games-lead">' + esc(t('games.lead')) + '</p>' +
+      '<div class="aml-game-room" id="aml-game-room" hidden><div class="aml-game-box" id="aml-game-box"></div></div>' +
+      '<ul class="aml-games" id="aml-games" aria-busy="true"><li class="aml-games-wait">' + esc(t('games.loading')) + '</li></ul></section>';
+  }
+  function gamesFill() {
+    gamesJs().then(function (G) { return G.list(GAMES).then(function (list) { drawGames(G, list); }); })
+      .catch(function () { var ul = document.getElementById('aml-games'); if (ul) { ul.removeAttribute('aria-busy'); ul.innerHTML = '<li class="aml-games-wait">' + esc(t('games.failed')) + '</li>'; } });
+  }
+  function drawGames(G, list) {
+    var ul = document.getElementById('aml-games'); if (!ul) return;
+    ul.removeAttribute('aria-busy');
+    var nf = null; try { nf = new Intl.NumberFormat(AML.lang || 'en'); } catch (e) { nf = null; }
+    ul.innerHTML = list.map(function (g) {
+      var icon = typeof g.icon === 'string' && /^[A-Za-z0-9._-]{1,80}\.(svg|png|webp)$/.test(g.icon) ? GAMES + g.icon : '', b = G.best(g);
+      return '<li class="aml-game-item"><button type="button" class="aml-game-card" data-game="' + esc(g.id) + '">' +
+        (icon ? '<img class="aml-game-icon" src="' + esc(icon) + '" alt="" width="96" height="96" loading="lazy" referrerpolicy="no-referrer">' : '<span class="aml-game-icon is-empty">🎮</span>') +
+        '<span class="aml-game-text"><span class="aml-game-title">' + esc(G.name(g)) + '</span>' +
+        '<span class="aml-game-how">' + esc(G.how(g)) + '</span>' +
+        (b ? '<span class="aml-game-best">' + esc(t('games.best', { n: nf ? nf.format(b) : String(b) })) + '</span>' : '') + '</span>' +
+        '<span class="aml-game-go" aria-hidden="true">' + ic('play') + '</span></button></li>';
+    }).join('');
+  }
+  function openRoom(id) {
+    var box = document.getElementById('aml-game-box'), wrap = document.getElementById('aml-game-room');
+    if (!box || !GAMES) return;
+    if (pos < 0 && D.tracks.length) playQueue(D.tracks.map(function (x) { return x.id; }), 0);   // 노래 들으며 게임 (누른 순간 = 재생 허용)
+    wrap.hidden = false; document.body.classList.add('aml-gaming');
+    room = box;
+    gamesJs().then(function (G) {
+      G.open(gameOpts({ box: box, pick: id, onClose: roomClosed, onOther: function () { roomClosed(); var ul = document.getElementById('aml-games'); if (ul) ul.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }));
+      try { wrap.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { wrap.scrollIntoView(); }
+    }).catch(roomClosed);
+  }
+  function roomClosed() {
+    var wrap = document.getElementById('aml-game-room'); if (wrap) wrap.hidden = true;
+    document.body.classList.remove('aml-gaming'); room = null;
+  }
+  function roomLeave() { if (room && window.AML_GAMES && AML_GAMES.active && AML_GAMES.box === room) AML_GAMES.close(true); room = null; document.body.classList.remove('aml-gaming'); }
+  if (GAMES) {
+    $fArt.style.position = 'relative';
+    $gBtn = document.createElement('button');
+    $gBtn.type = 'button'; $gBtn.className = 'aml-fp-game'; $gBtn.textContent = '🎮';
+    $gBtn.style.cssText = 'position:absolute;right:10px;bottom:10px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:rgb(0 0 0/.55);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgb(0 0 0/.3)';
+    $gBtn.addEventListener('click', openGame);
+    $fArt.appendChild($gBtn);
+    // PC 처럼 넓은 화면은 아래 재생 바에도 🎮 (누르면 큰 재생 화면이 열리며 바로 게임)
+    $gBar = document.createElement('button');
+    $gBar.type = 'button'; $gBar.className = 'aml-player-btn aml-player-game'; $gBar.textContent = '🎮'; $gBar.style.fontSize = '17px';
+    $gBar.addEventListener('click', openGame);
+    var $pr = $('.aml-player-right'); $pr.insertBefore($gBar, $pr.firstChild);
+    var wide = window.matchMedia ? matchMedia('(min-width: 700px)') : null;
+    var gWide = function () { $gBar.hidden = !(wide && wide.matches); };
+    gWide(); if (wide && wide.addEventListener) wide.addEventListener('change', gWide);
+  }
+
   function labelPlayer() {
     $player.setAttribute('aria-label', t('player.label'));
     $full.setAttribute('aria-label', t('player.now'));
@@ -717,6 +1133,7 @@
     });
     $('.aml-player-art').setAttribute('aria-label', t('player.open'));
     $('.aml-fp-close', $full).setAttribute('aria-label', t('player.close'));
+    if ($gBtn) { $gBtn.setAttribute('aria-label', t('player.games')); $gBtn.title = t('player.games'); $gBar.setAttribute('aria-label', t('player.games')); $gBar.title = t('player.games'); }   // (GAME-1)
     $seek.setAttribute('aria-label', t('player.seek')); $fSeek.setAttribute('aria-label', t('player.seek'));
     $vol.setAttribute('aria-label', t('player.volume'));
     $mute.setAttribute('aria-label', t($vol.value === '0' ? 'player.unmute' : 'player.mute'));
@@ -747,7 +1164,13 @@
 
   function playQueue(ids, start) {
     queue = ids.slice(); failStreak = 0;
-    playAt(start || 0);
+    userPlay(start || 0);
+  }
+  // (GAME-2 세 판 통일 5번, 11-22) 사람이 곡을 바꿀 때(곡 누르기 · 이전 · 다음): 게임 칸이 결과 · 「열 수 없어요」 화면이면 닫고 곡 그림으로.
+  //   하는 중 · 멈춤 · 시작 전 · 받는 중, 그리고 곡이 끝나 저절로 넘어갈 때(ended · 오류 건너뛰기)는 그대로 둔다 → 그 둘은 playAt 을 바로 부른다.
+  function userPlay(i) {
+    if (window.AML_GAMES && AML_GAMES.active && AML_GAMES.ended) AML_GAMES.close();
+    playAt(i);
   }
   function playAt(i) {
     unwait(); retry = 0; started = false; moved = Date.now(); lastT = 0;
@@ -810,8 +1233,8 @@
       rows[i].classList.toggle('is-playing', on);
       if (on && !host) host = rows[i];
     }
-    if (host) { if (viz.el.parentNode !== host) host.insertBefore(viz.el, host.firstChild); vizKick(); }
-    else if (viz.el.parentNode) viz.el.parentNode.removeChild(viz.el);
+    if (host) { if (viz.el.parentNode !== host) { host.insertBefore(viz.el, host.firstChild); vizConfigure(host); } vizKick(); }
+    else { vizClearHost(); if (viz.el.parentNode) viz.el.parentNode.removeChild(viz.el); }
     var cards = $content.querySelectorAll('.aml-song-card[data-id]');
     for (var j = 0; j < cards.length; j++) cards[j].classList.toggle('is-playing', cards[j].getAttribute('data-id') === cur && !audio.paused);
   }
@@ -870,8 +1293,8 @@
     if (netFn) { var f = netFn; unwait(); if (audio.paused) { f(); return; } }   // 기다리는 중: 누르면 바로 다시 / 멈춤
     if (audio.paused) audio.play(); else audio.pause();
   }
-  function prev() { if (audio.currentTime > 3) audio.currentTime = 0; else if (pos > 0) playAt(pos - 1); }
-  function next() { if (pos >= 0) playAt(pos + 1); }
+  function prev() { if (audio.currentTime > 3) audio.currentTime = 0; else if (pos > 0) userPlay(pos - 1); }
+  function next() { if (pos >= 0) userPlay(pos + 1); }
   function onCtl(e) {
     var b = e.target.closest('button, [data-p]');
     if (!b) return;
@@ -917,6 +1340,7 @@
 
   var lastFocus = null;
   function openFull() {
+    viewsCss();   // (E-3)
     if (pos < 0) return;
     lastFocus = document.activeElement;
     $full.hidden = false;
@@ -926,6 +1350,7 @@
   }
   function closeFull() {
     if ($full.hidden) return;
+    gamePause();   // (GAME-1) 화면이 가려지면 게임을 멈춘다(다시 하기는 사용자가 누를 때)
     $full.classList.remove('is-open'); $full.style.transform = '';
     document.body.classList.remove('aml-lock');
     setTimeout(function () { if (!$full.classList.contains('is-open')) $full.hidden = true; }, 420);
@@ -945,7 +1370,7 @@
     try {
       navigator.mediaSession.setActionHandler('play', toggle);
       navigator.mediaSession.setActionHandler('pause', toggle);
-      navigator.mediaSession.setActionHandler('previoustrack', function () { if (pos > 0) playAt(pos - 1); });
+      navigator.mediaSession.setActionHandler('previoustrack', function () { if (pos > 0) userPlay(pos - 1); });
       navigator.mediaSession.setActionHandler('nexttrack', next);
     } catch (e) { /* 미지원 */ }
   }
@@ -964,6 +1389,9 @@
     if ((b = e.target.closest('[data-song-play]'))) { playOne(b.getAttribute('data-song-play')); return; }   // 3-27 곡 화면 [재생]
     if ((b = e.target.closest('[data-gb-page]'))) { if (!b.disabled && !b.classList.contains('is-on')) gbLoad(+b.getAttribute('data-gb-page'), true); return; }
     if (e.target.closest('.aml-gb-unlink')) { gb.draftTrack = ''; keepDraft(); location.hash = '#/gb'; return; }
+    if ((b = e.target.closest('[data-game]'))) { openRoom(b.getAttribute('data-game')); return; }   // (GAME-WEB) 게임 목록에서 고른 게임
+    if ((b = e.target.closest('a.aml-gchip'))) { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); pickChip(b); } return; }   // (GENRE-CHIP) 칩 = 목록만 거름
+    if (e.target.closest('a.aml-track-title')) return;   // (SONG-LINK) 제목은 곡 화면으로 (화면 이동은 아래 링크 처리가 한다)
     var row = e.target.closest('.aml-track');
     if (row) {
       var id = row.getAttribute('data-id');
@@ -998,6 +1426,7 @@
     if (pop && !pop.hidden && popFrom === btn) { closePop(); return; }
     if (!pop) {
       pop = document.createElement('div');
+      viewsCss();   // (E-3)
       pop.className = 'aml-pop'; pop.setAttribute('role', 'menu');
       pop.addEventListener('click', function (e) {
         var x = e.target.closest('[data-do]');
@@ -1011,7 +1440,7 @@
     }
     var item = function (d, icon, label) { return '<button type="button" role="menuitem" data-do="' + d + '">' + ic(icon) + '<span>' + esc(label) + '</span></button>'; };
     pop.setAttribute('data-id', id);
-    pop.innerHTML = item('next', 'next-up', t('track.play_next')) + (tr.ly ? item('lyrics', 'lyrics', t('player.lyrics')) : '') + (GB_ON ? item('gb', 'chat', t('track.gb_write')) : '') +
+    pop.innerHTML = item('next', 'next-up', t('track.play_next')) + (tr.ly ? item('lyrics', 'lyrics', t('player.lyrics')) : '') + (GB_ON && !GB_MEM ? item('gb', 'chat', t('track.gb_write')) : '') +
       item('page', 'music', t('track.page'));   // 3-27
     pop.hidden = false; popFrom = btn; popY = window.scrollY;
     var r = btn.getBoundingClientRect(), w = pop.offsetWidth, ht = pop.offsetHeight;
@@ -1033,7 +1462,8 @@
   // 1) Web Audio 로 실제 소리 분석(음원 /a/ 가 같은 사이트) 2) 안 되거나 iPhone·iPad면 'anim' 흉내.
   // 재생 중이고 탭이 보일 때만 requestAnimationFrame. 움직임 줄이기 설정이면 낮은 막대로 멈춰 있다.
   var VIZ_N = 7;
-  var viz = { el: null, bars: [], mini: [], lv: [], mode: '', ctx: null, an: null, buf: null, raf: 0, ph: [] };
+  var viz = { el: null, bars: [], mini: [], lv: [], mode: '', ctx: null, an: null, buf: null, raf: 0, ph: [],
+    fl: null, dl: [0, 0, 0, 0, 0, 0, 0], ref: null, dev: null, src: '', at: 0 };   // (VIZ-LEVEL 3.79.0) 보이는 높이 dl(게임 값 lv 는 그대로)
   (function makeViz() {
     var el = document.createElement('span');
     el.className = 'aml-viz'; el.setAttribute('aria-hidden', 'true');
@@ -1058,6 +1488,7 @@
       an.fftSize = 256; an.smoothingTimeConstant = 0.55;
       src.connect(an); an.connect(ctx.destination);
       viz.ctx = ctx; viz.an = an; viz.buf = new Uint8Array(an.frequencyBinCount); viz.mode = 'audio';
+      if (typeof an.getFloatFrequencyData === 'function' && window.Float32Array) viz.fl = new Float32Array(an.frequencyBinCount);   // (VIZ-LEVEL) 실제 dB
       if (ctx.state === 'suspended') ctx.resume().catch(function () {});
       audioViz.addEventListener('play', function () { if (ctx.state !== 'running') ctx.resume().catch(function () {}); });
     } catch (e) { viz.mode = 'anim'; }
@@ -1072,11 +1503,148 @@
     }
     return out;
   }
-  function setBars(fn) {
+  // VISUALIZER-STYLES: row renderers share the existing seven-band analyser.
+  // A single SVG, at most 35 marks, is reused; no extra audio graph or requests.
+  var VIZ_STYLES = ['bars', 'wave', 'pulse', 'dots', 'ribbon'];
+  function vizNode(tag, attrs, parent) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    parent.appendChild(node);
+    return node;
+  }
+  function vizClearHost() {
+    if (!viz.host) return;
+    viz.host.classList.remove('aml-viz-pulse-host');
+    viz.host.style.removeProperty('--aml-viz-halo');
+    viz.host = null;
+  }
+  function vizConfigure(host) {
+    if (viz.host !== host) vizClearHost();
+    viz.host = host;
+    var style = D.viz_pick === true && VIZ_STYLES.indexOf(D.viz_style) >= 0 ? D.viz_style : (getComputedStyle(viz.el).getPropertyValue('--aml-viz-style') || '').trim();
+    if (VIZ_STYLES.indexOf(style) < 0) style = VIZ_STYLES.indexOf(D.viz_style) >= 0 ? D.viz_style : 'wave';
+    if (style !== viz.style) {
+      if (viz.svg && viz.svg.parentNode) viz.svg.parentNode.removeChild(viz.svg);
+      viz.svg = null; viz.shapes = []; viz.style = 'bars';
+      viz.el.setAttribute('data-viz-style', 'bars');
+      if (style !== 'bars' && document.createElementNS) {
+        try {
+          viz.svg = vizNode('svg', {'class':'aml-viz-graphic', viewBox:'0 0 700 100', preserveAspectRatio:'none', 'aria-hidden':'true', focusable:'false'}, viz.el);
+          var i;
+          if (style === 'wave' || style === 'ribbon') {
+            for (i = 0; i < (style === 'wave' ? 2 : 3); i++) {
+              viz.shapes.push(vizNode('path', {fill:'currentColor', 'fill-opacity':i === 0 ? .72 : .34}, viz.svg));
+            }
+          } else if (style === 'dots') {
+            for (i = 0; i < 35; i++) {
+              var x = 14 + i * 19.7;
+              viz.shapes.push(vizNode('line', {x1:x, x2:x, y1:88, y2:88.1, stroke:'currentColor', 'stroke-linecap':'round', 'vector-effect':'non-scaling-stroke'}, viz.svg));
+            }
+          } else {
+            for (i = 0; i < 6; i++) {
+              viz.shapes.push(vizNode('ellipse', {cx:0, cy:50, rx:30+i*95, ry:18+i*9, fill:'none', stroke:'currentColor', 'stroke-opacity':1-i*.12, 'vector-effect':'non-scaling-stroke'}, viz.svg));
+            }
+          }
+          viz.style = style;
+          viz.el.setAttribute('data-viz-style', style);
+        } catch (_) {
+          if (viz.svg && viz.svg.parentNode) viz.svg.parentNode.removeChild(viz.svg);
+          viz.svg = null; viz.shapes = [];
+        }
+      }
+    }
+    host.classList.toggle('aml-viz-pulse-host', viz.style === 'pulse');
+    if (viz.style !== 'pulse') host.style.removeProperty('--aml-viz-halo');
+    viz.lastPaint = -Infinity;
+  }
+  function vizLevel(levels, t) {
+    var p = Math.max(0, Math.min(1, t)) * (levels.length - 1), i = Math.floor(p);
+    return levels[i] + (levels[Math.min(i+1, levels.length-1)] - levels[i]) * (p-i);
+  }
+  function vizCurve(points) {
+    var d = 'M' + points[0][0].toFixed(1) + ' ' + points[0][1].toFixed(1);
+    for (var i = 1; i < points.length; i++) {
+      var a = points[i-1], b = points[i], x = ((a[0]+b[0])/2).toFixed(1);
+      d += ' C' + x + ' ' + a[1].toFixed(1) + ' ' + x + ' ' + b[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
+    }
+    return d;
+  }
+  function vizPaint(levels, now) {
+    if (!viz.svg || !viz.el.parentNode) return;
+    // Only the row art is limited to ~30fps; the seven player/mini bars keep their existing timing.
+    if (typeof now === 'number') {
+      if (now - viz.lastPaint < 33) return;
+      viz.lastPaint = now;
+    } else viz.lastPaint = -Infinity;
+    var i,j,p,a,b,w,taper,x,style=viz.style;
+    if (style === 'wave' || style === 'ribbon') {
+      for (i = 0; i < viz.shapes.length; i++) {
+        var top = [], bottom = [];
+        for (j = 0; j < 9; j++) {
+          p=j/8; a=vizLevel(levels,p+(i-1)*.09); taper=Math.sin(Math.PI*p); x=p*700;
+          if (style === 'wave') {
+            top.push([x,95-taper*(5+a*(i===0?81:57))]); bottom.push([x,99]);
+          } else {
+            b=50+Math.sin((p*2.2+i*.55)*Math.PI)*(5+a*26)*taper;
+            w=(2+a*(i===0?18:12))*taper;
+            top.push([x,b-w]); bottom.push([x,b+w]);
+          }
+        }
+        viz.shapes[i].setAttribute('d',vizCurve(top)+vizCurve(bottom.reverse()).replace(/^M/,' L')+' Z');
+      }
+    } else if (style === 'dots') {
+      for (i = 0; i < viz.shapes.length; i++) {
+        a=vizLevel(levels,i/(viz.shapes.length-1));
+        var y=88-a*65, length=Math.max(.1,(a-.45)*29);
+        viz.shapes[i].setAttribute('y1',y.toFixed(1));
+        viz.shapes[i].setAttribute('y2',(y+length).toFixed(1));
+        viz.shapes[i].setAttribute('stroke-width',(2.2+a*6).toFixed(1));
+        viz.shapes[i].setAttribute('opacity',(.4+a*.6).toFixed(2));
+      }
+    } else if (style === 'pulse') {
+      for (i = 0; i < viz.shapes.length; i++) {
+        a=vizLevel(levels,i/(viz.shapes.length-1));
+        viz.shapes[i].setAttribute('rx',(26+i*105+a*60).toFixed(1));
+        viz.shapes[i].setAttribute('ry',(16+i*9+a*30).toFixed(1));
+        viz.shapes[i].setAttribute('stroke-width',(1+a*3).toFixed(1));
+      }
+      if (viz.host) viz.host.style.setProperty('--aml-viz-halo',(1+levels[0]*4).toFixed(1)+'px');
+    }
+  }
+  function setBars(fn, now) {
+    var levels = [];
     for (var i = 0; i < VIZ_N; i++) {
-      var s = 'scaleY(' + fn(i).toFixed(3) + ')';
+      var level = Math.max(0, Math.min(1, fn(i)));
+      levels.push(level);
+      var s = 'scaleY(' + level.toFixed(3) + ')';
       viz.bars[i].style.transform = s;
       if (viz.mini[i]) viz.mini[i].style.transform = s;
+    }
+    vizPaint(levels, now);
+  }
+  // ── (VIZ-LEVEL 3.79.0, 형 12-18) 보이는 높이 = 소리 크기에 비례 ──
+  //   옛 방식: 바이트 값(분석기 기본 -100~-30dB)이라 마스터링된 곡은 늘 -30dB 위 → 중간 소리에도 맨 위에 붙음(형 곡 4곡 실측: 85~94% 시간이 90% 이상).
+  //   새 방식: 구간마다 실제 dB(float) → ① 그 곡 최근 3초 평균(ref)과 흔들림(dev)을 기준으로 위아래 ② 구간별 보통 크기(TYP)보다 크면 조금 높게·작으면 낮게
+  //   ③ 조용한 곳은 FLOOR 아래로 기준을 안 내려 억지로 키우지 않음 ④ 올라갈 땐 빠르게(30ms)·내려올 땐 부드럽게(140ms), 화면 주사율과 상관없이.
+  //   실측(형 곡 4곡, dev/viz_level_test 표): 보통 50~60%, 후렴·드럼 때만 90% 이상(약 6% 시간). 게임에 주는 값(viz.lv)은 옛 방식 그대로.
+  var VIZ_FLOOR = [-50, -50, -50, -58, -68, -74, -80], VIZ_TYP = [-26, -26, -28, -35, -45, -51, -57];
+  function vizShow(bands, now) {
+    var dt = viz.at ? Math.max(0, Math.min(50, now - viz.at)) : 16.7; viz.at = now;
+    var src = audio.currentSrc || audio.src || '';
+    if (src !== viz.src) { viz.src = src; viz.ref = null; }   // 곡이 바뀌면 기준을 새로
+    var kr = 1 - Math.exp(-dt / 3000), ku = 1 - Math.exp(-dt / 30), kd = 1 - Math.exp(-dt / 140);
+    if (!viz.ref) { viz.ref = []; viz.dev = []; }
+    for (var i = 0; i < VIZ_N; i++) {
+      var p = 0, n = 0;
+      for (var k = bands[i][0]; k < bands[i][1]; k++) { p += Math.pow(10, Math.max(-140, viz.fl[k]) / 10); n++; }
+      var d = n ? 10 * Math.log10(p / n + 1e-14) : -140;
+      if (viz.ref[i] == null) { viz.ref[i] = Math.max(d, VIZ_FLOOR[i]); viz.dev[i] = 3; }
+      viz.ref[i] = Math.max(VIZ_FLOOR[i], viz.ref[i] + (d - viz.ref[i]) * kr);
+      viz.dev[i] += (Math.abs(d - viz.ref[i]) - viz.dev[i]) * kr;
+      var h = Math.max(3, 1.7 * viz.dev[i]);
+      var x = 0.42 + (d - viz.ref[i]) / (2 * h) + Math.max(-0.25, Math.min(0.15, (viz.ref[i] - VIZ_TYP[i]) * 0.015));
+      x = Math.max(0, Math.min(1, x));
+      viz.dl[i] += (x - viz.dl[i]) * (x > viz.dl[i] ? ku : kd);
     }
   }
   var REST = [0.3, 0.5, 0.38, 0.6, 0.44, 0.52, 0.34];
@@ -1084,7 +1652,8 @@
     viz.raf = 0;
     var playing = pos >= 0 && !audio.paused;
     if (!playing || document.hidden || RM.matches) {   // 멈춤·숨김·움직임 줄이기: 바로 멈춘다
-      for (var r = 0; r < VIZ_N; r++) viz.lv[r] = 0;
+      for (var r = 0; r < VIZ_N; r++) { viz.lv[r] = 0; viz.dl[r] = 0; }
+      viz.at = 0;
       setBars(function (i) { return playing && RM.matches ? REST[i] : 0.12; });
       return;
     }
@@ -1096,8 +1665,9 @@
         var sum = 0, n = 0;
         for (var k = bands[i][0]; k < bands[i][1]; k++) { sum += viz.buf[k]; n++; }
         var v = n ? sum / n / 255 : 0;
-        target.push(Math.min(1, Math.pow(v, 1.6) * (1 + i * 0.18)));  // 높은 소리는 원래 작아서 조금 키운다
+        target.push(Math.min(1, Math.pow(v, 1.6) * (1 + i * 0.18)));  // 높은 소리는 원래 작아서 조금 키운다 (게임 값 — 옛 방식 그대로)
       }
+      if (viz.fl) { try { viz.an.getFloatFrequencyData(viz.fl); vizShow(bands, now); } catch (e) { viz.fl = null; } }
     } else {
       var s = now / 1000;
       for (i = 0; i < VIZ_N; i++) {
@@ -1106,13 +1676,16 @@
       }
     }
     for (i = 0; i < VIZ_N; i++) viz.lv[i] += (target[i] - viz.lv[i]) * (target[i] > viz.lv[i] ? 0.45 : 0.12);
-    setBars(function (j) { return 0.12 + 0.88 * viz.lv[j]; });
+    var shown = viz.fl && viz.mode === 'audio' && audio === audioViz ? viz.dl : viz.lv;   // float 이 없는 옛 브라우저·흉내(anim)는 옛 방식
+    setBars(function (j) { return 0.12 + 0.88 * shown[j]; }, now);
     viz.raf = requestAnimationFrame(vizFrame);
   }
   function vizKick() { if (!viz.raf) viz.raf = requestAnimationFrame(vizFrame); }
   onAudio('play', vizKick);
   onAudio('pause', vizKick);
   document.addEventListener('visibilitychange', vizKick);
+  if (RM.addEventListener) RM.addEventListener('change', vizKick);
+  else if (RM.addListener) RM.addListener(vizKick);
 
   // ── 가사 창 (3-6): SRT 원문에서 번호·시간 줄을 지우고 글자만 ─────────────────────────
   var lyCache = {};
@@ -1127,6 +1700,7 @@
     }).filter(Boolean).join('\n');
   }
   function openModal(title, bodyHtml, from) {
+    viewsCss();   // (E-3)
     if (!modal) {
       modal = document.createElement('div');
       modal.className = 'aml-modal'; modal.hidden = true;
@@ -1156,6 +1730,7 @@
     if (!closeModal()) closeFull();
   });
   function openLyrics(id, from) {
+    gamePause();   // (GAME-1) 가사 창이 게임을 가린다
     var tr = trackById[id];
     if (!tr || !tr.ly) return;
     var title = t('lyrics.title', { title: tr.title });
@@ -1193,16 +1768,18 @@
     gb.draftTrack = trackId && trackById[trackId] ? trackId : '';
     var about = gb.draftTrack ? '<div class="aml-gb-about">' + songCard(gb.draftTrack) +
       '<button type="button" class="aml-tool aml-gb-unlink">' + esc(t('gb.unlink')) + '</button></div>' : '';
-    return '<section class="aml-section aml-view-gb"><h2 class="aml-section-title">' + esc(t('gb.title')) + '</h2>' +
+    var head = '<section class="aml-section aml-view-gb"><h2 class="aml-section-title">' + esc(t('gb.title')) + '</h2>';
+    var tail = '<ol class="aml-gb-list" id="aml-gb-list"><li class="aml-empty">' + esc(t('gb.loading')) + '</li></ol>' +
+      '<div class="aml-gb-pager" id="aml-gb-pager" role="navigation" aria-label="' + esc(t('gb.pages')) + '" hidden></div></section>';
+    if (GB_MEM) return head + '<p class="aml-gb-members" style="margin:0 0 14px;padding:12px 14px;border-radius:10px;background:rgba(127,127,127,.10);opacity:.9">' + esc(t('gb.members_only')) + '</p>' + tail;
+    return head +
       '<form class="aml-gb-form" id="aml-gb-form" novalidate>' + about +
         '<input class="aml-gb-name" name="name" type="text" maxlength="20" autocomplete="nickname" placeholder="' + esc(t('gb.name')) + '" aria-label="' + esc(t('gb.name')) + '" value="' + esc(gb.name) + '">' +
         '<textarea class="aml-gb-text" name="text" maxlength="500" rows="4" placeholder="' + esc(t('gb.text')) + '" aria-label="' + esc(t('gb.text')) + '">' + esc(gb.text) + '</textarea>' +
         '<div class="aml-hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" value=""></label></div>' +
         '<div class="aml-gb-row"><span class="aml-gb-count">' + charCount(gb.text) + '/500 · ' + esc(t('gb.no_links')) + '</span>' +
         '<button type="submit" class="aml-gb-submit">' + esc(t('gb.submit')) + '</button></div>' +
-        '<p class="aml-gb-msg" role="status"></p></form>' +
-      '<ol class="aml-gb-list" id="aml-gb-list"><li class="aml-empty">' + esc(t('gb.loading')) + '</li></ol>' +
-      '<div class="aml-gb-pager" id="aml-gb-pager" role="navigation" aria-label="' + esc(t('gb.pages')) + '" hidden></div></section>';
+        '<p class="aml-gb-msg" role="status"></p></form>' + tail;
   }
   function charCount(s) { return Array.from ? Array.from(s || '').length : String(s || '').length; }
   function keepDraft() {
@@ -1229,11 +1806,11 @@
         if (seq !== gb.seq || !document.getElementById('aml-gb-list')) return;
         if (!d || d.ok === false) throw (d && d.error) || { code: 'err.server' };
         gb.page = d.page; gb.pages = d.pages;
-        list.innerHTML = d.posts.length ? d.posts.map(function (p) {
-          return '<li class="aml-gb-post">' + (p.track ? songCard(p.track) : '') +
-            '<div class="aml-gb-head"><b class="aml-gb-name">' + esc(p.name) + '</b><span class="aml-gb-time">' + esc(fmtDate(p.at)) + '</span></div>' +
-            '<p class="aml-gb-body">' + esc(p.text) + '</p></li>';
-        }).join('') : '<li class="aml-empty">' + ic('chat', 'aml-empty-ic') + esc(t('gb.empty')) + '</li>';
+        list.innerHTML = d.posts.length ? d.posts.map(gbPostHtml).join('') : '<li class="aml-empty">' + ic('chat', 'aml-empty-ic') + esc(t('gb.empty')) + '</li>';
+        // (GB-PASS) 프로필 사진을 못 읽으면 이름 첫 글자 동그라미로 (인라인 onerror 는 CSP 가 막음)
+        Array.prototype.forEach.call(list.querySelectorAll('img[data-gb-av]'), function (im) {
+          im.addEventListener('error', function () { var sp = document.createElement('span'); sp.setAttribute('aria-hidden', 'true'); sp.style.cssText = GB_AV; sp.textContent = im.getAttribute('data-gb-av'); im.replaceWith(sp); }, { once: true });
+        });
         var pager = document.getElementById('aml-gb-pager');
         pager.hidden = d.pages <= 1;
         pager.innerHTML = gbPager(d.page | 0, d.pages | 0);
@@ -1245,6 +1822,31 @@
         var l = document.getElementById('aml-gb-list');
         if (l) l.innerHTML = '<li class="aml-empty">' + esc(e && e.code ? errText(e) : t('err.network')) + '</li>';
       });
+  }
+  // (GB-PASS 3.63.0) 글 한 개 — 회원 글(mv)은 작은 사진 + 「회원」, 웹 글은 이름만, 남의 비밀글은 한 줄, 주인 답글은 아래 들여쓰기
+  var GB_AV = 'width:28px;height:28px;border-radius:50%;flex:none;object-fit:cover;display:inline-grid;place-items:center;font-size:12px;font-weight:600;' +
+    'background:rgba(127,127,127,.18);overflow:hidden';
+  var GB_TAG = 'display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11px;line-height:18px;font-weight:500;letter-spacing:.02em;' +
+    'background:rgba(127,127,127,.14);opacity:.85;vertical-align:1px';
+  function gbPostHtml(p) {
+    if (p.secret && p.text == null) {
+      return '<li class="aml-gb-post aml-gb-secret"><div class="aml-gb-head"><span class="aml-gb-name" style="opacity:.7">\uD83D\uDD12 ' + esc(t('gb.secret_hidden')) +
+        '</span><span class="aml-gb-time">' + esc(fmtDate(p.at)) + '</span></div></li>';
+    }
+    var nm = esc(p.n || p.name || '');
+    var who = p.mv
+      ? '<span style="display:inline-flex;align-items:center;gap:8px">' + (p.a ? '<img src="' + esc(p.a) + '" alt="" width="28" height="28" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-gb-av="' + esc(Array.from(p.n || p.name || '?')[0] || '?') + '" style="' + GB_AV + '">'
+          : '<span aria-hidden="true" style="' + GB_AV + '">' + esc(Array.from(p.n || p.name || '?')[0] || '?') + '</span>') +
+        (p.c ? '<a class="aml-gb-name" href="' + esc(p.c) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>' + nm + '</b></a>' : '<b class="aml-gb-name">' + nm + '</b>') +
+        '<span style="' + GB_TAG + ';margin-left:0">' + esc(t(p.ar ? 'gb.artist' : 'gb.member')) + '</span>' + (p.secret ? '<span style="' + GB_TAG + '">\uD83D\uDD12 ' + esc(t('gb.secret')) + '</span>' : '') + '</span>'
+      : '<b class="aml-gb-name">' + nm + '</b>';
+    var reply = p.reply && p.reply.text ? '<div class="aml-gb-reply" style="margin:10px 0 0 14px;padding:8px 0 2px 12px;border-left:2px solid rgba(127,127,127,.35)">' +
+        '<div class="aml-gb-head"><b class="aml-gb-name">' + esc(t('gb.artist_reply')) + '</b><span class="aml-gb-time">' + esc(fmtDate(p.reply.at)) + '</span></div>' +
+        '<p class="aml-gb-body">' + esc(p.reply.text) + '</p></div>' : '';
+    return '<li class="aml-gb-post' + (p.mv ? ' aml-gb-member' : '') + '">' + (p.track ? songCard(p.track) : '') +
+      '<div class="aml-gb-head"' + (p.mv ? ' style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px"' : '') + '>' + who + '<span class="aml-gb-time">' + esc(fmtDate(p.at)) +
+        (p.edited_at ? ' · <span class="aml-gb-edited" title="' + esc(fmtDate(p.edited_at)) + '">' + esc(t('gb.edited')) + '</span>' : '') + '</span></div>' +
+      '<p class="aml-gb-body">' + esc(p.text) + '</p>' + reply + '</li>';
   }
   // 3-18 쪽 번호 ‹ 1 2 3 … 10 › : 한 번에 10개, 10쪽이 넘으면 ‹ › 로 앞·뒤 10쪽 묶음(11~20 …). 지금 쪽은 강조 + aria-current="page".
   function gbPager(page, pages) {
@@ -1295,12 +1897,52 @@
 
   // ── 구글 애드센스 칸 채우기 (3-6): 광고 코드는 Worker가 만든다. 칸마다 한 번 "채워 달라"고만 알린다 ──
   function fillAds() {
+    // (ADS-2) 제휴 광고: 「광고」 표시를 방문자 언어로, 한 자리에 여러 개면 하나를 골라 보인다
+    var tags = document.querySelectorAll('[data-aml-ad]');
+    for (var j = 0; j < tags.length; j++) tags[j].textContent = AML.t('ad.label');
+    var pe = document.querySelectorAll('.aml-promo-empty [data-aml-t]');   // (형 11-26) 아티스트 광고 자리 안내 글
+    for (var e2 = 0; e2 < pe.length; e2++) pe[e2].textContent = AML.t(pe[e2].getAttribute('data-aml-t'));
+    // (ADS-3) 나라별: ① 지금 나라를 고른 광고 → ② 전 세계(나라 없음 · 「빼고」에 지금 나라가 없음) → 없으면 그 자리를 숨김
+    var cc = visitorCc();
+    var groups = document.querySelectorAll('.aml-promos');
+    for (var g = 0; g < groups.length; g++) {
+      if (groups[g].getAttribute('data-aml-pick')) continue;
+      var items = groups[g].querySelectorAll('.aml-promo'), mine = [], world = [], empty = -1;
+      for (var q = 0; q < items.length; q++) {
+        if (items[q].hasAttribute('data-aml-empty')) { empty = q; continue; }   // (형 11-26) 안내 칸은 고르는 후보가 아님
+        var f = geoFit(items[q].getAttribute('data-geo'), cc); if (f === 2) mine.push(q); else if (f === 1) world.push(q);
+      }
+      var pool = mine.length ? mine : world;
+      var pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : empty;   // 맞는 광고가 없으면 안내 칸(있을 때)
+      for (var k = 0; k < items.length; k++) items[k].hidden = k !== pick;
+      if (pick < 0) groups[g].hidden = true;
+      groups[g].setAttribute('data-aml-pick', '1');
+    }
+    var units = document.querySelectorAll('.aml-ad[data-geo]');   // (ADS-3) 애드센스 칸도 나라를 골랐으면 맞지 않는 나라에서는 숨김
+    for (var u = 0; u < units.length; u++) if (!geoFit(units[u].getAttribute('data-geo'), cc)) units[u].hidden = true;
     var slots = document.querySelectorAll('ins.adsbygoogle');
     for (var i = 0; i < slots.length; i++) {
       if (slots[i].getAttribute('data-aml-pushed')) continue;
+      if (slots[i].closest && slots[i].closest('[hidden]')) continue;   // 숨긴 칸은 채워 달라고 하지 않음
       slots[i].setAttribute('data-aml-pushed', '1');
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* 광고 차단기 등 */ }
     }
+  }
+  // (ADS-3) 방문자 나라: Worker(또는 aimusiclist 중계)가 적은 <html data-aml-cc> → 없으면 브라우저 언어 설정의 지역(ko-KR → KR) → 모름('')
+  function visitorCc() {
+    var c = document.documentElement.getAttribute('data-aml-cc') || '';
+    if (/^[A-Z]{2}$/.test(c)) return c;
+    var ls = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+    for (var i = 0; i < ls.length; i++) { var m = /^[a-z]{2,3}(?:-[A-Za-z]{4})?-([A-Za-z]{2})\b/.exec(ls[i] || ''); if (m) return m[1].toUpperCase(); }
+    return '';
+  }
+  // 2 = 이 나라를 고른 광고, 1 = 전 세계로 보여도 됨, 0 = 이 나라에는 안 보임
+  function geoFit(g, cc) {
+    var m = /^([ox]):([A-Z,]+)$/.exec(g || '');
+    if (!m) return 1;
+    var has = !!cc && (',' + m[2] + ',').indexOf(',' + cc + ',') >= 0;
+    if (m[1] === 'o') return has ? 2 : 0;
+    return has ? 0 : 1;
   }
   // 3-9 글꼴: 스킨 글꼴 목록에 Pretendard 가 있고 애플 기기가 아니면 사이트 글꼴 CSS 를 붙인다(화면에 나온 글자 조각만 받는다)
   function loadFont() {
@@ -1308,7 +1950,7 @@
       if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || '') || document.getElementById('aml-font')) return;
       if (!/Pretendard/i.test(getComputedStyle(document.body).fontFamily || '')) return;
       var l = document.createElement('link');
-      l.id = 'aml-font'; l.rel = 'stylesheet'; l.href = '/_app/fonts/pretendard-1.3.9/pretendard.css';
+      l.id = 'aml-font'; l.rel = 'stylesheet'; l.href = (MB ? new URL(MB).origin : '') + '/_app/fonts/pretendard-1.3.9/pretendard.css';   // (11-18) 중계 주소면 원래 주소에서 (정적 파일)
       document.head.appendChild(l);
     } catch (e) { /* 기기 글꼴 그대로 */ }
   }
@@ -1326,10 +1968,168 @@
     }
     return box;
   }
-  function rerender() { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  function rerender() { var y = window.scrollY; render(); fillAds(); acctDraw(); window.scrollTo(0, y); }
+
+  // ── (11-20 형) 위쪽 「로그인」 / 로그인하면 내 프로필 그림 → 관리 메뉴 ──────────────────────────────
+  //   언어 고르기 옆(모든 스킨이 위쪽 메뉴 줄에 둠). 페이지 HTML 은 모두에게 같다(캐시) — 로그인 표시 쿠키 aml_li 가 있을 때만
+  //   /api/auth/status 를 1번 묻는다(다른 방문자는 요청 0). 로그인 창은 이 화면 위에서 열려 음악이 끊기지 않는다.
+  var ACCT = { on: false, multi: false, checked: false };
+  var ACCT_LINKS = [['acct.admin', ''], ['acct.upload', 'upload'], ['acct.albums', 'albums'], ['acct.skins', 'skins'], ['acct.site', 'site'], ['acct.ads', 'ads']];
+  function hasHint() { return /(?:^|;\s*)aml_li=1/.test(document.cookie || ''); }
+  function acctEl() {
+    var el = document.getElementById('aml-acct'); if (el) return el;
+    var lb = langBox();
+    el = document.createElement('span'); el.id = 'aml-acct'; el.className = 'aml-acct';
+    lb.parentNode.insertBefore(el, lb.nextSibling);
+    if (!document.getElementById('aml-acct-css')) {   // base.css 예산을 늘리지 않게 이 기능의 모양은 여기서 (CSP style-src 'unsafe-inline' 허용)
+      var st = document.createElement('style'); st.id = 'aml-acct-css';
+      st.textContent = '.aml-acct{position:relative;display:inline-flex;align-items:center;margin-left:8px;vertical-align:middle}' +
+        '.aml-acct-btn{font:inherit;font-size:13px;line-height:1;padding:7px 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.85}' +
+        '.aml-acct-btn:hover{opacity:1}.aml-acct-av{width:32px;height:32px;padding:0;border-radius:50%;overflow:hidden;border:2px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}' +
+        '.aml-acct-av img{width:100%;height:100%;object-fit:cover;display:block}' +
+        // (12-02 형) 메뉴 판 = 화면 맨 위층(body 아래, position:fixed) — 왼쪽 메뉴 스킨에서 칸에 갇히거나 브라우저 밖으로 잘리지 않게. 색은 스킨과 상관없이 고정(!important)
+        '.aml-acct-menu{position:fixed;left:8px;top:8px;width:max-content;min-width:220px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box;background:#fff!important;color:#1b1b1f!important;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;z-index:2147483000;text-align:left;font-size:14px;line-height:1.4;writing-mode:horizontal-tb}' +
+        '.aml-acct-menu *{color:#1b1b1f!important;text-shadow:none!important}.aml-acct-menu .aml-acct-who{color:#6b6b75!important}' +
+        '.aml-acct-menu a,.aml-acct-menu button{display:block;width:100%;box-sizing:border-box;padding:9px 12px;border:0;background:none;font:inherit;font-size:14px;text-decoration:none;text-align:left;border-radius:8px;cursor:pointer;white-space:nowrap}' +
+        '.aml-acct-menu a:hover,.aml-acct-menu button:hover{background:#f1f0f5}.aml-acct-menu hr{border:0;border-top:1px solid #e6e5ea;margin:4px 6px}' +
+        '.aml-acct-menu .aml-acct-who{padding:8px 12px 6px;font-size:12px;color:#6b6b75;word-break:break-all}' +
+        '.aml-login-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}' +
+        '.aml-login{background:#fff;color:#1b1b1f;border-radius:16px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-size:14px}' +
+        '.aml-login h2{margin:0 0 4px;font-size:18px}.aml-login p{margin:0 0 12px;color:#6b6b75;font-size:13px}' +
+        '.aml-login label{display:block;margin:10px 0 4px;font-size:13px}.aml-login input[type=email],.aml-login input[type=password]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cfcfd6;border-radius:10px;font:inherit;color:#1b1b1f;background:#fff}' +
+        '.aml-login .aml-login-keep{display:flex;gap:6px;align-items:center;margin-top:10px}.aml-login .aml-login-row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}' +
+        '.aml-login button{font:inherit;padding:9px 16px;border-radius:999px;border:1px solid #cfcfd6;background:#fff;color:#1b1b1f;cursor:pointer}.aml-login button.p{background:#6d4aff;border-color:#6d4aff;color:#fff}' +
+        '.aml-login .aml-login-msg{min-height:18px;margin:10px 0 0;color:#c0262d;font-size:13px}';
+      document.head.appendChild(st);
+    }
+    return el;
+  }
+  function adminHref(tab) { return '/admin/' + (tab ? '#' + tab : ''); }
+  function acctDraw() {
+    var el = acctEl(); if (!el) return;
+    el.textContent = '';
+    if (!ACCT.on) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'aml-acct-btn'; b.textContent = AML.t('acct.login');
+      b.addEventListener('click', loginOpen);
+      el.appendChild(b); return;
+    }
+    var av = document.createElement('button'); av.type = 'button'; av.className = 'aml-acct-btn aml-acct-av';
+    av.setAttribute('aria-label', AML.t('acct.menu')); av.title = AML.t('acct.menu'); av.setAttribute('aria-haspopup', 'menu'); av.setAttribute('aria-expanded', 'false');
+    var pv = D.site && D.site.profile_v;
+    if (/^[0-9a-f]{8}$/.test(pv || '')) { var im = document.createElement('img'); im.src = '/p?v=' + pv; im.alt = ''; av.appendChild(im); }
+    else av.textContent = String((D.site && (D.site.artist_name || D.site.name)) || '♪').trim().charAt(0).toUpperCase() || '♪';
+    var old = document.getElementById('aml-acct-menu'); if (old) old.parentNode.removeChild(old);   // 다시 그릴 때 body 에 둔 옛 판 지우기
+    var mn = document.createElement('div'); mn.id = 'aml-acct-menu'; mn.className = 'aml-acct-menu'; mn.setAttribute('role', 'menu'); mn.hidden = true;
+    if (ACCT.email) { var w = document.createElement('div'); w.className = 'aml-acct-who'; w.textContent = ACCT.email; mn.appendChild(w); }
+    // (CH-SWITCH 3.66.0) 여러 채널이면 맨 위에 아티스트 바꾸기 목록 — 메뉴를 처음 열 때만 /_app/switch.js 를 불러 목록 1번
+    var swBox = null;
+    if (ACCT.multi) { swBox = document.createElement('div'); swBox.className = 'aml-acct-sw'; swBox.style.cssText = 'min-width:260px;max-width:320px'; mn.appendChild(swBox); mn.appendChild(document.createElement('hr')); }
+    var links = ACCT_LINKS.concat(ACCT.multi ? [['acct.sites', 'sites']] : []);
+    links.forEach(function (x) {
+      var a = document.createElement('a'); a.href = adminHref(x[1]); a.textContent = AML.t(x[0]); a.setAttribute('role', 'menuitem'); mn.appendChild(a);
+    });
+    mn.appendChild(document.createElement('hr'));
+    var lo = document.createElement('button'); lo.type = 'button'; lo.textContent = AML.t('acct.logout'); lo.setAttribute('role', 'menuitem');
+    lo.addEventListener('click', function () {
+      fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).catch(function () {}).then(function () {
+        document.cookie = 'aml_li=; Path=/; Max-Age=0'; ACCT.on = false; acctDraw();
+      });
+    });
+    mn.appendChild(lo);
+    av.addEventListener('click', function (e) {
+      e.stopPropagation(); mn.hidden = !mn.hidden; av.setAttribute('aria-expanded', String(!mn.hidden));
+      if (!mn.hidden) acctPlace();
+      if (!mn.hidden && swBox && !swBox.firstChild) swLoad(function () { if (AML.switcher) AML.switcher.mount(swBox, { tab: '' }); acctPlace(); });
+    });
+    el.appendChild(av); document.body.appendChild(mn);
+  }
+  // (12-02) 프로필 단추 기준으로 판 놓기: 오른쪽 끝을 단추에 맞추되 화면 밖이면 단추 왼쪽에서 오른쪽으로 펼침, 아래가 모자라면 위로 — 메뉴가 위·왼쪽 어디에 있는 스킨이든 같게
+  function acctPlace() {
+    var mn = document.getElementById('aml-acct-menu'), av = document.querySelector('.aml-acct-av');
+    if (!mn || mn.hidden || !av) return;
+    var r = av.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, w = mn.offsetWidth, h = mn.offsetHeight;
+    var x = r.right - w;
+    if (x < 8) x = r.left;
+    x = Math.max(8, Math.min(x, W - w - 8));
+    var y = r.bottom + 8;
+    if (y + h > H - 8) y = r.top - h - 8 >= 8 ? r.top - h - 8 : Math.max(8, H - h - 8);
+    mn.style.left = Math.round(x) + 'px'; mn.style.top = Math.round(y) + 'px';
+  }
+  window.addEventListener('resize', acctPlace);
+  window.addEventListener('scroll', acctPlace, true);
+  // (CH-SWITCH) /_app/switch.js 를 한 번만 (visitor.js 와 같은 곳에서 — 중계 주소면 원래 주소의 정적 파일)
+  var swState = 0, swWait = [];
+  function swLoad(cb) {
+    if (swState === 2) return cb();
+    swWait.push(cb);
+    if (swState === 1) return;
+    swState = 1;
+    var me = document.querySelector('script[src*="/_app/visitor.js"]'), base = me ? me.src.replace(/\/_app\/visitor\.js.*$/, '') : '';
+    var sc = document.createElement('script'); sc.src = base + '/_app/switch.js?v=1'; sc.async = true;
+    sc.onload = function () { swState = 2; var w = swWait; swWait = []; w.forEach(function (f) { f(); }); };
+    sc.onerror = function () { swState = 0; swWait = []; };
+    document.head.appendChild(sc);
+  }
+  document.addEventListener('click', function (e) {
+    var mn = document.querySelector('.aml-acct-menu');
+    if (mn && !mn.hidden && !(e.target.closest && (e.target.closest('.aml-acct') || e.target.closest('.aml-acct-menu')))) { mn.hidden = true; var av = document.querySelector('.aml-acct-av'); if (av) av.setAttribute('aria-expanded', 'false'); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var bg = document.querySelector('.aml-login-bg'); if (bg) { bg.parentNode.removeChild(bg); return; }
+    var mn = document.querySelector('.aml-acct-menu'); if (mn) mn.hidden = true;
+  });
+  function acctCheck() {
+    if (!hasHint()) { acctDraw(); return; }
+    fetch('/api/auth/status', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      ACCT.on = !!(j && j.logged_in); ACCT.multi = !!(j && j.multi); ACCT.email = (j && j.email) || '';
+      if (!ACCT.on) document.cookie = 'aml_li=; Path=/; Max-Age=0';   // 세션이 끝났으면 표시도 지운다(다음부터 묻지 않음)
+      acctDraw();
+    }).catch(function () { acctDraw(); });
+  }
+  function loginOpen() {
+    var bg = document.createElement('div'); bg.className = 'aml-login-bg';
+    var f = document.createElement('form'); f.className = 'aml-login'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.noValidate = true;
+    var h = document.createElement('h2'); h.textContent = AML.t('acct.title'); f.appendChild(h);
+    var p0 = document.createElement('p'); p0.textContent = AML.t('acct.only'); f.appendChild(p0);
+    var mk = function (id, type, lab, ac) {
+      var l = document.createElement('label'); l.htmlFor = id; l.textContent = AML.t(lab); f.appendChild(l);
+      var i = document.createElement('input'); i.id = id; i.type = type; i.autocomplete = ac; i.required = true; f.appendChild(i); return i;
+    };
+    var em = mk('aml-login-email', 'email', 'acct.email', 'username'), pw = mk('aml-login-pw', 'password', 'acct.pw', 'current-password');
+    var kl = document.createElement('label'); kl.className = 'aml-login-keep';
+    var kp = document.createElement('input'); kp.type = 'checkbox'; kp.id = 'aml-login-keep'; kl.appendChild(kp); kl.appendChild(document.createTextNode(AML.t('acct.keep'))); f.appendChild(kl);
+    var msg = document.createElement('p'); msg.className = 'aml-login-msg'; msg.setAttribute('role', 'status'); f.appendChild(msg);
+    var row = document.createElement('div'); row.className = 'aml-login-row';
+    var cx = document.createElement('button'); cx.type = 'button'; cx.textContent = AML.t('acct.close');
+    var ok = document.createElement('button'); ok.type = 'submit'; ok.className = 'p'; ok.textContent = AML.t('acct.submit');
+    row.appendChild(cx); row.appendChild(ok); f.appendChild(row);
+    bg.appendChild(f); document.body.appendChild(bg);
+    var close = function () { if (bg.parentNode) bg.parentNode.removeChild(bg); };
+    cx.addEventListener('click', close);
+    bg.addEventListener('click', function (e) { if (e.target === bg) close(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!em.value.trim() || !pw.value) { (em.value.trim() ? pw : em).focus(); return; }
+      ok.disabled = true; msg.textContent = '…';
+      fetch('/api/auth/login', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: em.value.trim(), password: pw.value, keep: kp.checked }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          if (x.ok && x.j && x.j.ok !== false) { close(); ACCT.checked = false; acctCheck(); return; }
+          var c = x.j && x.j.error && x.j.error.code;
+          msg.textContent = AML.t(c === 'err.auth.locked' ? 'acct.err_locked' : c === 'err.auth.no_admin' ? 'acct.err_none' : 'acct.err_wrong');
+          ok.disabled = false; pw.value = ''; pw.focus();
+        }).catch(function () { msg.textContent = AML.t('err.network'); ok.disabled = false; });
+    });
+    setTimeout(function () { em.focus(); }, 0);
+  }
+
   AML.setLang(AML.pickLang(D.site.default_lang)).then(function () {
     AML.langSelect(langBox(), rerender);
-    render();
+    acctCheck();
+    // (E-3) 첫 화면이 곡·방명록·SNS 모음·검색 화면이면 그 꾸밈(views.css)을 받은 뒤 그린다(서버가 미리 그린 글은 그동안 그대로 보임)
+    if (VIEWS_ON[here().view]) viewsCss(render); else { render(); idle(function () { viewsCss(); }); }
     fillAds();
     loadFont();
   });

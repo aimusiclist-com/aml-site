@@ -22,5 +22,9 @@
   "desc.albums": "Álbuns de {artist}. Ouça em {site}.",
   "nf.title": "Página não encontrada",
   "nf.text": "Esta página não existe ou foi removida.",
-  "nf.home": "Ir para a página inicial"
+  "nf.home": "Ir para a página inicial",
+  "chips.label": "Gêneros",
+  "chips.all": "Tudo",
+  "chips.sub_all": "Tudo de {genre}",
+  "nav.singles": "Singles"
 }

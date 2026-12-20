@@ -1,7 +1,7 @@
 {
   "schema": "skin-1",
   "id": "velvet-stage",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "spec": "1.5",
   "name": {
     "en": "Velvet Stage",
@@ -14,7 +14,12 @@
     "ja": "一筋の光に照らされる歌声が主役の、小さく落ち着いたステージ。"
   },
   "mode": "dark",
-  "tags": ["dark", "plum", "vocal", "minimal"],
+  "tags": [
+    "dark",
+    "plum",
+    "vocal",
+    "minimal"
+  ],
   "author": "aimusiclist",
   "license": "CC0-1.0"
 }

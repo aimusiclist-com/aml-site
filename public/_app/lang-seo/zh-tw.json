@@ -22,5 +22,9 @@
   "desc.albums": "前往 {site} 探索 {artist} 的專輯。",
   "nf.title": "找不到頁面",
   "nf.text": "這個頁面不存在，或已被移除。",
-  "nf.home": "返回首頁"
+  "nf.home": "返回首頁",
+  "chips.label": "類型",
+  "chips.all": "全部",
+  "chips.sub_all": "全部{genre}",
+  "nav.singles": "單曲"
 }

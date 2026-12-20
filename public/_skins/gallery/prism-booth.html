@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12171f">
+<meta name="color-scheme" content="dark">
+<title>{{site_name}}</title>
+<style>
+:root{
+--aml-bg:#12171f;--aml-panel:#1e2634;--aml-panel-2:#303c50;--aml-text:#f1f5ff;--aml-muted:#c3cddd;--aml-line:#52627a;--aml-glass:#1e2634;
+--aml-accent:#b8e9ff;--aml-accent-fill:#b8e9ff;--aml-accent-ink:#102431;
+--aml-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Hiragino Sans",system-ui,"Segoe UI",Roboto,"Noto Sans Thai","Leelawadee UI","Noto Sans Devanagari","Nirmala UI",sans-serif;
+--aml-hero-a:8%;--aml-art-shadow:none;--aml-viz-style:dots;--aml-viz-color:#b8e9ff;--aml-viz-opacity:.16;--aml-viz-gap:3px;
+--aml-max:1320px;--aml-player-left:0;--aml-modal-bg:#1e2634;--aml-modal-text:#f1f5ff;--aml-card-bg:#1e2634;--aml-footer-color:#c3cddd;--aml-social-color:#f1f5ff;--aml-ext-color:#c3cddd;--aml-rank-up:#b8e9ff;--aml-rank-down:#c3cddd;--aml-rank-w:48px;--aml-plays-color:#c3cddd;--aml-like-color:#b8e9ff;--aml-tools-w:auto;--aml-error:#ffbcb5;color-scheme:dark;
+}
+body.aml-kit{margin:0;background:var(--aml-bg);color:var(--aml-text);line-height:1.6}
+.pri-shell{width:min(100%,1440px);margin:auto;padding:clamp(12px,3vw,40px);box-sizing:border-box;min-width:0}
+.pri-shell>*{min-width:0}
+.pri-shell .aml-banner{margin:0 0 14px;max-width:100%}.pri-shell .aml-banner-img{width:100%;height:auto;max-height:250px;object-fit:cover}
+.aml-kit .pri-shell .aml-content{padding:0 0 30px;max-width:none;min-width:0;overflow-wrap:anywhere}
+.aml-kit .pri-shell .aml-section{min-width:0;margin:0 0 28px}
+.aml-kit .pri-shell .aml-section-title{font-size:clamp(21px,2.5vw,32px);font-weight:750;letter-spacing:-.035em;line-height:1.25;gap:8px;min-width:0}
+.pri-shell .aml-section-title>span:first-child{min-width:0;overflow-wrap:anywhere}
+.pri-shell .aml-more-link{min-height:44px;display:inline-flex;align-items:center;white-space:normal;font-size:12px;letter-spacing:0}
+.pri-shell .aml-sort{max-width:100%;flex-wrap:wrap;white-space:normal}.pri-shell .aml-sort-btn{min-height:44px;white-space:normal}.pri-shell .aml-sort-btn.is-on{text-decoration:underline;text-underline-offset:4px}
+.aml-kit .pri-shell .aml-menu{flex-wrap:wrap;overflow:visible;min-width:0;margin:0}
+.aml-kit .pri-shell .aml-menu-item{height:auto;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35;color:var(--aml-text)}
+.pri-shell .aml-search,.pri-shell .aml-search-form{width:100%;min-width:0;max-width:100%}
+.pri-shell .aml-search-input,.pri-shell .aml-search-input:focus{width:100%;min-width:0;max-width:100%;height:44px;padding-right:10px;color:var(--aml-text);background:var(--aml-panel);border:1px solid var(--aml-line);cursor:text}
+.pri-shell .aml-search-input::placeholder{color:var(--aml-muted);opacity:1}
+.pri-shell .aml-lang{min-width:0}.aml-kit .pri-shell .aml-lang-select{height:44px;max-width:100%;border:1px solid var(--aml-line)}
+.aml-kit .pri-shell .aml-hero-name{display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:anywhere}
+.pri-shell .aml-hero-meta,.pri-shell .aml-hero-desc{overflow-wrap:anywhere;min-width:0}
+.pri-shell .aml-hero-desc{color:var(--aml-muted)}
+.pri-shell .aml-hero-more{position:static;background:none;padding:0 4px;min-height:44px;color:var(--aml-accent);text-decoration:underline}
+.aml-kit .pri-shell .aml-hero .aml-socials{flex-wrap:wrap;overflow:visible;gap:4px 10px}
+.pri-shell .aml-socials a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.pri-shell .aml-hero-actions,.pri-shell .aml-song-actions,.pri-shell .aml-song-tools{flex-wrap:wrap;min-width:0}
+.aml-kit .pri-shell .aml-btn,.aml-kit .pri-shell .aml-play-all{height:auto;min-height:44px;padding:10px 16px;white-space:normal;max-width:100%;line-height:1.35}
+.aml-kit .pri-shell .aml-track-main,.aml-kit .pri-shell .aml-track.has-tools .aml-track-main{display:contents;padding:0}
+.aml-kit .pri-shell .aml-track-title,.aml-kit .pri-shell .aml-track-artist,.aml-kit .pri-shell .aml-genres{min-width:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;margin:0}
+.aml-kit .pri-shell .aml-genres::before{content:none}
+.aml-kit .pri-shell .aml-track-time,.aml-kit .pri-shell .aml-track>.aml-plays{min-width:0;white-space:normal;overflow-wrap:anywhere;justify-self:end;margin:0;font-size:12px;font-variant-numeric:tabular-nums;color:var(--aml-muted)}
+.aml-kit .pri-shell .aml-track-tools{position:static;transform:none;margin:0;min-width:0;max-width:100%;display:flex;flex-wrap:wrap;gap:0;justify-content:flex-end}
+.pri-shell .aml-tool{width:44px;height:44px;min-width:44px;opacity:1}
+.pri-shell .aml-tool.aml-like{width:auto;min-width:44px;padding:0 5px}
+.pri-shell .aml-load-more,.pri-shell .aml-gb-submit,.pri-shell .aml-gb-num,.pri-shell .aml-gb-arrow{min-height:44px;min-width:44px}
+.aml-kit .pri-shell .aml-album{max-width:200px;min-width:0}.aml-kit .pri-shell .aml-album-cover{max-width:200px}
+.aml-kit .pri-shell .aml-album-title,.aml-kit .pri-shell .aml-album-artist{white-space:normal;overflow-wrap:anywhere}
+.pri-shell .aml-album-info,.pri-shell .aml-song-info{min-width:0}
+.pri-shell .aml-song-lyrics-text{max-width:65ch;overflow-wrap:anywhere;line-height:1.75}
+.pri-shell .aml-gb-pager{flex-wrap:wrap}
+.pri-shell .aml-content :where(article,section,form,fieldset){min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+.pri-shell .aml-content :where(article) :where(p,li,blockquote){white-space:pre-wrap;overflow-wrap:anywhere}
+.pri-shell .aml-content :where(form) :where(input:not([type]),input[type="text"],input[type="email"],input[type="password"],input[type="url"],input[type="search"],textarea,select){min-width:0;max-width:100%;min-height:44px;box-sizing:border-box;font-size:16px;color:var(--aml-text);background:var(--aml-panel);border:1px solid var(--aml-line)}
+.pri-shell .aml-content :where(form) textarea{width:100%;min-height:120px;resize:vertical}
+.pri-shell .aml-content :where(form) :where(button,input[type="submit"]){min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.pri-shell .aml-content :where(table){width:100%;table-layout:fixed;border-collapse:collapse}.pri-shell .aml-content :where(th,td){padding:8px 4px;border-bottom:1px solid var(--aml-line);text-align:start;overflow-wrap:anywhere}
+.pri-shell .aml-content :where(article) :where(img,video){max-width:100%;height:auto}.pri-shell .aml-content :where(article) a{color:var(--aml-accent);overflow-wrap:anywhere}
+.pri-foot{border-top:1px solid var(--aml-line);min-width:0}.aml-kit .pri-shell .aml-footer{padding:14px 0;color:var(--aml-footer-color);opacity:1}.pri-shell .aml-footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.pri-shell :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--aml-accent);outline-offset:2px}
+html:lang(ko) .pri-shell,html:lang(ja) .pri-shell,html:lang(ko) .pri-shell .aml-track-title,html:lang(ja) .pri-shell .aml-track-title{line-height:1.6}
+@media(prefers-reduced-motion:reduce){.pri-shell *,.pri-shell *::before,.pri-shell *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.pri-deck{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:12px;margin-bottom:24px;align-items:stretch}
+.pri-banner{grid-column:1/-1;min-width:0}.pri-identity{position:relative;isolation:isolate;min-width:0;background:linear-gradient(140deg,#243b4c,#202638 60%,#2c2944);border-radius:6px 32px 6px 6px;border:1px solid var(--aml-line);overflow:hidden}
+.pri-identity::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 17px,rgb(184 233 255/.035) 17px 18px)}
+.pri-identity::after{content:"";position:absolute;top:16px;left:0;width:4px;height:56px;background:linear-gradient(#b8e9ff,#bc9bfc,#f3adbd);pointer-events:none}
+.aml-kit .pri-identity .aml-hero{background:none;padding:clamp(16px,2.8vw,38px)}
+.aml-kit .pri-identity .aml-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,112px);grid-template-areas:"name pic" "meta pic" "desc desc" "act act" "soc soc";gap:7px 20px;max-width:none;text-align:left}
+.aml-kit .pri-identity .aml-hero-name{font:850 clamp(32px,4.7vw,68px)/1.03 var(--aml-font);letter-spacing:-.06em;text-wrap:balance;animation:pri-rise .65s ease-out both}
+.aml-kit .pri-identity .aml-profile{grid-row:auto;width:100%;height:auto;aspect-ratio:1;max-width:112px;border-radius:5px 22px 5px 5px;box-shadow:5px 5px 0 #536383,10px 10px 0 #384559;object-fit:cover}
+.aml-kit .pri-identity .aml-profile.is-letter{display:grid;place-items:center;font-size:48px;font-weight:800}
+.pri-identity .aml-hero-meta{font:600 12px/1.6 ui-monospace,Consolas,var(--aml-font);color:var(--aml-accent)}
+.pri-identity .aml-hero-actions .aml-btn{flex:1 1 110px;border-radius:6px}
+.pri-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:12px;background:var(--aml-panel);padding:clamp(12px,2vw,22px);border:1px solid var(--aml-line);border-radius:6px 6px 32px 6px}
+.aml-kit .pri-nav .aml-menu{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.aml-kit .pri-nav .aml-menu-item{display:flex;gap:8px;align-items:center;justify-content:flex-start;padding:8px 10px;background:var(--aml-panel-2);border:1px solid var(--aml-line);border-radius:5px;font-size:13px;font-weight:700}
+.pri-nav .aml-menu-item::before{content:"";width:4px;height:16px;border-radius:1px;background:var(--aml-muted);flex:none}
+.aml-kit .pri-nav .aml-menu-item.is-active{color:var(--aml-accent-ink);background:var(--aml-accent-fill);border-color:var(--aml-accent-fill)}
+.pri-nav .aml-menu-item.is-active::before{background:var(--aml-accent-ink)}
+.pri-nav .aml-search-input{border-radius:5px}
+.pri-main{min-width:0}
+.aml-kit .pri-shell .aml-section-title{padding:6px 0 10px;border-bottom:1px solid var(--aml-line)}
+.aml-kit .pri-shell .aml-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.aml-kit .pri-shell .aml-track,.aml-kit .pri-shell .aml-track.has-plays{display:grid;grid-template-columns:88px minmax(0,1fr) auto;grid-template-areas:"art title title" "art who who" "art tags tags" "time plays plays" "tools tools tools";gap:5px 10px;height:auto;min-height:180px;align-items:start;padding:12px;border:1px solid var(--aml-line);border-radius:6px 22px 6px 6px;background:var(--aml-panel);overflow:hidden}
+.aml-kit .pri-shell .aml-track:hover{background:var(--aml-panel-2)}
+.aml-kit .pri-shell .aml-track.is-playing{background:color-mix(in srgb,var(--aml-accent) 7%,var(--aml-panel));border-color:var(--aml-accent);box-shadow:inset 0 -4px 0 var(--aml-accent)}
+.aml-kit .pri-shell .aml-track.is-playing .aml-track-title{color:var(--aml-accent);text-decoration:underline;text-underline-offset:3px}
+.aml-kit .pri-shell .aml-play{width:88px;height:88px;min-width:44px;min-height:44px;border:1px solid var(--aml-line);border-radius:4px 14px 4px 4px;align-self:center}
+.aml-kit .pri-shell .aml-track-title{font-size:19px;font-weight:790;line-height:1.25;align-self:end}
+.aml-kit .pri-shell .aml-track-artist,.aml-kit .pri-shell .aml-genres{font-size:12px;color:var(--aml-muted);align-self:start}
+.aml-kit .pri-shell .aml-track-time{justify-self:start;font-family:ui-monospace,Consolas,var(--aml-font)}
+.aml-kit .pri-shell .aml-track-tools{border-top:1px solid var(--aml-line);padding-top:2px}
+.aml-kit .pri-shell .aml-albums.aml-albums,.aml-kit .pri-shell .aml-view-home-albums .aml-albums.aml-albums{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),200px));gap:10px;overflow:visible;scroll-snap-type:none}
+.aml-kit .pri-shell .aml-album{padding:8px;border:1px solid var(--aml-line);border-radius:5px 18px 5px 5px;box-sizing:border-box;background:var(--aml-panel)}
+.aml-kit .pri-shell .aml-album-cover{border-radius:3px 12px 3px 3px}.aml-kit .pri-shell .aml-album-title{font-size:15px}
+.aml-kit .pri-shell .aml-view-song{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.aml-kit .pri-shell .aml-song-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-items:start;gap:18px;background:linear-gradient(140deg,#243b4c,var(--aml-panel));border:1px solid var(--aml-line);border-radius:6px 32px 6px 6px;margin:0;padding:clamp(12px,3vw,28px);text-align:left}
+.aml-kit .pri-shell .aml-song-art{width:min(100%,200px);height:auto;aspect-ratio:1;max-width:200px;border-radius:5px 22px 5px 5px;box-shadow:6px 6px 0 #536383}
+.aml-kit .pri-shell .aml-song-title{font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-.045em}
+.pri-shell .aml-song-lyrics{padding:clamp(12px,3vw,28px);border:1px solid var(--aml-line);background:var(--aml-panel);border-radius:6px 6px 32px 6px;min-width:0}
+.pri-shell .aml-song-more{grid-column:1/-1;min-width:0}.pri-shell .aml-song-actions{justify-content:flex-start}
+@keyframes pri-rise{from{opacity:.7;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-width:1060px){.aml-kit .pri-shell .aml-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.pri-deck{grid-template-columns:minmax(0,1fr)}.aml-kit .pri-shell .aml-view-song{display:block}.pri-shell .aml-song-lyrics,.pri-shell .aml-song-more{margin-top:16px}}
+@media(max-width:560px){.pri-deck{gap:8px}.aml-kit .pri-identity .aml-hero-in{grid-template-columns:minmax(0,1fr) 76px;gap:8px 12px}.aml-kit .pri-identity .aml-hero-name{font-size:clamp(29px,9vw,48px)}.aml-kit .pri-identity .aml-profile{max-width:76px;box-shadow:4px 4px 0 #536383,7px 7px 0 #384559}.pri-nav{padding:10px}.aml-kit .pri-nav .aml-menu-item{padding:7px;font-size:12px}.aml-kit .pri-shell .aml-list{grid-template-columns:minmax(0,1fr);gap:9px}.aml-kit .pri-shell .aml-track,.aml-kit .pri-shell .aml-track.has-plays{grid-template-columns:70px minmax(0,1fr) auto;min-height:0;padding:10px;gap:4px 9px}.aml-kit .pri-shell .aml-play{width:70px;height:70px}.aml-kit .pri-shell .aml-track-title{font-size:18px}.aml-kit .pri-shell .aml-albums.aml-albums,.aml-kit .pri-shell .aml-view-home-albums .aml-albums.aml-albums{grid-template-columns:repeat(2,minmax(0,200px))}}
+@media(max-width:360px){.pri-nav{grid-template-columns:minmax(0,1fr)}.aml-kit .pri-nav .aml-menu{grid-column:1;grid-template-columns:minmax(0,1fr)}.aml-kit .pri-identity .aml-hero-in{grid-template-columns:minmax(0,1fr) 64px}.aml-kit .pri-shell .aml-track,.aml-kit .pri-shell .aml-track.has-plays{grid-template-columns:56px minmax(0,1fr) auto}.aml-kit .pri-shell .aml-play{width:56px;height:56px}}
+
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:10px}
+.aml-gchip.is-on{box-shadow:0 0 0 2px rgb(184 233 255/.35)}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:14px;background:var(--aml-panel)}
+.aml-kit .aml-song-art{border-radius:14px}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:14px;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:14px;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:14px}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
+</style>
+</head>
+<body class="aml-kit">
+<div class="pri-shell"><div class="pri-deck"><div class="pri-banner">{{banner}}</div><div class="pri-identity">{{hero}}</div><div class="pri-nav">{{menu}}{{lang_select}}</div></div><div class="pri-main">{{ad_top}}{{content}}</div><div class="pri-foot">{{footer}}</div></div>{{player}}
+</body>
+</html>

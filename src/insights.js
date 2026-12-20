@@ -16,7 +16,7 @@
 //        한 줄씩이라 쓰기는 마지막 줄만 바꾸거나 붙이고(전체를 풀지 않음), 관리 API 는 줄을 쉼표로 이어 보낸다(CPU 거의 0).
 // [보기] GET /api/admin/insights?months=N — 저장본만 모아서 (그래프·정렬·새 통계는 모두 브라우저가 계산)
 // -----------------------------------------------------------------------------
-import { apiBase, nowIso } from './common.js';
+import { apiBase, nowIso, siteBox } from './common.js';
 import { loadAml } from './aml.js';
 import { slotOf } from './fields.js';
 import { hostsOf, SK, STATS_VISITS, aeOn } from './stats.js';
@@ -138,28 +138,28 @@ export function cleanNews(d) {
 // ── 2. 받기 (cron 1분마다 부름 — 거의 항상 바로 끝난다) ───────────────────────────────
 export const feedBase = (env) => (env.AML_FEED_BASE ? String(env.AML_FEED_BASE) : apiBase(env).replace(/\/api\/v\d+$/, '') + '/feed').replace(/\/+$/, '');
 export const feedSlot = (seed) => 45 + (slotOf(String(seed) + ':feed') % (1440 - 45));   // 00:45 ~ 23:59 UTC (aimusiclist 가 00:30 뒤 만든다)
-let fmem = { done: '', wait: '', next: 0, slot: null };
+const FB = (env) => siteBox(env, 'feed', () => ({ done: '', wait: '', next: 0, slot: null }));   // MS-1 사이트마다
 async function slotNow(env) {
-  if (fmem.slot !== null) return fmem.slot;
+  if (FB(env).slot !== null) return FB(env).slot;
   const { data } = await loadAml(env);
-  fmem.slot = feedSlot(env.AML_SITE_ID || (data && (data.site_id || data.origin)) || 'aml');
-  return fmem.slot;
+  FB(env).slot = feedSlot(env.AML_SLOT_SEED || env.AML_SITE_ID || (data && (data.site_id || data.origin)) || 'aml');
+  return FB(env).slot;
 }
 export async function cronFeed(env, scheduledTime, force) {
   const now = new Date(scheduledTime || Date.now());
   const today = ymd(now);
   const minute = now.getUTCHours() * 60 + now.getUTCMinutes();
   if (!force) {
-    if (fmem.done === today) return null;
-    if (fmem.wait === today && minute < fmem.next) return null;   // 오늘 내 분을 기다리는 중 (R2 를 읽지 않는다)
+    if (FB(env).done === today) return null;
+    if (FB(env).wait === today && minute < FB(env).next) return null;   // 오늘 내 분을 기다리는 중 (R2 를 읽지 않는다)
   }
   const st = (await getJson(env, FK.st)) || {};
-  if (!force && st.tried === today) { fmem.done = today; return null; }
+  if (!force && st.tried === today) { FB(env).done = today; return null; }
   const slot = await slotNow(env);
   const have = !!(st.ins && st.ins.ok_at);
-  if (!force && have && minute < slot) { fmem.wait = today; fmem.next = slot; return null; }   // 처음(받은 적 없음)이면 바로
+  if (!force && have && minute < slot) { FB(env).wait = today; FB(env).next = slot; return null; }   // 처음(받은 적 없음)이면 바로
   const out = await refreshFeed(env, st, today);
-  fmem.done = today;
+  FB(env).done = today;
   return out;
 }
 async function getFeed(env, name, old, hasDoc, max, clean) {

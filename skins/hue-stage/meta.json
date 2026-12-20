@@ -1,0 +1,26 @@
+{
+  "schema": "skin-1",
+  "id": "hue-stage",
+  "version": "1.0.0",
+  "spec": "1.5",
+  "name": {
+    "en": "Hue Stage",
+    "ko": "휴 스테이지",
+    "ja": "ヒュー・ステージ"
+  },
+  "description": {
+    "en": "The top of the page takes the colour of the artist's picture: huge title, white Play pill, lyrics beside more songs.",
+    "ko": "페이지 위쪽이 아티스트 사진의 색으로 물들어요. 큰 제목, 흰 재생 알약, 가사 옆에 다른 곡.",
+    "ja": "ページ上部がアーティスト写真の色に染まります。大きなタイトル、白い再生ボタン、歌詞の隣に他の曲。"
+  },
+  "mode": "dark",
+  "tags": [
+    "pop",
+    "indie",
+    "stage",
+    "colour",
+    "lyrics"
+  ],
+  "author": "aimusiclist",
+  "license": "CC0-1.0"
+}

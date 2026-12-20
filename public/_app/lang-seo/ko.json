@@ -21,5 +21,9 @@
   "desc.albums": "{artist}의 앨범. {site}에서 들어 보세요.",
   "nf.title": "페이지를 찾을 수 없습니다",
   "nf.text": "없는 페이지이거나 지워진 페이지입니다.",
-  "nf.home": "첫 화면으로 가기"
+  "nf.home": "첫 화면으로 가기",
+  "chips.label": "장르",
+  "chips.all": "전체",
+  "chips.sub_all": "{genre} 전체",
+  "nav.singles": "싱글"
 }

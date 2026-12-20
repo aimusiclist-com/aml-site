@@ -9,6 +9,7 @@
 <style>
   /* Ivory Atelier: warm paper, editorial type and quiet gallery spacing. */
   :root {
+    --aml-viz-style: wave;
     --aml-bg: #FAF8F2;
     --aml-panel: #FFFFFF;
     --aml-panel-2: #F0EDE5;
@@ -45,10 +46,10 @@
     border-bottom: 1px solid var(--aml-line);
   }
   .aml-kit .aml-hero-in {
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: 160px minmax(0, 1fr);
     column-gap: 20px;
   }
-  .aml-kit .aml-hero .aml-profile { width: 88px; height: 88px; }
+  .aml-kit .aml-hero .aml-profile { width: 160px; height: 160px; }
   .aml-kit .aml-hero-name {
     font-family: Georgia, "Times New Roman", ui-serif, serif;
     font-size: 36px;
@@ -132,10 +133,10 @@
   @media (max-width: 733px) {
     .aml-kit .aml-hero { padding: 12px 16px; }
     .aml-kit .aml-hero-in {
-      grid-template-columns: 72px minmax(0, 1fr);
+      grid-template-columns: 88px minmax(0, 1fr);
       column-gap: 12px;
     }
-    .aml-kit .aml-hero .aml-profile { width: 72px; height: 72px; }
+    .aml-kit .aml-hero .aml-profile { width: 88px; height: 88px; }
     .aml-kit .aml-hero-name { font-size: 20px; }
     .aml-kit .aml-section-title { font-size: 18px; }
     .aml-kit .aml-track { height: 68px; }
@@ -144,6 +145,18 @@
       gap: 20px 12px;
     }
   }
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:2px}
+.aml-gchip{font-weight:500;letter-spacing:.04em}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:4px;background:var(--aml-panel)}
+.aml-kit .aml-song-art{border-radius:4px}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:4px;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:4px;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:4px}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
 </style>
 </head>
 <body class="aml-kit">

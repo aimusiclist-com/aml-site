@@ -34,6 +34,13 @@ export function vLangs(v) {
   if (v.length > 1 && v.includes('zxx')) fail(422, 'err.track.langs_zxx');
   return v.slice();
 }
+// (ALBUM-LANG, 11-27) 앨범 언어: 곡 언어 목록의 코드 하나(연주곡 zxx·기타 mis 포함). null·'' = 지정 안 함(칸 지우기), 목록에 없으면 400.
+export function vAlbumLang(v) {
+  if (v == null || v === '') return null;
+  if (typeof v !== 'string' || !SONG_LANG_SET.has(v)) fail(400, 'err.request.invalid', { field: 'lang' });
+  return v;
+}
+export function albumLangOk(v) { return typeof v === 'string' && SONG_LANG_SET.has(v); }
 // catalog에 넣을 값 (저장된 값이 규칙에 맞을 때만, 아니면 undefined = 필드를 넣지 않는다)
 export function langsForCatalog(v) {
   if (!Array.isArray(v) || !v.length || v.length > 2) return undefined;

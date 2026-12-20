@@ -8,6 +8,7 @@
 <title>{{site_name}}</title>
 <style>
 :root {
+    --aml-viz-style: wave;
   --aml-bg:#F4F1FA; --aml-panel:#FFFFFF; --aml-panel-2:#EDE8F5;
   --aml-text:#2B2640; --aml-muted:#5E5875; --aml-line:#E3DDF0;
   --aml-glass:rgb(244 241 250 / .98);
@@ -32,10 +33,10 @@
   border-radius:20px; box-shadow:none;
 }
 .aml-kit .aml-hero-in {
-  grid-template-columns:88px minmax(0,1fr); column-gap:20px;
+  grid-template-columns:160px minmax(0,1fr); column-gap:20px;
 }
 .aml-kit .aml-hero .aml-profile {
-  width:88px; height:88px; border-radius:50%; object-fit:cover;
+  width:160px; height:160px; border-radius:50%; object-fit:cover;
 }
 .aml-kit .aml-hero-name {
   font-size:36px; line-height:1.12; font-weight:700;
@@ -104,9 +105,9 @@
     margin:8px 12px 0; padding:10px 13px; border-radius:20px;
   }
   .aml-kit .aml-hero-in {
-    grid-template-columns:64px minmax(0,1fr); column-gap:12px;
+    grid-template-columns:88px minmax(0,1fr); column-gap:12px;
   }
-  .aml-kit .aml-hero .aml-profile { width:64px; height:64px; }
+  .aml-kit .aml-hero .aml-profile { width:88px; height:88px; }
   .aml-kit .aml-hero-name { font-size:25px; }
   .aml-kit .aml-hero-desc { margin-top:3px; line-height:1.45; }
   .aml-kit .aml-hero-actions { margin-top:5px; }
@@ -116,6 +117,17 @@
     grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px;
   }
 }
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:999px}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:24px;background:var(--aml-panel)}
+.aml-kit .aml-song-art{border-radius:24px}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:24px;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:24px;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:24px}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
 </style>
 </head>
 <body class="aml-kit">

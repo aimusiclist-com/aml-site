@@ -31,7 +31,7 @@
   var SPRITE = '/_app/socials.svg?v=1';   // SNS 아이콘 (src/ui.js SOCIAL_SPRITE 와 같게)
   var S = {
     status: null, state: null, ui: null, gIdx: null, mains: [], usage: null,
-    editTrack: null, albumDraft: null, tab: 'tracks', q: '', skinView: 'inst',   // 3-10 스킨 탭 [설치된 스킨 | 둘러보기]
+    editTrack: null, albumDraft: null, tab: 'site', q: '', skinView: 'inst',   // 3-10 스킨 탭 [설치된 스킨 | 둘러보기]
     up: { items: [], running: false }, setupAccount: '',
     songLangs: [], socials: [], socialMax: 5, socialMaxUrl: 200,   // 3-7 목록 (정적 JSON)
     sel: {}, onlyNoLang: false, sns: null,                          // 3-7 여러 곡 선택 · 곡 언어 없는 곡만 · SNS 입력 중인 칸
@@ -71,16 +71,19 @@
     var d = new Date(iso); if (isNaN(d)) return '';
     try { return d.toLocaleString(AML.lang, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return d.toISOString(); }
   }
-  function toast(msg, isErr) {
+  function toast(msg, isErr, ms) {   // ms = 떠 있는 시간(없으면 오류 6초·보통 2.5초)
     var el = $('toast');
     el.textContent = msg; el.className = isErr ? 'err' : ''; el.hidden = false;
-    clearTimeout(toast.tm); toast.tm = setTimeout(function () { el.hidden = true; }, isErr ? 6000 : 2500);
+    clearTimeout(toast.tm); toast.tm = setTimeout(function () { el.hidden = true; }, ms || (isErr ? 6000 : 2500));
   }
+  // (RENAME-NOTE 3.79.0, 형 12-19) 곡 이름을 바꿔 저장하면 「퍼지는 데 30분쯤」 알림 4.5초 (버그 아님: 알림 1~2분 → 우리사이트 곡 목록 10분 → PC판·앱 10분)
+  function renameNote() { toast(t('rename.spread'), false, 4500); }
   function fail(e) { toast(AML.errText(e && e.code ? e : null), true); }
   function applyTexts(root) {
     var els = (root || document).querySelectorAll('[data-t]');
     for (var i = 0; i < els.length; i++) els[i].textContent = t(els[i].getAttribute('data-t'));
     document.title = t('admin.title');
+    var st = $('su-terms'); if (st) st.href = 'https://aimusiclist.com/legal/terms' + (AML.lang && AML.lang !== 'en' ? '.' + AML.lang : '') + '.html';   // (LAW) 화면 언어의 약관
     // 안내 목록 (토큰 만들기, 비밀번호 분실)
     $('token-guide').innerHTML = ['token.guide.1', 'token.guide.2', 'token.guide.3', 'token.guide.4', 'token.guide.5'].map(function (k, i) {
       return '<li>' + esc(t(k)) + (i === 0 ? ' <a class="btn small primary" target="_blank" rel="noopener noreferrer" href="' + esc(TOKEN_URL) + '" data-help="help.setup.token_open">' + esc(t('token.guide.open')) + ' ↗</a>' : '') + '</li>';
@@ -112,6 +115,7 @@
           var data = null; try { data = txt ? JSON.parse(txt) : {}; } catch (e) { data = {}; }
           if (res.ok && data.ok !== false) return data;
           var err = (data && data.error) || { code: res.status === 404 ? 'err.not_found' : 'err.server', params: {} };
+          if (res.ok && data.ok === false) try { Object.defineProperty(err, 'body', { value: data }); } catch (e) { /* */ }   // (USAGE-WARN) 200 + ok:false 의 나머지 칸(사용량 last·flag)도 넘김
           // M-5: "현재 비밀번호가 틀림"은 로그아웃이 아니다 (전에는 계정 저장에서 비밀번호 칸이 비면 로그인 화면으로 튕겼다)
           if (res.status === 401 && /^\/api\/admin\//.test(path) && err.code !== 'err.auth.wrong_password') { toLogin(t('err.auth.required')); throw err; }
           if (res.status === 409 && err.code === 'err.conflict' && !retried) {   // 동시 수정 → 다시 불러와서 한 번 더
@@ -124,23 +128,30 @@
   }
 
   // ── 상태 불러오기 ─────────────────────────────────────────────────────────
-  function normalizeState(raw) {
-    var tracks = (raw.tracks || []).map(function (x) {
+  function normTrack(x) {
       return {
         id: x.id, title: x.title || '', artist: x.artist || null, genres: x.genres || [], duration: x.duration | 0,
-        has_audio: !!x.has_audio, aml: !!x.aml, img: x.img || 0, size: x.size || 0,
+        has_audio: !!x.has_audio, aml: !!x.aml, hide: !!x.hide, img: x.img || 0, size: x.size || 0,   // VIS3 hide = 비공개
         img_v: x.img_v || '', lyrics_v: x.lyrics_v || '',   // 3-6: 직접 올린 곡 이미지·가사 (내용 해시)
+        prompt_v: /^[0-9a-f]{8}$/.test(x.prompt_v || '') ? x.prompt_v : '', prompt_priv: x.prompt_priv === true,   // (PROMPT-1) 글은 편집을 열 때 받아 옴
         img_lg_v: x.img_lg_v || '',   // 3-16: 같은 자르기로 만든 큰 그림 (없으면 옛 곡 — 안내 한 줄)
         langs: Array.isArray(x.langs) && x.langs.length ? x.langs.slice(0, 2) : null,   // 3-7 곡 언어 (없으면 null)
         ai_tool: typeof x.ai_tool === 'string' && AI_RE.test(x.ai_tool) ? x.ai_tool : '',   // 3-20 만든 AI 툴 (없으면 '')
+        vocal: ['f', 'm', 'duet', 'inst'].indexOf(x.vocal) >= 0 ? x.vocal : '', bgm_off: x.bgm_off === true,   // (BGM-SEARCH) 보컬 · 배경음악 허락에서 빼기
         ext: x.ext && typeof x.ext === 'object' && !Array.isArray(x.ext) ? x.ext : {},     // 3-8 확장 항목 값
-        created_at: x.created_at || '',   // 3-15 분석 탭 (최근 업로드순·신곡 출발)
+        created_at: x.created_at || '',   // (STUDIO-WEB) 곡 목록 최신순
       };
-    });
-    var albums = (raw.albums || []).map(function (x) {
-      return { id: x.id, title: x.title || '', artist: x.artist || null, track_ids: x.track_ids || [], has_cover: !!x.has_cover, cover_v: x.cover_v || '', aml: !!x.aml,
-        desc: typeof x.desc === 'string' ? x.desc : '', pub_at: typeof x.pub_at === 'string' ? x.pub_at : '' };   // 3-24 소개글 · 예약 공개 시각(UTC)
-    });
+  }
+  function normAlbum(x) {
+      return { id: x.id, title: x.title || '', artist: x.artist || null, track_ids: x.track_ids || [], has_cover: !!x.has_cover, cover_v: x.cover_v || '', aml: !!x.aml, hide: !!x.hide,
+        desc: typeof x.desc === 'string' ? x.desc : '', pub_at: typeof x.pub_at === 'string' ? x.pub_at : '',
+        lang: typeof x.lang === 'string' ? x.lang : '', created_at: x.created_at || '' };   // (ALBUM-LANG) 앨범 언어   // 3-24 소개글 · 예약 공개 시각(UTC)   // (STUDIO-WEB) 최신순
+  }
+  // (STUDIO-WEB) 서버가 돌려준 곡·앨범 하나를 화면 자료에 그대로 덮기 (다시 불러오기 없이)
+  function mergeInto(dst, src) { Object.keys(dst).forEach(function (k) { delete dst[k]; }); Object.keys(src).forEach(function (k) { dst[k] = src[k]; }); return dst; }
+  function normalizeState(raw) {
+    var tracks = (raw.tracks || []).map(normTrack);
+    var albums = (raw.albums || []).map(normAlbum);
     var site = raw.site || {};
     if (!Array.isArray(site.artists)) site.artists = [];
     site.ads = site.ads || {};
@@ -148,7 +159,7 @@
     S.sns = null;   // 3-7: SNS 입력 칸은 서버 값으로 다시 만든다
     if (!site.ext || typeof site.ext !== 'object' || Array.isArray(site.ext)) site.ext = {};
     return { site: site, tracks: tracks, albums: albums, config: raw.config || {}, aml: raw.aml || {}, account: raw.account || null, domain: raw.domain || {},
-      fields: normFields(raw.fields), app: raw.app || {}, news_last: raw.news_last || null };   // 3-8 · 3-15 가장 새 aimusiclist 소식 (분석 탭 점)
+      fields: normFields(raw.fields), app: raw.app || {}, news_last: raw.news_last || null, multi: raw.multi || null, gb_remote: raw.gb_remote === true };   // (GB-MODE) gb_remote   // MS-1   // 3-8 · 3-15 가장 새 aimusiclist 소식 (분석 탭 점)
   }
   function reload() {
     return Promise.all([api('GET', '/api/admin/state'), api('GET', '/api/admin/ui')]).then(function (r) {
@@ -183,7 +194,7 @@
       if (gi) return gi;
       $('genre-note').hidden = false;
       return fetch('/_app/genres-sample.json').then(function (r) { return r.json(); }).then(genreIndex);
-    }).then(function (gi) { S.gIdx = gi.idx; S.mains = gi.mains; });
+    }).then(function (gi) { S.gIdx = gi.idx; S.mains = gi.mains; tcLoad(); });   // (TITLE-CODE) 코드표도 미리
   }
   // 3-7 곡 언어·SNS 목록 (정적 파일. 실패해도 화면은 열리고 그 기능만 빈 목록)
   function loadLists() {
@@ -325,12 +336,41 @@
       langOptions(second, 'second') + '</select></div><div></div></div>' +
       (help ? '<p class="muted" style="margin:4px 0 0">' + esc(t('track.lang.help')) + '</p>' : '');
   }
+  // (ALBUM-LANG, 11-27) 앨범 언어: 곡 언어 목록의 코드 하나. 처음 값 = 곡들의 첫 언어 중 가장 많은 것(같으면 앞 곡 것)
+  function albLangGuess(items) {
+    var n = {}, order = [];
+    (items || []).forEach(function (l) { var c = l && l[0]; if (!c) return; if (!n[c]) { n[c] = 0; order.push(c); } n[c]++; });
+    var best = '';
+    order.forEach(function (c) { if (!best || n[c] > n[best]) best = c; });
+    return best;
+  }
+  function albLangOfTracks(ids) { return albLangGuess((ids || []).map(function (id) { var x = trackById(id); return x && x.langs; })); }
+  // (VIS-2) 앨범 목록 「N곡」 앞 언어 칩 — 관리 화면 언어로 된 이름(zxx 연주곡 · mis 기타). 앨범 언어가 없으면 곡 언어로 흐리게, 그것도 없으면 칩 없음
+  function langLabel(code) {
+    if (code === 'zxx') return t('albumlang.zxx');
+    if (code === 'mis') return t('albumlang.mis');
+    try { var dn = new Intl.DisplayNames([AML.lang || 'en'], { type: 'language' }).of(code); if (dn && dn !== code) return dn.charAt(0).toLocaleUpperCase(AML.lang || 'en') + dn.slice(1); } catch (e) { /* 옛 브라우저 */ }
+    return langName(code);
+  }
+  function albLangChip(a) {
+    var c = a.lang || '', guess = !c;
+    if (guess) c = albLangOfTracks(a.track_ids);
+    if (!c) return '';
+    return '<span class="tag alb-lang' + (guess ? ' guess' : '') + '" title="' + esc(t(guess ? 'albumlang.guess' : 'album.lang.label')) + '"' + (guess ? ' style="opacity:.55"' : '') + '>' + esc(langLabel(c)) + '</span> ';
+  }
+  function albLangSelect(id, sel, head) {
+    return '<select id="' + id + '"><option value="">' + esc(head) + '</option>' + langOptions(sel, 'main') + '</select>';
+  }
   function readLangs(prefix) {
     var a = val(prefix + '0'), b = val(prefix + '1');
     if (!a) return null;
     if (a === 'zxx') return ['zxx'];
     return b && b !== a && b !== 'zxx' ? [a, b] : [a];
   }
+  document.addEventListener('change', function (e) { if (e.target && e.target.id === 'up-rights') S.up.rights = e.target.checked; });
+  document.addEventListener('click', function (e) {   // (CH-SWITCH) 목록 밖을 누르면 닫기
+    var p = $('sw-pop'); if (p && !p.hidden && !(e.target.closest && e.target.closest('#sw-wrap'))) { p.hidden = true; var b = $('sw-btn'); if (b) b.setAttribute('aria-expanded', 'false'); }
+  });   // (RIGHTS-1) 다시 그려도 체크 그대로
   document.addEventListener('change', function (e) {
     var p = e.target.getAttribute && e.target.getAttribute('data-lang-main');
     if (!p) return;
@@ -461,6 +501,7 @@
   function tagSplitTitle(s) {
     s = String(s).replace(/（/g, '(').replace(/）/g, ')').replace(/［/g, '[').replace(/］/g, ']').trim();
     for (;;) { var x = s.replace(/\s*(\[\s*\d+\s*\]|\(\s*\d+\s*\))\s*$/, ''); if (x === s) break; s = x; }
+    s = s.replace(/\)\s*[12]$/, ')');   // (R-STU2 ① 12-02) 옛 모양 끝 숫자가 괄호에 붙은 것 「곡제목 (Pop; Calm, en)1」
     var m = s.match(/^([\s\S]*?)\s*\(([^()]*)\)$/);
     return m ? { title: m[1].trim(), tag: m[2], rest: s } : { title: s, tag: null, rest: s };
   }
@@ -469,14 +510,61 @@
     if (r.main) return /[;；,，_]/.test(tag) || !r.fixed;
     return /[;；]/.test(tag);
   }
+  // (TITLE-CODE, 형 12-01) 새 제목 모양 「곡제목(g1 g2 g3,m1 m2,l1 l2)N」 — 2글자 코드, 코드표 /_app/title-codes.json (원본 aimusiclist data/title-codes.json).
+  //   N = 1·2(선택), 끝의 " [3baf1328]"(Suno id 조각) 도 허용. 모르는 코드는 그 코드만 버림. 장르가 하나도 안 읽히면 null → 옛 모양으로 읽음.
+  //   보조 장르 코드가 먼저 와도 그 메인이 앞. 분위기는 이 사이트가 아는(fields.json mood) 것만, 언어 zx = zxx.
+  var TC_RE = /^([\s\S]*?)\s*\(\s*([a-z]{2,3}(?: +[a-z]{2,3}){0,5})\s*,\s*([a-z]{2,3}(?: +[a-z]{2,3}){0,5})?\s*,\s*([a-z]{2,3}(?: +[a-z]{2,3}){0,5})\s*\)\s*[12]?(?:\s*\[[0-9a-zA-Z-]{4,40}\])?$/;
+  function tcLoad() {
+    if (S.tc || S.tcLoading) return;
+    S.tcLoading = fetch('/_app/title-codes.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { S.tc = j && j.genres ? j : null; }).catch(function () { /* 없으면 옛 모양만 */ }).then(function () { S.tcLoading = null; });
+  }
+  function tcRead(text, cx) {
+    var tc = cx.tc; if (!tc) return null;
+    var m = TC_RE.exec(String(text || '').replace(/（/g, '(').replace(/）/g, ')').trim()); if (!m) return null;
+    var r = { main: '', subs: [], langs: [], moods: [], bad: { genre: [], lang: [], mood: [] }, fixed: '', badMain: '', dropped: [], noMood: false, any: true, fmt: 'code', tag: true };
+    var gs = [];
+    m[2].split(/ +/).forEach(function (c) { var g = tc.genres[c], k = g && g.key; if (k && cx.g[k] && gs.indexOf(k) < 0) gs.push(k); else if (!k || !cx.g[k]) r.bad.genre.push(c); });
+    if (!gs.length) return null;   // 장르가 없으면 새 모양 아님
+    var first = cx.g[gs[0]] || {};
+    r.main = first.is_main ? gs[0] : (first.main || (tc.genres[m[2].split(/ +/)[0]] || {}).main || '');
+    if (!r.main || !(cx.g[r.main] || {}).is_main) return null;
+    if (!first.is_main) r.fixed = gs[0];
+    gs.forEach(function (k) { if (k === r.main || r.subs.indexOf(k) >= 0) return; if (r.subs.length < 2) r.subs.push(k); else r.dropped.push(k); });
+    var known = (cx.moods || []).map(function (o) { return o.key; }), max = cx.moodMax || 2;
+    (m[3] || '').split(/ +/).filter(Boolean).forEach(function (c) {
+      var mk = (tc.moods[c] || {}).key;
+      if (!mk) { r.bad.mood.push(c); return; }
+      if (!cx.moods) { r.noMood = true; return; }
+      if (known.indexOf(mk) < 0) { r.dropped.push(mk); return; }   // 이 사이트의 분위기 목록이 옛 판이면 그 분위기만 버림
+      if (r.moods.indexOf(mk) < 0) { if (r.moods.length < max) r.moods.push(mk); else r.dropped.push(mk); }
+    });
+    m[4].split(/ +/).forEach(function (c) {
+      var l = tc.langs[c] || (c === 'zxx' ? 'zxx' : null);
+      if (l && (cx.langs || []).indexOf(l) >= 0) { if (r.langs.indexOf(l) < 0) r.langs.push(l); } else r.bad.lang.push(c);
+    });
+    if (r.langs.indexOf('zxx') >= 0) r.langs = ['zxx'];
+    if (r.langs.length > 2) { r.dropped = r.dropped.concat(r.langs.slice(2)); r.langs = r.langs.slice(0, 2); }
+    r.title = m[1].trim();
+    return r;
+  }
   // mode 'file': 파일 이름 (확장자·[1]·(1) 를 떼고 괄호만) / 'paste': 붙여넣기 (옛 | 줄 → 괄호 줄 → 줄 전체)
   function tagRead(text, cx, mode) {
     var L = tagLists(cx), r, sp;
     if (mode === 'file') {
+      r = tcRead(String(text || '').replace(/\.[A-Za-z0-9]{2,5}$/, ''), cx);   // (TITLE-CODE) 새 모양 먼저
+      if (r) {
+        r.title = r.title.replace(/^\d{1,3}(?:\s*[.\-–—]\s*|\s+)(?=\S)/, '') || r.title;   // 맨 앞 트랙 번호 "01 "
+        return r;
+      }
       sp = tagSplitTitle(String(text || '').replace(/\.[A-Za-z0-9]{2,5}$/, ''));
       if (sp.tag == null) return { title: sp.title, tag: false };
       r = tagResolve(tagToks(sp.tag, L), cx, L);
-      if (!tagOk(r, sp.tag)) return { title: sp.rest, tag: false };
+      if (!tagOk(r, sp.tag)) {
+        // (R-STU2 ③ 12-02) 장르를 못 읽어도 괄호가 장르·분위기·언어 모양(; 로 나눔, 또는 쉼표로 나눴고 언어·분위기가 하나라도 읽힘)이면 제목에서 뗀다 — 피씨판과 같은 답
+        if (/[;；]/.test(sp.tag) || (r.any && /[,，]/.test(sp.tag))) return { title: (sp.title || sp.rest).replace(/^\d{1,3}(?:\s*[.\-–—]\s*|\s+)(?=\S)/, '') || sp.title, tag: false };
+        return { title: sp.rest, tag: false };
+      }
       // 맨 앞 트랙 번호(Suno Multitrack zip 의 "0 곡 제목.wav", "01 ", "1. ", "1 - ")도 지운다 — 괄호 제목이 읽힌 파일만 ("7 Rings.wav" 같은 괄호 없는 제목은 그대로)
       var tt = (sp.title || sp.rest).replace(/^\d{1,3}(?:\s*[.\-–—]\s*|\s+)(?=\S)/, '');
       // 아티스트가 제목 뒤·괄호 앞에 직접 붙인 버전 번호 "곡 제목 (1) (장르…)"·"곡 제목 [2] (…)" 도 지운다 (조율16 11-14 — Suno 가 한 번에 2곡을 만들어서)
@@ -494,6 +582,10 @@
       return r;
     }
     var lines = String(text || '').replace(/[*`"“”]/g, ' ').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    for (var ci = lines.length - 1; ci >= 0; ci--) {   // (TITLE-CODE) AI 가 준 새 모양 제목 줄 (앞에 설명 글이 붙어 있어도 괄호까지)
+      r = tcRead(lines[ci], cx);
+      if (r) { r.title = r.title.replace(/^.*[.!?。！？:：]\s+/, '').trim(); return r; }
+    }
     // 끝에서부터 괄호 묶음을 찾는다 — 한 줄 칸에 붙여 넣으면 줄바꿈이 사라져 괄호 뒤에 사용법 글이 이어질 수 있다
     for (var i = lines.length - 1; i >= 0; i--) {
       var line = lines[i].replace(/（/g, '(').replace(/）/g, ')'), groups = [], re = /\(([^()]*)\)/g, g;
@@ -542,14 +634,15 @@
       '<div class="row" style="margin:0"><input id="' + prefix + '-aip" type="text" class="grow" autocomplete="off" spellcheck="false" placeholder="' + esc(t('aipaste.placeholder')) + '">' +
       '<button type="button" data-act="ai-paste" data-p="' + prefix + '" data-help="help.tracks.ai_paste_btn">' + esc(t('aipaste.apply')) + '</button></div>' +
       '<p class="muted" style="margin:4px 0 0">' + esc(t('aipaste.help')) + '</p>' +
-      '<p id="' + prefix + '-aip-msg" class="msg" role="status" style="margin:4px 0 0"></p></div>';
+      '<p id="' + prefix + '-aip-msg" class="msg" role="status" style="margin:4px 0 0"></p>' + (prefix === 'te' ? promptBox() : '') + '</div>';
   }
   function setSel(id, v) { var el = $(id); if (el) el.value = v; return !!el; }
   // 3-23 장르·분위기·언어 목록 (tagRead 에 넘기는 값). 분위기는 우리사이트 fields.json(mood) 을 받은 사이트만
   function moodField() { return extFields('track').filter(function (x) { return x.key === 'mood' && x.known && x.type === 'multiselect'; })[0] || null; }
   function tagCx() {
     var f = moodField();
-    return { g: S.gIdx || {}, moods: f ? f.options : null, moodMax: f ? (f.max_select || 5) : 2, langs: (S.songLangs || []).map(function (l) { return l.code; }) };
+    tcLoad();   // (TITLE-CODE) 코드표 — 처음 한 번 (작은 정적 파일)
+    return { g: S.gIdx || {}, moods: f ? f.options : null, moodMax: f ? (f.max_select || 5) : 2, langs: (S.songLangs || []).map(function (l) { return l.code; }), tc: S.tc };
   }
   function aiPaste(prefix) {
     var ids = AI_P[prefix], msg = $(prefix + '-aip-msg'), raw = $(prefix + '-aip').value;
@@ -618,6 +711,108 @@
     say(warn.length ? 'warn' : 'ok', [t('aipaste.done', { what: done.join(' · ') }) + ' ' + t('upf.paste_done', { n: open.length })].concat(warn));
   }
   AML.aiLine = aiLine; AML.tagRead = tagRead;   // 시험용 (dev/t22 · dev/t23)
+
+  // ── (PROMPT-2, 형 11-24) 프롬프트로 채우기 — 브라우저 안에서만(바깥 AI·서버 호출 없음) ──────────────────
+  //   짝 표 /_app/prompt-words.json (장르·분위기 낱말, 피씨판도 같은 표를 쓸 수 있음 — aimusiclist docs/PROMPT-2_프롬프트로채우기.md).
+  //   장르 = 표 낱말 + 우리사이트 장르 표시 이름(모든 언어)을 글에 나온 차례대로 메인 → 보조1 → 보조2 (처음이 세부 장르면 그 위 메인 + 보조1).
+  //   분위기 = 표 낱말 + 분위기 이름, 나온 차례로 최대 개수까지. 「Exclude styles:」 줄의 낱말은 빼고 센다. Suno 형식이면 만든 AI 툴 = Suno.
+  //   곡 언어는 건드리지 않는다. 긴 말이 먼저(k-pop 이 pop 보다), 대소문자·- _ / 무시, & = and.
+  function pwNorm(s) { return ' ' + String(s).normalize('NFKC').toLowerCase().replace(/&/g, ' and ').replace(/[\-_\/|+.,;:!?()\[\]{}"“”'’`*#~]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+  function promptRead(text, W, cx) {
+    W = W || {}; var raw = String(text || '');
+    var r = { main: '', subs: [], moods: [], ai: '', any: false };
+    var tools = W.ai_tools || {};
+    Object.keys(tools).some(function (id) {
+      return (tools[id] || []).some(function (mk) {
+        mk = String(mk).toLowerCase();
+        var hit = /:$/.test(mk) ? new RegExp('(^|\\n)\\s*' + mk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(raw) : pwNorm(raw).indexOf(' ' + pwNorm(mk).trim() + ' ') >= 0;
+        if (hit) r.ai = id;
+        return hit;
+      });
+    });
+    var body = raw.split(/\r?\n/).map(function (l) { return l.replace(/(exclude[ds]?\s*styles?|negative\s*(tags|styles?|prompt)|exclude)\s*[:：].*$/i, ''); }).join('\n');
+    var txt = pwNorm(body), ph = [];
+    var add = function (kind, key, p) { p = pwNorm(p).trim(); if (p) ph.push({ p: p, kind: kind, key: key }); };
+    var g = cx.g || {};
+    var skip = (W.skip_names || []).map(function (w) { return pwNorm(w).trim(); });   // world·house 처럼 흔한 낱말은 이름만으로 세지 않음
+    Object.keys(g).forEach(function (k) { var n = (g[k] || {}).names || {}; Object.keys(n).forEach(function (l) { if (typeof n[l] === 'string' && skip.indexOf(pwNorm(n[l]).trim()) < 0) add('g', k, n[l]); }); });
+    Object.keys(W.genres || {}).forEach(function (k) { if (g[k]) (W.genres[k] || []).forEach(function (p) { add('g', k, p); }); });
+    var mk = (cx.moods || []).map(function (o) { return o.key; });
+    (cx.moods || []).forEach(function (o) { add('m', o.key, o.key); Object.keys(o.label || {}).forEach(function (l) { if (typeof o.label[l] === 'string') add('m', o.key, o.label[l]); }); });
+    Object.keys(W.moods || {}).forEach(function (k) { if (mk.indexOf(k) >= 0) (W.moods[k] || []).forEach(function (p) { add('m', k, p); }); });
+    ph.sort(function (a, b) { return b.p.length - a.p.length; });
+    var hits = [];
+    ['g', 'm'].forEach(function (kind) {   // 장르·분위기는 따로 찾는다 (chill 은 둘 다)
+      var m = txt;
+      ph.forEach(function (x) {
+        if (x.kind !== kind) return;
+        for (var i = m.indexOf(' ' + x.p + ' '); i >= 0; i = m.indexOf(' ' + x.p + ' ', i + 1)) {
+          hits.push({ at: i, kind: kind, key: x.key });
+          m = m.slice(0, i + 1) + new Array(x.p.length + 1).join('\u0000') + m.slice(i + 1 + x.p.length);
+        }
+      });
+    });
+    hits.sort(function (a, b) { return a.at - b.at; });
+    var max = cx.moodMax || 2;
+    hits.forEach(function (h) {
+      if (h.kind === 'g') {
+        var e = g[h.key] || {};
+        if (!r.main) { if (e.is_main) r.main = h.key; else if (e.main) { r.main = e.main; r.subs.push(h.key); } return; }
+        if (h.key === r.main || r.subs.indexOf(h.key) >= 0 || r.subs.length >= 2) return;
+        r.subs.push(h.key);
+      } else if (r.moods.indexOf(h.key) < 0 && r.moods.length < max) r.moods.push(h.key);
+    });
+    r.any = !!(r.main || r.moods.length);
+    return r;
+  }
+  AML.promptRead = promptRead;   // 시험용 (dev/prompt_fill_unit.mjs)
+  var PW = null;
+  function pwLoad() {
+    PW = PW || fetch('/_app/prompt-words.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    return PW;
+  }
+  function pfHit(el) { if (!el) return; el.classList.remove('pf-hit'); void el.offsetWidth; el.classList.add('pf-hit'); setTimeout(function () { el.classList.remove('pf-hit'); }, 2600); }
+  function promptFill(btn) {
+    var p = btn.getAttribute('data-p'), i = +btn.getAttribute('data-i'), it = p === 'up' ? S.up.items[i] : null;
+    var msg = $(p === 'up' ? 'uf' + i + 'pf-msg' : 'te-pf-msg');
+    var text = p === 'up' ? ((($('uf' + i + 'p') || {}).value) || '') : ((($('t-prompt') || {}).value) || '');
+    var say = function (cls, s) { if (msg) { msg.className = 'msg ' + cls; msg.textContent = s; } };
+    if (!text.trim()) return say('err', t('prompt.fill_empty'));
+    if (it && it.v) it.v.p = text;
+    pwLoad().then(function (W) {
+      var f = moodField(), cx = tagCx(), r = promptRead(text, W, cx), done = [], hit = [];
+      var ai = r.ai && S.aiIdx && S.aiIdx[r.ai] ? r.ai : '';
+      if (!r.main) return say('err', t('prompt.fill_none'));
+      if (p === 'te') {
+        var g = [r.main, r.subs[0] || '', r.subs[1] || ''];
+        g.forEach(function (k, j) { var el = $('g' + j); if (el && el.value !== k) { el.value = k; hit.push(el); } });
+        done.push(t('aipaste.w.genre'));
+        var box = f && $(xid('te', 'mood') + '-o');
+        if (r.moods.length && box) {
+          var max = f.max_select || 5, ch = false;
+          Array.prototype.forEach.call(box.querySelectorAll('input[type=checkbox]'), function (c) {
+            var on = r.moods.indexOf(c.value) >= 0; if (c.checked !== on) ch = true; c.checked = on; c.disabled = !on && r.moods.length >= max;
+          });
+          if (ch) hit.push(box);
+          done.push(t('aipaste.w.mood'));
+        }
+        var ae = $('t-ai');
+        if (ai && ae) { if (ae.value !== ai) { ae.value = ai; hit.push(ae); } done.push(t('ai_tool.label')); }
+      } else if (it && it.v) {
+        it.v.g = [r.main, r.subs[0] || '', r.subs[1] || '']; done.push(t('aipaste.w.genre'));
+        if (r.moods.length && f) { it.v.m = r.moods.slice(0, f.max_select || 5); done.push(t('aipaste.w.mood')); }
+        it.touched = true;
+        renderQueue();
+        ['g0', 'g1', 'g2'].forEach(function (k) { hit.push($('uf' + i + k)); });
+        if (r.moods.length && f) { var xo = $('uf' + i + 'mt'); hit.push(xo && xo.closest('.ufg')); }
+        var ue = $('up-ai');
+        if (ai && ue) { if (ue.value !== ai) { ue.value = ai; hit.push(ue); } done.push(t('ai_tool.label')); }
+        msg = $('uf' + i + 'pf-msg');
+      }
+      hit.forEach(pfHit);
+      say('ok', t('prompt.fill_done', { what: done.join(' · ') }));
+    });
+  }
 
   // ── 3-8 확장 항목 "추가 정보" (fields.json 정상본 → 입력 칸) ─────────────────────────
   // 서버(src/fields.js)가 이미 정리한 모양: { key, scope, type, status, known, label:{}, help:{}, options:[{key,label}], max_length, min, max, max_select, display }
@@ -738,22 +933,23 @@
   function trackById(id) { return S.state.tracks.filter(function (x) { return x.id === id; })[0]; }
   function albumOk(a) {
     var n = a.track_ids.length;
-    return n >= 6 && n <= 35 && a.track_ids.every(function (id) { var tr = trackById(id); return tr && tr.has_audio; });   // 3-24 6~35곡
+    return n >= ALB_MIN && n <= ALB_MAX && a.track_ids.every(function (id) { var tr = trackById(id); return tr && tr.has_audio; });   // VIS3 1곡 이상
   }
   function inAmlAlbum(id) { return S.state.albums.some(function (a) { return a.aml && a.track_ids.indexOf(id) >= 0; }); }   // 잠금 (예약 중인 공개 앨범 포함 — 서버와 같음)
   function inLiveAlbum(id) { return S.state.albums.some(function (a) { return albLive(a) && a.track_ids.indexOf(id) >= 0; }); }   // 3-24 지금 공개된 앨범만 (공개 곡 수 세기)
 
   // ── 3-6 이미지 도구: 고르기 → (자르기 틀 이동 | 전체 줄이기) → WebP로 만들어 올리기 ───────────────
   // 원본은 서버에 올리지 않는다. 브라우저가 정해진 크기로 줄이고, 서버 한도보다 작아질 때까지 화질을 낮춰 WebP로 만든다.
-  //   track 100×100(50KB) · cover 200×200(100KB) · profile 400×400(150KB, 동그랗게 보임 — 3.31: 2배 화면에서도 선명) · banner 최대 1600×400(300KB)
-  //   3-16: track 은 같은 자르기에서 큰 그림(lg: 최대 400×400, 60KB, 원본이 200px 보다 작으면 만들지 않음)도 함께 만든다
+  //   track 100×100(50KB) · cover 200×200(100KB) · profile 800×800(200KB, 동그랗게 보임 — IMG-800: 큰 화면에서도 선명, 3.31 400) · banner 최대 1600×400(300KB)
+  //   3-16: track 은 같은 자르기에서 큰 그림(lg)도 함께 만든다 — IMG-800: 최대 800×800·200KB(전 400·60KB), 원본이 200px 보다 작으면 만들지 않음
+  //   IMG-800: cover 도 같은 자르기에서 큰 표지(lg: 최대 800×800·200KB, 원본이 300px 보다 작으면 만들지 않음)를 함께 만든다
   var IMG = {
-    track: { w: 100, h: 100, kb: 50, lg: { max: 400, min: 200, kb: 60 } },
-    cover: { w: 200, h: 200, kb: 100 },
-    profile: { w: 400, h: 400, kb: 150, round: true },
+    track: { w: 100, h: 100, kb: 50, lg: { max: 800, min: 200, kb: 200 } },
+    cover: { w: 200, h: 200, kb: 100, lg: { max: 800, min: 300, kb: 200 } },
+    profile: { w: 800, h: 800, kb: 200, round: true },
     banner: { w: 1600, h: 400, kb: 300, free: true },   // free: "전체 줄이기"는 비율 그대로 1600×400 안에
   };
-  var PICK_MAX = 2 * 1024 * 1024;   // 고를 수 있는 원본 크기 (2MB)
+  var PICK_MAX = 10 * 1024 * 1024;  // 고를 수 있는 원본 크기 (10MB — IMG-800 형 11-20: 2MB→4MB→6MB→10MB. 브라우저가 줄여서 올리므로 원본은 서버로 가지 않는다)
   var ed = null;                    // 지금 열린 이미지 편집 { kind, img, mode, fx, fy, fs, onDone, url }
 
   function pad5(n) { return ('0000' + (n | 0)).slice(-5); }
@@ -769,15 +965,18 @@
     inp.type = 'file'; inp.accept = 'image/jpeg,image/png,image/webp,image/gif,image/avif,.jpg,.jpeg,.png,.webp,.gif';
     inp.addEventListener('change', function () {
       var f = inp.files && inp.files[0];
-      if (!f) return;
-      if (!/^image\//.test(f.type)) { toast(t('img.bad_type'), true); return; }
-      if (f.size > PICK_MAX) { toast(t('img.too_big', { mb: 2 }), true); return; }
-      var url = URL.createObjectURL(f), img = new Image();
-      img.onload = function () { if (kind === 'profile') openCropper(img, url, onDone); else openImgEditor(kind, img, url, onDone); };
-      img.onerror = function () { URL.revokeObjectURL(url); toast(t('img.bad_type'), true); };
-      img.src = url;
+      if (f) editImage(kind, f, onDone);
     });
     inp.click();
+  }
+  // (STUDIO-WEB) 고른·끌어다 놓은 그림 파일 → 편집 창 (곡 그림·앨범 그림 칸에 놓을 때도)
+  function editImage(kind, f, onDone) {
+    if (!/^image\//.test(f.type)) { toast(t('img.bad_type'), true); return; }
+    if (f.size > PICK_MAX) { toast(t('img.too_big', { mb: 10 }), true); return; }
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function () { if (kind === 'profile') openCropper(img, url, onDone); else openImgEditor(kind, img, url, onDone); };
+    img.onerror = function () { URL.revokeObjectURL(url); toast(t('img.bad_type'), true); };
+    img.src = url;
   }
   function openImgEditor(kind, img, url, onDone) {
     var c = IMG[kind];
@@ -913,7 +1112,7 @@
     ed.fy = H - r.h > 0.5 ? Math.min(1, Math.max(0, y / (H - r.h))) : 0.5;
     drawEditor();
   }
-  // 3-16 큰 그림 크기: 자르기 틀(또는 전체 줄이기면 긴 변)이 원본에서 몇 px 인지 → 최대 400. 200px 보다 작으면 0(만들지 않음 — 억지로 늘리지 않는다)
+  // 3-16 큰 그림 크기: 자르기 틀(또는 전체 줄이기면 긴 변)이 원본에서 몇 px 인지 → 최대 800(IMG-800). lg.min 보다 작으면 0(만들지 않음 — 억지로 늘리지 않는다)
   function lgSize() {
     var L = IMG[ed.kind].lg; if (!L) return 0;
     var src = ed.mode === 'crop' ? frameRect().w : Math.max(ed.img.naturalWidth, ed.img.naturalHeight);
@@ -944,7 +1143,7 @@
 
   // ── 3-9 프로필 사진 자르기 (유튜브 방식) ───────────────────────────────────────
   // 가운데 고정된 동그라미 틀 + 바깥은 어둡게. 사진을 끌어서 옮기고, 막대·마우스 휠·두 손가락으로 확대(틀을 꽉 채우는 크기 ~ 4배),
-  // 90° 돌리기. 아래에 실제 크기 미리보기(160px·40px). 저장은 동그라미를 감싸는 정사각 400×400 WebP (3.31, 전 200×200) (투명 원 아님 — CSS가 동그랗게 보여 준다).
+  // 90° 돌리기. 아래에 실제 크기 미리보기(160px·40px). 저장은 동그라미를 감싸는 정사각 800×800 WebP (IMG-800, 3.31 400×400, 전 200×200) (투명 원 아님 — CSS가 동그랗게 보여 준다).
   // 같은 계산(stage 좌표 → 원본)을 미리보기와 저장에 그대로 쓰므로, 저장된 그림 = 동그라미 안에 보이던 그림.
   var cr = null, lastOpener = null;
   var CR_MAX = 4;
@@ -997,7 +1196,7 @@
     g.restore();
   }
   function cropOutput() {
-    var N = IMG.profile.w;                                // 3.31: 400 (전 200)
+    var N = IMG.profile.w;                                // IMG-800: 800 (3.31 400, 전 200)
     var o = document.createElement('canvas'); o.width = N; o.height = N;
     var g = o.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, N, N);       // 투명 PNG 바탕 → 흰색 (WebP 손실 압축에서 검게 보이지 않게)
@@ -1062,7 +1261,7 @@
   document.addEventListener('input', function (e) {
     if (e.target.id === 'crop-zoom' && cr) crZoom(Math.pow(CR_MAX, +e.target.value / 1000));
   });
-  // 평균 색 (머리 영역 바탕용): 400×400 결과의 모든 점 평균 → "#rrggbb"
+  // 평균 색 (머리 영역 바탕용): 800×800 결과의 모든 점 평균 → "#rrggbb"
   function avgColor(cv) {
     try {
       var d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, r = 0, g = 0, b = 0, n = 0;
@@ -1103,61 +1302,232 @@
   }
 
   // ── 탭 ──────────────────────────────────────────────────────────────────────
+  // (STUDIO-WEB 3.68.0, 형 12-02) 탭 = 피씨판 아티스트 스튜디오와 같게: [사이트] [곡] [앨범] [사용량]. 분석·통계 탭은 지움(형 12-02 10:33).
+  //   [사이트] 안의 칸(group 'site') = 기본 정보 · 메뉴 · 꾸미기 · 방명록 · 광고 · 도메인 (피씨판 차례) — 칸 제목 줄로 나눔, 칸마다 바로 저장
+  //   [곡] [앨범] 화면 = /_app/studio.js (AML.studio). 옛 주소(#tracks·#upload·#stats·#analysis)는 새 탭으로
   var TABS = [
-    { id: 'tracks', label: 'admin.tab.tracks', render: renderTracks, help: 'help.tab.tracks' },
-    { id: 'albums', label: 'admin.tab.albums', render: renderAlbums, help: 'help.tab.albums' },
-    { id: 'skins', label: 'admin.tab.skins', render: renderSkins, help: 'help.tab.skins' },
-    { id: 'site', label: 'admin.tab.site', render: renderSite, help: 'help.tab.site' },
-    { id: 'guestbook', label: 'admin.tab.guestbook', render: renderGuestbook, help: 'help.tab.guestbook', after: function () { loadGb(S.gbPage || 1); } },   // 3-6
-    { id: 'domain', label: 'admin.tab.domain', render: renderDomain, help: 'help.tab.domain' },                                                          // 3-6
-    { id: 'stats', label: 'stats.tab', help: 'help.tab.stats', render: function () { return '<div id="stats-root"><section class="card"><p class="muted">' + esc(t('admin.loading')) + '</p></section></div>'; }, after: statsTab },   // 3-12
-    { id: 'analysis', label: 'an.tab', help: 'help.tab.analysis', render: function () { return '<div id="an-root"><section class="card"><p class="muted">' + esc(t('admin.loading')) + '</p></section></div>'; }, after: analysisTab },   // 3-15
+    { id: 'site', group: 'site', label: 'studio.sec.basic', render: renderSite, help: 'help.tab.site' },
+    { id: 'skins', group: 'site', label: 'studio.sec.skin', render: renderSkins, help: 'help.tab.skins' },
+    { id: 'guestbook', group: 'site', label: 'studio.sec.gb', render: renderGuestbook, help: 'help.tab.guestbook', after: function () { loadGb(S.gbPage || 1); } },   // 3-6
+    { id: 'ads', group: 'site', label: 'studio.sec.ads', render: function () { return '<div id="ads-root"><section class="card"><p class="muted">' + esc(t('admin.loading')) + '</p></section></div>'; }, after: adsTab },   // (ADS-2)
+    { id: 'domain', group: 'site', label: 'studio.sec.domain', render: renderDomain, help: 'help.tab.domain' },                                                          // 3-6
+    { id: 'songs', label: 'studio.tab.songs', render: function () { return AML.studio.songs(); }, after: function () { AML.studio.afterSongs(); } },
+    { id: 'albums', label: 'studio.tab.albums', render: function () { return AML.studio.albums(); } },
+    { id: 'usage', label: 'studio.tab.usage', render: function () { return '<section id="usage" class="card usage"></section>'; }, after: function () { if (S.usage) renderUsage(); else loadUsage(); } },
   ];
-  // 3-15 분석 탭: 화면 코드(/_app/admin-analysis.js)도 이 탭을 처음 열 때만 받는다. 새 aimusiclist 소식이 있으면 탭에 점(본 소식 = 이 브라우저에 기억)
-  var anJs = null;
-  function analysisTab() {
-    anJs = anJs || new Promise(function (ok, no) {
-      var sc = document.createElement('script'); sc.src = '/_app/admin-analysis.js?v=' + GV;
-      sc.onload = ok; sc.onerror = function () { anJs = null; no(); }; document.head.appendChild(sc);
+  var TAB_OLD = { tracks: 'songs', upload: 'songs', stats: 'site', analysis: 'site', token: 'token', menu: 'menus' };
+  var TOP_TABS = [['site', 'studio.tab.site'], ['songs', 'studio.tab.songs'], ['albums', 'studio.tab.albums'], ['usage', 'studio.tab.usage']];
+  // (ADS-2) 광고 탭: 화면 코드(/_app/admin-ads.js)와 나라별 프로그램 목록(ad-programs.json)은 이 탭을 처음 열 때만 받는다
+  var adsJs = null;
+  function adsTab() {
+    adsJs = adsJs || new Promise(function (ok, no) {
+      var sc = document.createElement('script'); sc.src = '/_app/admin-ads.js?v=' + GV;
+      sc.onload = ok; sc.onerror = function () { adsJs = null; no(); }; document.head.appendChild(sc);
     });
-    anJs.then(function () { if (S.tab === 'analysis' && AML.adminAnalysis) AML.adminAnalysis.open(); })
-      .catch(function () { var r = $('an-root'); if (r) r.innerHTML = '<section class="card"><p class="msg err">' + esc(AML.errText({ code: 'err.network' })) + '</p></section>'; });
+    adsJs.then(function () { if (S.tab === 'ads' && AML.adminAds) AML.adminAds.open(); })
+      .catch(function () { var r = $('ads-root'); if (r) r.innerHTML = '<section class="card"><p class="msg err">' + esc(AML.errText({ code: 'err.network' })) + '</p></section>'; });
   }
-  function newsDot() {
-    var l = S.state && S.state.news_last; if (!l || !l.id) return false;
-    try { return localStorage.getItem('aml_news_seen') !== l.id; } catch (e) { return false; }
+  // MS-1 여러 사이트 Worker: '내 사이트들' 탭 (사이트 목록·바꾸기·새 사이트·무료 한도) — state.multi 가 있을 때만
+  TABS.push({ id: 'sites', group: 'site', label: 'ms.tab', multi: true, render: function () { return '<div id="ms-root"><section class="card"><p class="muted">' + esc(t('admin.loading')) + '</p></section></div>'; }, after: msTab });
+  // (SKIN-BULK 3.77.0, 형 12-16) 엔진이 새 템플릿 묶음을 가져오면 예약 작업이 채널 5곳씩 새 판으로 바꾼다 — 어디까지 했는지 한 줄
+  function msSkinsLine(m) {
+    var k = m && m.skins; if (!k || !k.total) return '';
+    var txt = k.done < k.total ? t('ms.skins_run', { done: k.done, total: k.total }) : t('ms.skins_done', { n: k.changed });
+    if (k.failed) txt += ' ' + t('ms.skins_failed', { n: k.failed });
+    return '<p id="ms-skins" class="muted" style="margin:0 0 10px">' + esc(txt) + '</p>';
   }
-  // 3-12 통계 탭: 화면 코드(/_app/admin-stats.js)는 이 탭을 처음 열 때만 받는다 (관리 화면 첫 로드 크기 그대로)
-  var statsJs = null;
-  function statsTab() {
-    statsJs = statsJs || new Promise(function (ok, no) {
-      var sc = document.createElement('script'); sc.src = '/_app/admin-stats.js?v=' + GV;
-      sc.onload = ok; sc.onerror = function () { statsJs = null; no(); }; document.head.appendChild(sc);
+  function msTab() {
+    Promise.all([api('GET', '/api/admin/multi'), api('GET', '/api/admin/multi/limits').catch(function (e) { return { workers: { error: (e && e.code) || 'err.network' } }; })]).then(function (rr) {
+      var m = rr[0], lim = rr[1], root = $('ms-root'); if (!root) return;
+      var origin = ''; try { origin = new URL(m.sites[0].base).origin; } catch (e) { /* 없음 */ }
+      var made = S.msMade || null;   // (11-20 형) 방금 만든 사이트 — 이 자리에서 목록에 바로 보여 줌
+      var rows = m.sites.map(function (x) {
+        var cur = x.name === m.current, isNew = made && x.name === made.site;
+        var u = isNew && made.url && !/\.aimusiclist\.com/.test(x.url || '') ? made.url : (x.url || x.base);   // 아이디 주소가 아직 안 붙었으면 고른 주소 + 「1~2분 뒤」
+        return '<tr' + (isNew ? ' class="ms-new-row" style="background:color-mix(in srgb, var(--ok, #16a34a) 10%, transparent)"' : '') + '><td><b>' + esc(x.title || x.name) + '</b>' + (cur ? ' <span class="tag main">' + esc(t('ms.current')) + '</span>' : '') + (isNew ? ' <span class="tag">' + esc(t('ms.just_made')) + '</span>' : '') + '<br><span class="muted">' + esc(x.name) + '</span></td>' +
+          '<td class="hide-sm"><a href="' + esc(u + '/') + '" target="_blank" rel="noopener" class="muted">' + esc(u.replace(/^https:\/\//, '')) + '</a>' + (u !== (x.url || x.base) ? '<br><span class="muted">' + esc(t('ms.soon_url')) + '</span>' : '') + '</td>' +   // (11-18) {아이디}.aimusiclist.com
+          '<td><p class="row" style="margin:0;flex-wrap:nowrap">' + (cur ? '' : '<a class="btn small" href="' + esc(origin + '/_site/' + encodeURIComponent(x.name)) + '">' + esc(t('ms.manage')) + '</a>') +
+          '<button type="button" class="small danger" data-msdel="' + esc(x.name) + '">' + esc(t('ms.del')) + '</button></p></td></tr>' +   // (CH-DEL, 형 11-20)
+          (S.msDel === x.name ? '<tr><td colspan="3">' + msDelBox(x, m) + '</td></tr>' : '');
+      }).join('');
+      var w = lim.workers || {}, fr = (lim.plan_limits && lim.plan_limits.free) || { workers: 100, crons: 5 };
+      var lmt = w.error ? '<p class="muted">' + esc(t('ms.lim.err', { reason: AML.errText({ code: w.error }) })) + '</p>'
+        : '<div class="bars">' + limRow(t('ms.lim.workers'), w.count, fr.workers) + limRow(t('ms.lim.crons') + (w.crons_checked < w.count ? ' *' : ''), w.crons, fr.crons) + '</div>' +
+          (w.crons_checked < w.count ? '<p class="muted" style="margin:6px 0 0">* ' + esc(t('ms.lim.partial', { n: w.crons_checked })) + '</p>' : '');
+      S.msList = m;
+      root.innerHTML = (S.msDone ? '<section class="card"><p class="msg ok" role="status">' + esc(S.msDone) + '</p></section>' : '') +
+        '<section class="card"><h2>' + esc(t('ms.title', { n: m.count })) + '</h2><p class="muted">' + esc(t('ms.desc')) + '</p>' +
+        msSkinsLine(m) +   // (SKIN-BULK 3.77.0) 템플릿 새 판 일괄 적용 진행
+        '<table><tbody>' + rows + '</tbody></table>' +
+        // (CH-SUB, 형 11-20) 새 사이트 = 이름 → 주소 영어(예: wind) → 「쓸 수 있어요」 → [만들기] → 1~2분 뒤 wind.aimusiclist.com
+        '<h3 id="ms-new-h" style="margin:18px 0 6px">' + esc(t('ms.new')) + '</h3>' +
+        '<form id="ms-new" novalidate><label for="ms-title">' + esc(t('ms.f_name')) + '</label><input id="ms-title" type="text" maxlength="100" placeholder="' + esc(t('ms.new_ph')) + '" autocomplete="off">' +
+        '<label for="ms-handle" style="margin-top:10px">' + esc(t('ms.f_handle')) + '</label>' +
+        '<div class="row hd-row"><input id="ms-handle" class="grow" type="text" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="30" placeholder="wind"><span class="muted">.aimusiclist.com</span></div>' +
+        '<p id="ms-hmsg" class="msg" role="status">' + esc(t('ms.f_handle_help')) + '</p>' +
+        '<p class="row" style="margin:8px 0 0"><button class="primary" id="ms-new-btn" disabled>' + esc(t('ms.new')) + '</button></p></form>' +
+        '<p class="muted" style="margin:6px 0 0">ⓘ ' + esc(t('rights.short')) + '</p><p id="ms-msg" class="msg' + (made ? ' ok' : '') + '" role="status">' + (made ? esc(t('ms.made_stay', { name: made.title, url: (made.url || '').replace(/^https:\/\//, '') })) : '') + '</p></section>' +   // (RIGHTS-1)
+        '<section class="card"><h2>' + esc(t('ms.lim.title')) + '</h2>' + lmt +
+        '<p class="muted" style="margin:10px 0 0">' + esc(t('ms.lim.note', { sites: lim.sites || m.count })) + '</p></section>';
+      S.msDone = '';
+      if (S.msDel) { var di = $('ms-del-in'); if (di) { try { di.scrollIntoView({ block: 'center' }); } catch (e) { /* */ } di.focus(); } }
+      if (made) { var nr = root.querySelector('.ms-new-row'); if (nr) { try { nr.scrollIntoView({ block: 'center' }); } catch (e) { /* */ } } }
+      if (S.msGoNew) { S.msGoNew = false; var nh = $('ms-new-h'); if (nh) { try { nh.scrollIntoView({ block: 'start' }); } catch (e) { /* */ } } var ti = $('ms-title'); if (ti) ti.focus(); }   // aimusiclist [새 아티스트채널 만들기] 로 왔을 때
+    }).catch(function (e) { var r = $('ms-root'); if (r) r.innerHTML = '<section class="card"><p class="msg err">' + esc(AML.errText(e)) + '</p></section>'; });
+  }
+  // (CH-DEL, 형 11-20) [채널 삭제] — 경고 → 채널 이름을 그대로 적기 → 한 번 더 묻기 → 지우기.
+  //   채널이 2개 이상: 그 채널의 음악 파일·그림·가사가 모두 지워진다(먼저 [곡] 탭 「내 다른 사이트로 보내기」로 옮긴 곡은 남는다).
+  //   마지막 1개: 채널만 지우고 음악 파일·그림은 내 Cloudflare 저장소에 남는다. 몇 분 뒤 모든 곡 서비스가 멈춘다.
+  function msDelBox(x, m) {
+    var name = x.title || x.name, last = m.count <= 1;
+    var li = function (k, pr) { return '<li>' + esc(t(k, pr || {})) + '</li>'; };
+    var mv = { tab: t('admin.tab.tracks'), move: String(t('move.title')).split(' — ')[0] };   // [곡] 탭 「내 다른 사이트로 보내기」 (MV-1)
+    return '<form id="ms-del-form" novalidate class="card" style="margin:6px 0;border:2px solid var(--err, #dc2626)">' +
+      '<h3 style="margin:0 0 8px">' + esc(t('ms.del.title', { name: name })) + '</h3>' +
+      (last
+        ? '<p class="notice"><b>' + esc(t('ms.del.last')) + '</b></p><ul>' + li('ms.del.last_keep') + li('ms.del.last_stop') + li('ms.del.cost') + '</ul>'
+        : '<p class="notice"><b>' + esc(t('ms.del.warn')) + '</b></p><ul>' + li('ms.del.move', mv) + li('ms.del.aml') + li('ms.del.undo') + '</ul>') +
+      '<label for="ms-del-in">' + esc(t('ms.del.type', { name: name })) + '</label>' +
+      '<input id="ms-del-in" type="text" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="' + esc(name) + '">' +
+      '<p class="row" style="margin:10px 0 0"><button class="danger" id="ms-del-btn">' + esc(t('ms.del.btn')) + '</button>' +
+      '<button type="button" data-msdel-cancel="1">' + esc(t('track.cancel')) + '</button><span id="ms-del-msg" class="msg" role="status"></span></p></form>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('[data-msdel],[data-msdel-cancel]'); if (!b) return;
+    e.preventDefault();
+    S.msDel = b.hasAttribute('data-msdel') && S.msDel !== b.getAttribute('data-msdel') ? b.getAttribute('data-msdel') : '';
+    msTab();
+  });
+  document.addEventListener('submit', function (e) {
+    if (!e.target || e.target.id !== 'ms-del-form') return;
+    e.preventDefault();
+    var m = S.msList || { sites: [], count: 0 }, x = m.sites.filter(function (y) { return y.name === S.msDel; })[0];
+    var msg = $('ms-del-msg'), btn = $('ms-del-btn'); if (!x || !msg) return;
+    var name = x.title || x.name, typed = String(val('ms-del-in') || '').trim(), last = m.count <= 1;
+    if (typed !== name && typed !== x.name) { msg.className = 'msg err'; msg.textContent = t('err.mm.confirm_name', { name: name }); $('ms-del-in').focus(); return; }
+    if (!confirm(t(last ? 'ms.del.confirm_last' : 'ms.del.confirm', { name: name }))) return;
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = t('ms.del.working');
+    api('POST', '/api/admin/multi/delete', { site: x.name, confirm: typed }).then(function (r) {
+      S.msDel = '';
+      var origin = ''; try { origin = new URL(x.base).origin; } catch (er) { /* */ }
+      if (r.last) {
+        // 마지막 채널: 이 화면에서 다른 요청을 보내지 않는다(빈 Worker 를 열면 새 채널이 생기므로) — 안내만
+        var root = $('ms-root'); if (root) root.innerHTML = '<section class="card"><h2>' + esc(t('ms.del.done_last_h')) + '</h2>' +
+          '<p class="msg ok">' + esc(t('ms.del.done', { name: name })) + '</p><ul>' + ['ms.del.last_keep', 'ms.del.last_stop', 'ms.del.cost'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') + '</ul>' +
+          (origin ? '<p class="row"><a class="btn small" href="' + esc(origin + '/admin/') + '">' + esc(t('ms.del.new')) + '</a></p>' : '') + '</section>';
+        return;
+      }
+      if (r.deleted === m.current && r.next) { location.href = origin + '/_site/' + encodeURIComponent(r.next.name); return; }   // 지금 관리 중인 채널 → 남은 채널 관리 화면으로
+      S.msDone = t('ms.del.done', { name: name });
+      msTab();
+    }).catch(function (er) { if ($('ms-del-msg')) { $('ms-del-msg').className = 'msg err'; $('ms-del-msg').textContent = AML.errText(er); } if (btn.isConnected) btn.disabled = false; });
+  });
+  // (CH-SUB) 주소 영어: 모양은 바로, 쓸 수 있는지는 0.35초 쉬고 aimusiclist 에 (지금 채널의 열쇠로 — /api/admin/multi/check)
+  var msH = { timer: 0, ok: '', touched: false };
+  var MS_HANDLE_RE = /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
+  function msSlug(v) { return String(v || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-').slice(0, 30).replace(/-+$/, ''); }
+  function msHandleErr(code, params) {
+    var k = String(code || '').replace(/^handle\.err\.|^err\.name\./, '');
+    return AML.strings.en['handle.err.' + k] != null ? t('handle.err.' + k, params || {}) : AML.errText({ code: code, params: params });
+  }
+  function msCheck() {
+    clearTimeout(msH.timer);
+    var inp = $('ms-handle'), m = $('ms-hmsg'), btn = $('ms-new-btn'); if (!inp || !m) return;
+    var v = String(inp.value || '').trim().toLowerCase();
+    msH.ok = ''; if (btn) btn.disabled = true;
+    if (!v) { m.className = 'msg'; m.textContent = t('ms.f_handle_help'); return; }
+    if (!MS_HANDLE_RE.test(v) || v.indexOf('--') >= 0) { m.className = 'msg err'; m.textContent = msHandleErr('handle.err.format'); return; }
+    m.className = 'msg'; m.textContent = t('ms.checking');
+    msH.timer = setTimeout(function () {
+      api('GET', '/api/admin/multi/check?h=' + encodeURIComponent(v)).then(function (r) {
+        var cur = String(($('ms-handle') || {}).value || '').trim().toLowerCase(), mm = $('ms-hmsg'); if (!mm || !r.check || r.check.handle !== cur) return;
+        if (r.check.free) { msH.ok = cur; mm.className = 'msg ok'; mm.textContent = t('handle.free', { url: cur + '.aimusiclist.com' }); if ($('ms-new-btn')) $('ms-new-btn').disabled = false; }
+        else { mm.className = 'msg err'; mm.textContent = msHandleErr(r.check.code); }
+      }).catch(function (e) { var mm = $('ms-hmsg'); if (mm) { mm.className = 'msg err'; mm.textContent = AML.errText(e); } });
+    }, 350);
+  }
+  document.addEventListener('input', function (e) {
+    if (!e.target) return;
+    if (e.target.id === 'ms-handle') { msH.touched = !!e.target.value; msCheck(); return; }
+    if (e.target.id === 'ms-title' && !msH.touched) { var hi = $('ms-handle'); if (hi) { hi.value = msSlug(e.target.value); msCheck(); } }   // 이름에서 영어 주소를 먼저 채워 줌(고칠 수 있음)
+  });
+  // 한도 줄: 쓴 수 / 무료 한도 (넘으면 유료 요금제 안내 — 빨간색 없이)
+  function limRow(label, used, limit) {
+    used = used || 0;
+    var pct = limit ? Math.min(100, used / limit * 100) : 0;
+    return '<div class="ubar"><div class="lbl"><span>' + esc(label) + '</span><b>' + esc(fmtNum(used) + ' / ' + fmtNum(limit)) + '</b></div>' +
+      '<div class="track"><div class="fill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+      (used > limit ? '<span class="num">' + esc(t('ms.lim.over')) + '</span>' : '') + '</div>';
+  }
+  document.addEventListener('submit', function (e) {
+    if (!e.target || e.target.id !== 'ms-new') return;
+    e.preventDefault();
+    var btn = $('ms-new-btn'), msg = $('ms-msg'), title = val('ms-title'), handle = String(val('ms-handle') || '').trim().toLowerCase();
+    if (!title) { $('ms-title').focus(); return; }
+    if (!handle || handle !== msH.ok) { msg.className = 'msg err'; msg.textContent = t('ms.need_handle'); $('ms-handle').focus(); return; }
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = '…'; S.msMade = null;
+    api('POST', '/api/admin/multi/new', { title: title, handle: handle, stay: true }).then(function (r) {
+      // (11-20 형) 다른 화면으로 가지 않고 이 자리에서 목록을 다시 그려 새 사이트를 보여 준다([관리]로 바로 갈 수 있음)
+      S.msMade = { site: r.site, title: title, url: r.url || ('https://' + (r.handle || handle) + '.aimusiclist.com') };
+      msH.ok = ''; msH.touched = false;
+      msTab();
+    }).catch(function (er) {
+      msg.className = 'msg err'; msg.textContent = /^handle\.err\.|^err\.name\./.test(String(er && er.code)) ? msHandleErr(er.code, er.params) : AML.errText(er);
+      if (er && /^handle\.err\.|^err\.name\./.test(String(er.code))) { msH.ok = ''; } else btn.disabled = false;
     });
-    statsJs.then(function () { if (S.tab === 'stats' && AML.adminStats) AML.adminStats.open(); })
-      .catch(function () { var r = $('stats-root'); if (r) r.innerHTML = '<section class="card"><p class="msg err">' + esc(AML.errText({ code: 'err.network' })) + '</p></section>'; });
-  }
+  });
   AML.adminTabs = TABS; // C(메뉴)가 여기에 탭을 끼워 넣는다
 
+  // (11-18 형) [사이트 보기] = 지금 보고 있는 사이트의 방문자 주소로 바로.
+  //   내 도메인 → {아이디}.aimusiclist.com → 공식 주소. 아이디 주소를 아직 모르면(새 사이트) aimusiclist 에 한 번 물어본다.
+  //   workers.dev/ 같은 공용 주소로는 보내지 않는다(쿠키로 고른 사이트라 다른 사이트로 갈 수 있음).
+  function viewSiteLink() {
+    var vs = $('view-site'); if (!vs || !S.state) return;
+    var dm = S.state.domain || {}, pu = String(dm.public || dm.origin || '').replace(/\/+$/, ''), h = S.handle;
+    if (!dm.domain && h && h.handle && h.live) pu = 'https://' + h.handle + '.aimusiclist.com';
+    vs.href = pu ? pu + '/' : '/';
+    if (!dm.domain && /\.workers\.dev(\/|$)/i.test(pu) && h === undefined && S.state.aml && S.state.aml.site_id) {
+      S.handle = null;
+      api('GET', '/api/admin/handle').then(function (r) { S.handle = r; viewSiteLink(); if (S.tab === 'domain') render(); })
+        .catch(function () { S.handle = { ok: false }; });
+    }
+  }
   function render() {
     if (!S.state) return;
     if (S.tab !== (location.hash.slice(1) || S.tab)) S.pubMinErr = '';   // 3-21 다른 탭으로 가면 막힘 안내는 지운다
     $('site-name').textContent = S.state.site.name || t('admin.title');
+    // (11-18 형) [사이트 보기] = 방문자가 보는 주소로 바로 ({아이디}.aimusiclist.com → 내 도메인 → 공식 주소). 옛 workers.dev 주소를 거쳐 301 되지 않게
+    viewSiteLink();
+    // (CH-SWITCH 3.66.0) 여러 채널이면 「지금: ○○ ▾」
+    var sw = $('sw-wrap'); if (sw) { sw.hidden = !S.state.multi; $('sw-btn').textContent = t('sw.now', { name: S.state.site.name || '' }) + ' ▾'; }
+    // (11-18 형) 지금 로그인한 아이디(이메일)를 위쪽에 — meshmelo 는 자기 계정 링크(mm-acct)가 따로 있음
+    var ae = $('acct-email'), em = S.state.account && S.state.account.email;
+    if (ae) { ae.textContent = em || ''; ae.hidden = !em || isMm(); }
     S.tab = (location.hash.slice(1) || S.tab);
+    if (TAB_OLD[S.tab] && S.tab !== 'token') { S.tab = TAB_OLD[S.tab]; history.replaceState(null, '', '#' + S.tab); }   // (STUDIO-WEB) 옛 탭 주소
     if (S.tab === 'token') { S.tab = 'site'; history.replaceState(null, '', '#site'); setTimeout(goToken, 0); }   // M-5 포털에서 #token
-    var tab = TABS.filter(function (x) { return x.id === S.tab; })[0] || TABS[0];
+    var tab = TABS.filter(function (x) { return x.id === S.tab && (!x.multi || S.state.multi); })[0] || TABS[0];
     drawTabs(tab);
     stopPreview();
+    if (lastTab && lastTab !== tab.id && AML.studio) AML.studio.leave();
+    lastTab = tab.id;
+    var y = scrollY, same = panel.getAttribute('data-tab') === tab.id;
+    panel.setAttribute('data-tab', tab.id);
     panel.innerHTML = tab.render();
-    if (tab.id === 'tracks') { renderQueue(); filterTracks(); updateBulk(); }
-    if (tab.id === 'albums' && S.albumDraft) apRedraw();   // 3-24 곡 고르기 두 칸
+    if (same) scrollTo(0, y);   // (STUDIO-WEB) 칸 하나를 고쳐 다시 그려도 보던 자리 그대로
     if (tab.after) tab.after();
     renderLangNote();
     renderPubNote();   // 3-21
+    renderVis2Note();  // (VIS-2)
     renderProfileNote();   // 3-9
     renderVerNote();
     renderAmlLine();
-    renderUsage();
+    renderUsageNote();   // (USAGE-WARN 3.76.0) 첫 화면 맨 위 주황 한 줄 — 사용량은 처음 한 번 조용히 받는다(서버 10분 캐시)
+    if (!S.usage && !S.usageAsked && !isMm()) {
+      S.usageAsked = true; loadUsage();
+      // 관리 화면을 오래 열어 두어도 줄이 맞게 — 화면이 보일 때만 10분마다(서버도 10분 캐시라 Cloudflare 에 더 묻지 않음)
+      setInterval(function () { if (!document.hidden && S.state) loadUsage(); }, 10 * 60 * 1000);
+    }
     renderMmUse();   // M-6 (meshmelo 만)
     renderMmTop();   // 2-F (meshmelo 만)
   }
@@ -1191,12 +1561,16 @@
   // 탭 줄. 3-10: 스킨 새 버전이 있으면 Skins 탭에 점 (사이트 업데이트 안내 — 위 ver-note — 와 따로)
   function drawTabs(tab) {
     tab = tab || TABS.filter(function (x) { return x.id === S.tab; })[0] || TABS[0];
-    $('tabs').innerHTML = TABS.map(function (x) {
-      var dot = x.id === 'skins' && galUpdCount() ? ' <span class="dot" title="' + esc(t('gal.dot')) + '" aria-label="' + esc(t('gal.dot')) + '"></span>'
-        : x.id === 'analysis' && newsDot() ? ' <span class="dot" title="' + esc(t('an.dot')) + '" aria-label="' + esc(t('an.dot')) + '"></span>' : '';   // 3-15
-      return '<a href="#' + x.id + '"' + (x === tab ? ' class="on"' : '') + (x.help ? ' data-help="' + x.help + '" data-help-after' : '') + '>' + esc(t(x.label)) + dot + '</a>';
-    }).join('');
+    var top = tab.group || tab.id;
+    var sub = top === 'site' ? '<div class="subtabs">' + TABS.filter(function (x) { return x.group === 'site' && (!x.multi || (S.state && S.state.multi)); }).map(function (x) {
+      var dot = x.id === 'skins' && galUpdCount() ? ' <span class="dot" title="' + esc(t('gal.dot')) + '" aria-label="' + esc(t('gal.dot')) + '"></span>' : '';
+      return '<a href="#' + x.id + '"' + (x === tab ? ' class="on" aria-current="page"' : '') + (x.help ? ' data-help="' + x.help + '" data-help-after' : '') + '>' + esc(t(x.label)) + dot + '</a>';
+    }).join('') + '</div>' : '';
+    $('tabs').innerHTML = '<div class="maintabs">' + TOP_TABS.map(function (x) {
+      return '<a href="#' + x[0] + '"' + (x[0] === top ? ' class="on" aria-current="page"' : '') + '>' + esc(t(x[1])) + '</a>';
+    }).join('') + '</div>' + sub;
   }
+  var lastTab = '';
 
   // ── 3-8 맨 위: 새 버전 안내 한 줄 (우리사이트 versions.json, 하루 1번 서버가 받아 둔 값. 강제 아님) ──
   function renderVerNote() {
@@ -1207,7 +1581,9 @@
     el.classList.toggle('danger', !!a.required);   // min_supported 보다 낮으면 경고색 (강제 아님)
     if (!show) { el.innerHTML = ''; return; }
     var link = function (u, key) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t(key)) + ' ↗</a>'; };
-    var how = a.url && /^https?:\/\//.test(a.url) ? link(a.url, 'ver.how') : '<span class="muted">' + esc(t('ver.how_doc')) + '</span>';
+    // (SITE-UPD) PC 앱으로 만든 채널은 PC 앱 [내 채널]에서 업데이트 (GitHub 안내는 GitHub 에 연결한 채널만)
+    var how = a.via === 'pc' ? '<span class="muted">' + esc(t('ver.how_pc')) + '</span>'
+      : a.url && /^https?:\/\//.test(a.url) ? link(a.url, 'ver.how') : '<span class="muted">' + esc(t('ver.how_doc')) + '</span>';
     var notes = a.notes_url && /^https?:\/\//.test(a.notes_url) ? ' ' + link(a.notes_url, 'ver.notes') : '';
     var text = a.required ? t('ver.required', { min: a.min_supported || '', latest: a.latest || '', version: a.version || '' })
       : t('ver.new', { latest: a.latest || '', version: a.version || '' });
@@ -1231,16 +1607,38 @@
 
   // ── 맨 위 1: Cloudflare 사용량 ───────────────────────────────────────────────
   var USAGE_ITEMS = [
-    { key: 'r2_storage', label: 'usage.r2_storage', bytes: true, help: 'help.top.usage_r2_storage' },
-    { key: 'r2_class_a', label: 'usage.r2_class_a', help: 'help.top.usage_class_a' },
-    { key: 'r2_class_b', label: 'usage.r2_class_b', help: 'help.top.usage_class_b' },
+    // PS-2: R2 는 무료를 넘어도 쓴 만큼만 아주 적게 내므로 '끝없는' 막대 (price = 무료를 넘은 1단위당 달러)
+    { key: 'r2_storage', label: 'usage.r2_storage', bytes: true, help: 'help.top.usage_r2_storage', price: 0.015 / 1e9, per: 'usage.per_month' },   // GB·월 $0.015
+    { key: 'r2_class_a', label: 'usage.r2_class_a', help: 'help.top.usage_class_a', price: 4.5 / 1e6 },   // 100만 번 $4.50
+    { key: 'r2_class_b', label: 'usage.r2_class_b', help: 'help.top.usage_class_b', price: 0.36 / 1e6 },   // 100만 번 $0.36
     { key: 'workers_requests', label: 'usage.workers', help: 'help.top.usage_workers' },
   ];
+  // (USAGE-WARN 3.76.0, 형 12-16) 오늘 Workers 요청이 80%·100% — 방문이 많은 건 좋은 일이라 주황 글씨 한 줄만(빨강·깜빡임·창 없음). 금액은 쓰지 않고 Cloudflare 요금 화면 링크만
+  var PLANS_URL = 'https://dash.cloudflare.com/?to=/:account/workers/plans';
+  function usageLevel(u) {
+    if (!u || isMm()) return null;
+    var today = new Date().toISOString().slice(0, 10);
+    var items = u.ok ? u.items : (u.last && String(u.last.at || '').slice(0, 10) === today ? u.last.items : null);   // 못 읽으면 오늘 값만
+    var w = items && items.workers_requests;
+    if (w && w.limit) { var pct = Math.floor(w.used / w.limit * 100); return { pct: pct, level: pct >= 100 ? 100 : pct >= 80 ? 80 : 0 }; }
+    if (u.flag && u.flag.day === today && (u.flag.level === 80 || u.flag.level === 100)) return { pct: u.flag.pct, level: u.flag.level };   // cron 이 남긴 표시
+    return null;
+  }
+  function usageNoteHtml(lv) {
+    var text = lv.level >= 100 ? t('usage.wk100') : t('usage.wk80', { pct: lv.pct });
+    return esc(text) + ' → <a href="' + PLANS_URL + '" target="_blank" rel="noopener">' + esc(t('usage.cf_plans')) + ' ↗</a>';
+  }
+  function renderUsageNote() {
+    var el = $('usage-note'); if (!el) return;
+    var lv = usageLevel(S.usage);
+    el.hidden = !(lv && lv.level >= 80);
+    el.innerHTML = el.hidden ? '' : usageNoteHtml(lv);
+  }
   function loadUsage(force) {
     var box = $('usage');
-    if (!S.usage) box.innerHTML = '<h2>' + esc(t('usage.title')) + '</h2><p class="muted">' + esc(t('admin.loading')) + '</p>';
+    if (!S.usage && box) box.innerHTML = '<h2>' + esc(t('usage.title')) + '</h2><p class="muted">' + esc(t('admin.loading')) + '</p>';
     return api('GET', '/api/admin/usage' + (force ? '?refresh=1' : '')).then(function (u) { S.usage = u; renderUsage(); })
-      .catch(function (e) { S.usage = { ok: false, error: e }; renderUsage(); });
+      .catch(function (e) { S.usage = e && e.body && e.body.ok === false ? e.body : { ok: false, error: e }; renderUsage(); });   // 못 읽어도 마지막 값·오늘 표시는 쓴다
   }
   // P-1 PHP판 내 호스팅: 이 사이트 파일 용량·파일 수(inodes)·곡 수 (한도는 config 에 적었을 때만 막대)
   var PHP_USAGE_ITEMS = [
@@ -1248,11 +1646,26 @@
     { key: 'files', label: 'php.usage.files', help: 'help.top.usage_files' },
     { key: 'tracks', label: 'php.usage.tracks', help: 'help.top.usage_tracks' },
   ];
+  // PS-2 끝없는 막대: 가운데(50%) = 지금 사용량, 무료 한도 눈금(넘으면 왼쪽으로 밀려남), 오른쪽 끝 ∞
+  //   무료 구간 = 진한 같은 색, 무료를 넘은 구간 = 연한 같은 색. 빨간색·경고색 없음
+  function money(v) { return v < 0.01 ? '<$0.01' : '$' + (v < 10 ? v.toFixed(2) : Math.round(v).toLocaleString()); }
+  function openBar(item, used, limit) {
+    var over = used > limit;
+    var mark = over ? 50 * limit / used : 50, fill = over ? 50 : 50 * used / limit;
+    var fmt = function (v) { return item.bytes ? fmtBytes(v) : fmtNum(v); };
+    var cost = over ? money((used - limit) * item.price) : '';
+    var right = over ? t('usage.over_cost', { cost: cost }) + (item.per ? ' ' + t(item.per) : '') : t('usage.free_pct', { pct: (used / limit * 100 < 0.1 && used ? '<0.1' : (used / limit * 100).toFixed(used / limit < 0.1 ? 1 : 0)) });
+    return '<div class="ubar open"><div class="lbl"><span' + (item.help ? ' data-help="' + item.help + '"' : '') + '>' + esc(t(item.label)) + '</span><b>' + esc(right) + '</b></div>' +
+      '<div class="track"><div class="fill free" style="width:' + Math.min(mark, fill).toFixed(2) + '%"></div>' + (over ? '<div class="fill paid" style="left:' + mark.toFixed(2) + '%;width:' + (fill - mark).toFixed(2) + '%"></div>' : '') +
+        '<i class="mark" style="left:' + mark.toFixed(2) + '%" title="' + esc(t('usage.free_line', { free: fmt(limit) })) + '"></i><span class="inf">∞</span></div>' +
+      '<span class="num">' + esc(fmt(used) + ' · ' + t('usage.free_line', { free: fmt(limit) })) + '</span></div>';
+  }
   function bar(item, data) {
     var used = data ? data.used : 0, limit = data ? data.limit : 0;
+    if (limit && item.price) return openBar(item, used, limit);
     if (!limit) return '<div class="ubar"><div class="lbl"><span' + (item.help ? ' data-help="' + item.help + '"' : '') + '>' + esc(t(item.label)) + '</span><b>' + esc(item.bytes ? fmtBytes(used) : fmtNum(used)) + '</b></div></div>';
     var pct = limit ? used / limit * 100 : 0;
-    var cls = pct >= 90 ? ' danger' : pct >= 70 ? ' warn' : '';
+    var cls = pct >= 80 ? ' warn' : '';   // (USAGE-WARN 3.76.0 형) 빨강 없음 — 80% 부터 주황 막대만
     var num = item.bytes ? fmtBytes(used) + ' / ' + fmtBytes(limit) : fmtNum(used) + ' / ' + fmtNum(limit);
     return '<div class="ubar' + cls + '"><div class="lbl"><span' + (item.help ? ' data-help="' + item.help + '"' : '') + '>' + esc(t(item.label)) + '</span><b>' + (pct < 0.1 && used ? '<0.1' : pct.toFixed(pct < 10 ? 1 : 0)) + '%</b></div>' +
       '<div class="track"><div class="fill" style="width:' + Math.min(100, pct).toFixed(1) + '%"></div></div>' +
@@ -1260,7 +1673,8 @@
   }
   function renderUsage() {
     var u = S.usage, box = $('usage');
-    if (!u || !S.state) return;
+    if (S.state) renderUsageNote();   // 맨 위 주황 한 줄 (어느 탭이든)
+    if (!u || !S.state || !box) return;   // (STUDIO-WEB) [사용량] 탭을 열었을 때만 그린다
     var items = u.ok ? u.items : (u.last && u.last.items);
     var disk = u.server === 'php' && u.storage === 'disk';
     var head = '<div class="row"><h2 class="grow" style="margin:0" data-help="' + (disk ? 'help.top.usage_disk' : 'help.top.usage') + '">' + esc(t(disk ? 'php.usage.title' : 'usage.title')) + '</h2>' +
@@ -1275,10 +1689,9 @@
     var cfw = disk && S.ui && S.ui.cf_front ? '<p class="notice" style="margin:10px 0 0">' + esc(t('php.cf_front')) + '</p>' : '';   // 3-14
     // M-8: 무료 한도는 Cloudflare 계정 전체가 나눠 쓴다 (meshmelo = 사이트 n개 합계) · 80% 넘으면 "유료로 늘리는 법" (계정을 더 만들지 말라는 말과 함께)
     var scope = !disk && isMm() && u.mm_sites ? '<p class="muted" style="margin:10px 0 0">' + esc(t('usage.scope_mm', { n: u.mm_sites })) + '</p>' : '';
-    var top = 0;
-    if (items && !disk) Object.keys(items).forEach(function (k) { var d = items[k]; if (d && d.limit && (!isMm() || k !== 'workers_requests')) top = Math.max(top, Math.floor(d.used / d.limit * 100)); });
-    var paid = top >= 80 ? '<div class="notice" style="margin-top:12px"><b>' + esc(t('usage.paid_t', { pct: top })) + '</b> ' + esc(t('usage.paid_d')) +
-      ' <a href="https://developers.cloudflare.com/r2/pricing/" target="_blank" rel="noopener">' + esc(t('usage.paid')) + ' ↗</a></div>' : '';
+    // (USAGE-WARN 3.76.0) PS-2: R2 는 넘어도 괜찮음 → 하루 요청(넘으면 멈춤)만. 맨 위와 같은 주황 글씨 한 줄(옛 상자·R2 요금 링크 대신)
+    var lvU = disk ? null : usageLevel(u);
+    var paid = lvU && lvU.level >= 80 ? '<p class="usage-note" style="margin:12px 0 0">' + usageNoteHtml(lvU) + '</p>' : '';
     box.innerHTML = head + err + cfw + scope + bars + paid +
       '<p class="muted" style="margin:10px 0 0">' + (disk ? esc(t('php.usage.note')) : esc(t('usage.note_r2')) + ' ' + esc(tp('usage.note_workers'))) + '</p>' +
       '<p class="muted" style="margin:4px 0 0" data-help="help.top.usage_uploaded">' + esc(t('usage.uploaded', { size: fmtBytes(S.state.config.uploaded_bytes) })) + '</p>';
@@ -1366,24 +1779,25 @@
   // ── B-1. 곡: 업로드(최대 20곡) + 수정 + 목록(검색) ────────────────────────────
   function renderTracks() {
     var ed = S.editTrack && trackById(S.editTrack);
-    var top = ed ? renderEdit(ed) : renderUpload();
+    var top = ed ? renderEdit(ed) : '<p><a class="btn primary" href="#upload">' + esc(t('track.go_upload')) + '</a></p>';   // PS-1 올리기는 '곡 올리기' 탭
     var rows = S.state.tracks.map(function (x) {
       var forced = inAmlAlbum(x.id);
       return '<tr data-title="' + esc(x.title.toLowerCase()) + '" data-id="' + esc(x.id) + '"' + (x.langs ? '' : ' data-nolang="1"') + '>' +
         '<td><input type="checkbox" class="sel" data-act="sel-track" data-id="' + esc(x.id) + '"' + (S.sel[x.id] ? ' checked' : '') + ' aria-label="' + esc(t('track.col.select')) + '"></td>' +
-        '<td>' + pubSw('aml-track', x.id, x.aml || forced, forced, forced ? t('track.in_album') : '', x.title, forced ? 'pub.locked_album' : '') + '</td>' +
-        '<td><span class="trow">' + (trackImgUrl(x) ? '<img class="tthumb" src="' + esc(trackImgUrl(x)) + '" alt="" loading="lazy" width="40" height="40">' : '<span class="tthumb"></span>') +
+        '<td>' + visSel('track', x.id, visOf(x), albumVisMin(x.id), x.title) + '</td>' +
+        '<td><span class="trow"><span class="tcov">' + (trackImgUrl(x) ? '<img class="tthumb" src="' + esc(trackImgUrl(x)) + '" alt="" loading="lazy" width="40" height="40">' : '<span class="tthumb"></span>') +
+          (x.has_audio ? playBtn(x) : '') + '</span>' +   // (PLAY-BTN, 형 11-26) 「미리듣기」 글자 단추 → 곡 그림 위 ▶ (재생 중 ⏸)
           '<span><b>' + esc(x.title) + '</b><br><span class="muted">' + esc(artistName(x)) +
           (x.langs ? ' · <span class="lang-tx">' + esc(langsText(x.langs)) + '</span>' : '') +
           '<span class="pl-sm" data-pl-sm="' + esc(x.id) + '">' + plSm(x) + '</span></span>' +
           (x.lyrics_v ? ' <span class="tag">SRT</span>' : '') + aiTag(x) +   // 3-20
           (x.has_audio ? '' : ' <span class="tag warn">' + esc(t('track.no_audio')) + '</span>') +
+          (albPending(x) ? ' <span class="tag sched">' + esc(t('album.pub.sched', { when: fmtWhen(x.pub_at) })) + '</span>' : '') +   // (RSV) 예약 앨범의 곡
           (forced ? ' <span class="tag">' + esc(t('track.in_album')) + '</span>' : '') + '</span></span></td>' +
         '<td class="hide-sm">' + genreTags(x.genres) + '</td>' +
         '<td class="num hide-sm">' + fmtTime(x.duration) + '</td>' +
         '<td class="num pl-col hide-sm" data-pl="' + esc(x.id) + '"' + (plOn() ? '' : ' hidden') + '>' + plCell(x) + '</td>' +   // 3-14 내 사이트 재생 (휴대폰은 제목 아래 한 줄)
         '<td><span class="row">' +
-          (x.has_audio ? '<button type="button" class="small" data-act="preview" data-id="' + esc(x.id) + '">' + esc(t('track.preview')) + '</button>' : '') +
           '<button type="button" class="small" data-act="track-edit" data-id="' + esc(x.id) + '">' + esc(t('track.edit')) + '</button>' +
           '<button type="button" class="small danger" data-act="track-del" data-id="' + esc(x.id) + '">' + esc(t('track.delete')) + '</button></span></td></tr>';
     }).join('');
@@ -1392,16 +1806,16 @@
       (rows ? '<input id="t-search" class="search" type="search" data-help="help.tracks.search" placeholder="' + esc(t('track.search')) + '" aria-label="' + esc(t('track.search')) + '" value="' + esc(S.q) + '">' +
         '<label class="check" style="margin:0 0 8px" data-help="help.tracks.nolang"><input type="checkbox" id="t-nolang"' + (S.onlyNoLang ? ' checked' : '') + '> ' + esc(t('track.filter.nolang')) + '</label>' +
         // 3-7 여러 곡 한꺼번에: 왼쪽 체크로 고른 곡의 곡 언어를 한 번에
-        '<div id="bulk" class="bulk"><b id="bulk-n" data-help="help.tracks.bulk"></b><div class="bulk-body">' +
+        '<div id="bulk" class="bulk"><b id="bulk-n" data-help="help.tracks.bulk"></b><div id="bulk-listen" class="bulk-listen"></div><div class="bulk-body">' +   // (BULK-LANG) 고른 곡 바로 듣기
         bulkExtBox() +   // 3-24 분위기 바꾸기를 맨 위로 (가장 많이 쓰는 칸 — 무엇이 바뀌고 어디에 보이는지 한 줄)
-        '<div class="grow"><span class="muted" data-help="help.tracks.bulk_lang">' + esc(t('bulk.lang')) + '</span>' + langFields([S.state.config.default_song_lang || 'en'], 'bl', false, false) + '</div>' +
+        '<div class="grow"><span class="muted" data-help="help.tracks.bulk_lang">' + esc(t('bulk.lang')) + '</span><p id="bl-now" class="bl-now"></p>' + langFields([], 'bl', true, false) + '</div>' +   // (BULK-LANG) 사이트 기본값이 아니라 고른 곡의 지금 언어로 채움 (bulkLangSync)
         '<p class="row" style="margin:6px 0 0"><button type="button" class="primary small" data-act="bulk-apply" data-help="help.tracks.bulk_lang_apply">' + esc(t('bulk.apply')) + '</button><span id="bulk-msg" class="msg"></span></p>' +
-        bulkAiBox() + '<div id="bulk-plays">' + bulkPlaysBox() + '</div></div></div>' + aiFillBox() +   // 3-20
-        '<p class="muted" style="margin:0 0 6px">' + esc(t('pub.help')) + '</p>' + pubTipHtml() +
-        '<table id="t-table"><thead><tr><th data-help="help.tracks.select"><input type="checkbox" data-act="sel-all" aria-label="' + esc(t('bulk.select_all')) + '" title="' + esc(t('bulk.select_all')) + '"></th><th class="pub-th" data-help="help.tracks.pub">' + esc(t('pub.col')) + '<small id="pub-rule">' + esc(pubColRule()) + '</small></th><th data-help="help.tracks.col_title">' + esc(t('track.col.title')) + '</th><th class="hide-sm" data-help="help.tracks.col_genres">' +
+        bulkAiBox() + '<div id="bulk-plays">' + bulkPlaysBox() + '</div>' + bulkMoveBox() + '</div></div>' + aiFillBox() +   // 3-20
+        '<p class="muted" style="margin:0 0 6px">' + esc(t('pub.help')) + '</p>' + rightsLine() + pubTipHtml() +   // (RIGHTS-1)
+        '<table id="t-table"><thead><tr><th data-help="help.tracks.select"><input type="checkbox" data-act="sel-all" aria-label="' + esc(t('bulk.select_all')) + '" title="' + esc(t('bulk.select_all')) + '"></th><th class="pub-th" data-help="help.tracks.pub">' + esc(t('vis.label')) + '<small id="pub-rule">' + esc(pubColRule()) + '</small></th><th data-help="help.tracks.col_title">' + esc(t('track.col.title')) + '</th><th class="hide-sm" data-help="help.tracks.col_genres">' +
         esc(t('track.col.genres')) + '</th><th class="hide-sm" data-help="help.tracks.col_length">' + esc(t('track.col.length')) + '</th>' +
         '<th class="num pl-col hide-sm" data-help="help.tracks.col_plays" title="' + esc(t('plays.col_help')) + '"' + (plOn() ? '' : ' hidden') + '>' + esc(t('plays.col')) + ' <span class="muted">ⓘ</span></th><th data-help="help.tracks.row_buttons" data-help-name="' + esc(t('track.edit')) + '"></th></tr></thead><tbody>' + rows + '</tbody></table>' +
-        '<p id="t-nomatch" class="muted" hidden>' + esc(t('track.search_empty')) + '</p>'
+        '<p id="t-nomatch" class="muted" hidden>' + esc(t('track.search_empty')) + '</p><div id="t-pager" class="row pager"></div>'
         : '<p class="muted">' + esc(t('track.list.empty')) + '</p>') + '</section>';
     return top + table;
   }
@@ -1411,11 +1825,24 @@
     var q = S.q.trim().toLowerCase(), tb = $('t-table');
     if (!tb) return;
     var rows = tb.tBodies[0].rows, shown = 0;
-    for (var i = 0; i < rows.length; i++) {
-      var on = (!q || rows[i].getAttribute('data-title').indexOf(q) >= 0) && (!S.onlyNoLang || rows[i].hasAttribute('data-nolang'));
-      rows[i].hidden = !on; if (on) shown++;
+    // PS-1 페이지: 검색에 맞는 곡을 T_PAGE 곡씩
+    var pages = 1, page = S.tPage || 1;
+    for (var k = 0; k < 2; k++) {
+      shown = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var on = (!q || rows[i].getAttribute('data-title').indexOf(q) >= 0) && (!S.onlyNoLang || rows[i].hasAttribute('data-nolang'));
+        var p = on ? Math.floor(shown / T_PAGE) + 1 : 0;
+        rows[i].hidden = !on || p !== page; if (on) shown++;
+      }
+      pages = Math.max(1, Math.ceil(shown / T_PAGE));
+      if (page <= pages) break;
+      page = S.tPage = pages;
     }
     $('t-nomatch').hidden = shown > 0;
+    var pg = $('t-pager');
+    if (pg) pg.innerHTML = pages > 1 ? '<button type="button" class="small" data-act="t-page" data-i="' + (page - 1) + '"' + (page <= 1 ? ' disabled' : '') + '>' + esc(t('gb.prev')) + '</button>' +
+      '<span class="muted">' + page + ' / ' + pages + '</span>' +
+      '<button type="button" class="small" data-act="t-page" data-i="' + (page + 1) + '"' + (page >= pages ? ' disabled' : '') + '>' + esc(t('gb.next')) + '</button>' : '';
   }
 
   // ── 3-14 곡별 내 사이트 재생 횟수 (GET /api/admin/plays) · 방문자에게 보이기 ─────────────
@@ -1436,6 +1863,59 @@
       '<p class="row" style="margin:6px 0 0"><button type="button" class="small" data-act="bulk-plays" data-v="1" data-help="help.tracks.bulk_plays_show">' + esc(t('bulk.plays_show')) + '</button>' +
       '<button type="button" class="small" data-act="bulk-plays" data-v="0" data-help="help.tracks.bulk_plays_hide">' + esc(t('bulk.plays_hide')) + '</button><span id="bulk-plays-msg" class="msg"></span></p>' +
       (S.state.site.plays_pub === true ? '' : '<p class="muted xhelp">' + esc(t('plays.track.note_off')) + '</p>') + '</div>';
+  }
+  // 11-16 meshmelo · (MV-1 11-18) 여러 사이트 Worker: 고른 곡을 같은 계정의 다른 사이트(아티스트)로 보내기 — 파일도 그 사이트로 옮긴다
+  function bulkMoveBox() {
+    if (!isMm() && !(S.state && S.state.multi)) return '';   // (MV-1) 여러 사이트 Worker 도 같은 API(/api/admin/mm/move)
+    return '<div class="bulk-ext"><span class="muted">' + esc(t('move.title')) + '</span>' +
+      '<div class="grid3"><div><label for="mv-to">' + esc(t('move.to')) + '</label><select id="mv-to"><option value="">' + esc(t('move.pick')) + '</option></select></div>' +
+      '<div><label for="mv-album">' + esc(t('move.album')) + '</label><select id="mv-album" disabled><option value="">' + esc(t('move.album_none')) + '</option></select></div><div></div></div>' +
+      langFields([], 'mv', true, false).replace(esc(t('track.lang.unset')), esc(t('move.lang_keep'))) +   // (BULK-LANG) 빈 칸 = 곡마다 지금 언어 그대로
+      '<p class="muted xhelp">' + esc(t('move.help')) + '</p>' +
+      '<p class="row" style="margin:6px 0 0"><button type="button" class="small" data-act="bulk-move">' + esc(t('move.btn')) + '</button><span id="bulk-move-msg" class="msg"></span></p></div>';
+  }
+  function moveOpt(v, label, sel) { return '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+  function moveSites() {
+    var s = $('mv-to'); if (!s || S.mvLoading) return;
+    if (S.mvSites) return fill(S.mvSites);
+    S.mvLoading = true;
+    api('GET', '/api/admin/mm/move').then(function (r) { S.mvSites = r.sites || []; fill(S.mvSites); })
+      .catch(function (e) { var m = $('bulk-move-msg'); if (m) { m.className = 'msg err'; m.textContent = AML.errText(e); } })
+      .then(function () { S.mvLoading = false; });
+    function fill(list) {
+      var cur = s.value;
+      s.innerHTML = moveOpt('', t(list.length ? 'move.pick' : 'move.no_sites'), !cur) + list.map(function (x) { return moveOpt(x.name, x.title + ' (' + x.name + ')', x.name === cur); }).join('');
+    }
+  }
+  function moveAlbums() {
+    var s = $('mv-to'), a = $('mv-album'); if (!s || !a) return;
+    a.innerHTML = moveOpt('', t('move.album_none'), true); a.disabled = true;
+    if (!s.value) return;
+    var to = s.value;
+    api('GET', '/api/admin/mm/move?to=' + encodeURIComponent(to)).then(function (r) {
+      if (!$('mv-to') || $('mv-to').value !== to) return;
+      a.innerHTML = moveOpt('', t('move.album_none'), true) + (r.albums || []).map(function (x) { return moveOpt(x.id, t('move.album_item', { title: x.title || x.id, n: x.n }), false); }).join('');
+      a.disabled = false;
+    }).catch(function () { /* 앨범 없이 보내기는 그대로 된다 */ });
+  }
+  document.addEventListener('focusin', function (e) { if (e.target && e.target.id === 'mv-to') moveSites(); });
+  document.addEventListener('mousedown', function (e) { if (e.target && e.target.id === 'mv-to') moveSites(); });
+  document.addEventListener('change', function (e) { if (e.target && e.target.id === 'mv-to') moveAlbums(); });
+  function bulkMove(btn) {
+    var ids = selIds(), msg = $('bulk-move-msg'), to = val('mv-to'), album = val('mv-album') || null, langs = readLangs('mv');
+    msg.className = 'msg'; msg.textContent = '';
+    if (!ids.length) { msg.className = 'msg err'; msg.textContent = t('bulk.none'); return; }
+    if (!to) { msg.className = 'msg err'; msg.textContent = t('move.pick'); return; }
+    if (ids.length > 20) { msg.className = 'msg err'; msg.textContent = t('move.max', { n: 20 }); return; }
+    var site = (S.mvSites || []).filter(function (x) { return x.name === to; })[0];
+    if (!confirm(t('move.confirm', { n: ids.length, name: site ? site.title : to }))) return;
+    btn.disabled = true; msg.textContent = t('move.working');
+    api('POST', '/api/admin/mm/move', { track_ids: ids, to: to, album_id: album, langs: langs }).then(function (r) {
+      S.sel = {};
+      toast(t('move.done', { n: (r.moved || []).length, name: site ? site.title : to }));
+      return reload();
+    }).catch(function (e) { if ($('bulk-move-msg')) { $('bulk-move-msg').className = 'msg err'; $('bulk-move-msg').textContent = AML.errText(e); } })
+      .then(function () { if (btn.isConnected) btn.disabled = false; });
   }
   function loadPlays() {
     return api('GET', '/api/admin/plays').then(function (r) { S.plays = r; fillPlays(); return r; }).catch(function () { /* 숫자만 안 보일 뿐 */ });
@@ -1512,9 +1992,40 @@
       toast(t(S.state.site.add_off ? 'add.saved_off' : 'add.saved_on'));
     }).catch(function (e) { el.checked = !el.checked; fail(e); }).then(function () { el.disabled = false; });
   }
+  // (GAME-1) 사이트 설정 "게임" 칸: 큰 재생 화면 🎮 게임 보이기 (기본 켬). 게임 서버 주소는 aimusiclist 가 하루 한 번 알려 준다.
+  function gamesCardInner() {
+    var on = S.state.site.games_off !== true;
+    return '<h2 data-help="help.site.games">🎮 ' + esc(t('games.card.title')) + '</h2>' +
+      '<label class="check" data-help="help.site.games_switch"><input type="checkbox" data-act="games-toggle"' + (on ? ' checked' : '') + '> <b>' + esc(t('games.card.switch')) + '</b></label>' +
+      '<p class="muted" style="margin:4px 0 0">' + esc(t('games.card.help')) + '</p>' +
+      (S.state.games ? '' : '<p class="muted" style="margin:4px 0 0">' + esc(t('games.card.no_server')) + '</p>');
+  }
+  // (BGM-SEARCH 3.78.0, 형 12-17) 영상 배경음악 사용 허락 (채널 전체, 기본 끔) — 켜면 catalog site.bgm_ok → aimusiclist 배경음악 검색에 나옴
+  function bgmCardInner() {
+    var on = S.state.site.bgm_ok === true;
+    return '<h2 data-help="help.site.bgm">' + esc(t('bgm.card.title')) + '</h2>' +
+      '<label class="check" data-help="help.site.bgm_switch"><input type="checkbox" data-act="bgm-toggle"' + (on ? ' checked' : '') + '> <b>' + esc(t('bgm.card.switch')) + '</b></label>' +
+      '<p class="muted" style="margin:4px 0 0">' + esc(t('bgm.card.help')) + '</p>' +
+      (on ? '<p class="muted" style="margin:4px 0 0">' + esc(t('bgm.card.track_note')) + '</p>' : '');
+  }
+  function toggleBgm(el) {
+    el.disabled = true;
+    api('PUT', '/api/admin/site', { bgm_ok: el.checked }).then(function (r) {
+      S.state.site.bgm_ok = r.site.bgm_ok === true;
+      toast(t(S.state.site.bgm_ok ? 'bgm.saved_on' : 'bgm.saved_off'));
+      var c = $('bgm-card'); if (c) c.innerHTML = bgmCardInner();
+    }).catch(function (e) { el.checked = !el.checked; fail(e); }).then(function () { el.disabled = false; });
+  }
+  function toggleGames(el) {
+    el.disabled = true;
+    api('PUT', '/api/admin/site', { games: el.checked }).then(function (r) {
+      S.state.site.games_off = r.site.games_off === true;
+      toast(t(S.state.site.games_off ? 'games.saved_off' : 'games.saved_on'));
+    }).catch(function (e) { el.checked = !el.checked; fail(e); }).then(function () { el.disabled = false; });
+  }
   // 3-27 사이트 설정 "검색에 보이기 (구글)" 칸: 스위치(기본 켬) + Google Search Console 등록 안내(소유 확인 태그 칸 하나)
   var GSC_URL = 'https://search.google.com/search-console';
-  function seoOrigin() { return String((S.state.domain && S.state.domain.origin) || location.origin).replace(/\/+$/, ''); }
+  function seoOrigin() { var d = S.state.domain; return String((d && (d.public || d.origin)) || location.origin).replace(/\/+$/, ''); }   // (SEO-1) {아이디}.aimusiclist.com 이 있으면 그 주소
   function seoCardInner() {
     var s = S.state.site, on = s.search_off !== true, o = seoOrigin();
     var rich = function (k, p) { return esc(t(k, p)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\]\]/g, '<b class="ui">$1</b>'); };
@@ -1572,10 +2083,43 @@
     var n = selIds().length;
     $('bulk-n').textContent = n ? t('bulk.selected', { n: n }) : t('bulk.hint');
     box.classList.toggle('on', n > 0);
+    bulkLangSync(box);
     var all = document.querySelector('[data-act="sel-all"]');
     if (all) {
       var vis = visibleIds();
       all.checked = vis.length > 0 && vis.every(function (id) { return S.sel[id]; });
+    }
+  }
+  // (BULK-LANG, 형 11-26) 곡을 고르면: ① 곡 언어 칸·보내기 칸을 그 곡의 「지금 언어」로 채운다(예전엔 사이트 기본 언어 = 연주곡도 English 로 보였음)
+  //   ② 고른 곡이 서로 다른 언어면 비워 두고 알려 준다(보내기는 빈 칸 = 곡마다 그대로) ③ 고른 곡을 바로 들어 볼 수 있게(5곡까지).
+  //   고른 곡이 바뀔 때만 다시 채운다(같은 선택에서 형이 고른 값은 그대로).
+  function langsKey(l) { return (l || []).join('+'); }
+  function langsLabel(l) { return l && l.length ? l.map(langName).join(' + ') : t('track.lang.unset').replace(/^[\s—-]+|[\s—-]+$/g, ''); }
+  function setLangs(p, l) {
+    var a = $(p + '0'), b = $(p + '1'); if (!a) return;
+    var v = l && l[0] || ''; a.value = v; if (a.value !== v) a.value = '';
+    if (b) { b.value = l && l[0] !== 'zxx' && l[1] || ''; b.disabled = !a.value || a.value === 'zxx'; }
+  }
+  function bulkLangSync(box) {
+    var ids = selIds(), sig = ids.join(',');
+    if (box.getAttribute('data-sig') === sig) return;
+    box.setAttribute('data-sig', sig);
+    var bm = $('bulk-msg'); if (bm) { bm.className = 'msg'; bm.textContent = ''; }   // 고른 곡이 바뀌면 지난 안내는 지움
+    var trs = ids.map(trackById).filter(Boolean), now = $('bl-now'), list = $('bulk-listen');
+    if (list) {
+      list.innerHTML = trs.slice(0, 5).map(function (x) {
+        return x.has_audio ? '<div class="bl-song"><span>' + esc(x.title) + ' · <span class="muted">' + esc(langsLabel(x.langs)) + '</span></span>' +
+          '<audio controls preload="none" src="/a/' + encodeURIComponent(x.id) + '" aria-label="' + esc(t('bulk.listen', { title: x.title })) + '"></audio></div>' : '';
+      }).join('') + (trs.length > 5 ? '<p class="muted">' + esc(t('bulk.listen_more', { n: trs.length - 5 })) + '</p>' : '');
+    }
+    if (!trs.length) { if (now) now.textContent = ''; return; }
+    var k0 = langsKey(trs[0].langs), same = trs.every(function (x) { return langsKey(x.langs) === k0; });
+    setLangs('bl', same ? trs[0].langs : null);
+    setLangs('mv', same ? trs[0].langs : null);
+    if (now) {
+      var names = []; trs.forEach(function (x) { var n = langsLabel(x.langs); if (names.indexOf(n) < 0) names.push(n); });
+      now.textContent = same ? t('bulk.lang_now', { lang: names[0] }) : t('bulk.lang_mixed', { list: names.slice(0, 4).join(', ') + (names.length > 4 ? ' …' : '') });
+      now.classList.toggle('warn', !same);
     }
   }
   function visibleIds() {
@@ -1586,7 +2130,7 @@
     var ids = selIds(), msg = $('bulk-msg'), langs = readLangs('bl');
     msg.className = 'msg'; msg.textContent = '';
     if (!ids.length) { msg.className = 'msg err'; msg.textContent = t('bulk.none'); return; }
-    if (!langs) return;
+    if (!langs) { msg.className = 'msg err'; msg.textContent = t('bulk.lang_pick'); return; }   // (BULK-LANG) 빈 칸(여러 언어·지정 안 함)은 바꾸지 않음
     btn.disabled = true;
     api('POST', '/api/admin/langs', { track_ids: ids, langs: langs }).then(function (r) {
       S.sel = {};
@@ -1661,12 +2205,27 @@
 
   function amlBox(id, checked) {
     return '<div class="amlbox"><label class="check" style="margin:0" data-help="help.tracks.aml_box"><input type="checkbox" id="' + id + '"' + (checked ? ' checked' : '') + '> <b>' + esc(t('upload.aml.label')) + '</b></label>' +
-      '<p>' + esc(t('upload.aml.text')) + '</p><p>' + esc(t('upload.aml.off')) + '</p></div>';
+      '<p>' + esc(t('upload.aml.text')) + '</p><p>' + esc(t('upload.aml.off')) + '</p>' + rightsLine() + '</div>';   // (RIGHTS-1)
   }
 
+  // (RULES, 형 11-19) 선정적·폭력적인 곡·욕설을 걸러 내는 기능이 없다 → 올리는 사람이 스스로 지키도록 [곡 올리기]에 늘 보인다 (PC 앱 앨범 공개 창과 같은 글)
+  function upRulesHtml() {
+    return '<div class="notice up-rules" role="note"><b>' + esc(t('uprules.h')) + '</b><p>' + esc(t('uprules.a')) + '</p><p>' + esc(t('uprules.b')) + '</p><p>' + esc(t('uprules.c')) + '</p></div>';
+  }
+  // (RIGHTS-1, 형 11-20) Suno 무료 플랜 곡은 상업적으로 쓸 수 없다 → 올리기 단추 위에 짧은 줄 + 꼭 체크할 칸 + 자세히.
+  //   체크는 이 기기에서 한 번 하면(올리기 시작) 다음부터 체크된 채로 시작한다. 줄은 늘 보인다.
+  var RIGHTS_KEY = 'aml_rights_ok';
+  function rightsOk() { if (S.up.rights !== undefined) return S.up.rights; try { return localStorage.getItem(RIGHTS_KEY) === '1'; } catch (e) { return false; } }
+  function rightsHtml() {
+    return '<div class="notice up-rights" role="note"><p style="margin:0 0 6px"><b>' + esc(t('rights.short')) + '</b></p>' +
+      '<label class="check" style="margin:0"><input type="checkbox" id="up-rights"' + (rightsOk() ? ' checked' : '') + '> ' + esc(t('rights.check')) + '</label>' +
+      '<details style="margin-top:6px"><summary>? ' + esc(t('rights.more')) + '</summary><p style="margin:6px 0 0">' + esc(t('rights.detail')) + '</p></details></div>';
+  }
+  function rightsLine() { return '<p class="muted rights-line" style="margin:0 0 6px">ⓘ ' + esc(t('rights.short')) + '</p>'; }
   function renderUpload() {
     var running = S.up.running;
     return '<section class="card"><h2 data-help="help.tracks.upload">' + esc(t('track.upload.title')) + '</h2>' +
+      upAlbumHtml() +   // (RSV, 형 11-19) ① 넣을 앨범 먼저
       upGuideHtml() +   // 3-23 장르·분위기 자동 입력 안내 (파일 고르기 칸 바로 위)
       '<div class="drop" id="drop"><p style="margin:0 0 8px">' + esc(t('upload.drop', { max: MAX_FILES })) + '</p>' +
       '<label class="btn" for="up-files" style="margin:0;display:inline-block;color:var(--text)" data-help="help.tracks.choose" data-help-after>' + esc(t('upload.choose')) + '</label>' +
@@ -1681,7 +2240,9 @@
       aiField('up-ai', S.up.ai || aiPick(), false, ['ai_tool.upload_help', 'ai_tool.missing']) +   // 3-20 이번에 올리는 모든 곡
       '<div class="grid3"><div><label for="up-artist" data-help="help.tracks.artist">' + esc(t('track.field.artist')) + '</label>' + artistSelect('up-artist', S.up.artist || '') + '</div><div></div><div></div></div>' +
       extBox('track', S.up.ext, 'up', 'mood') +   // 3-8 추가 정보 (올리는 곡 모두에 같은 값 — 3-24 분위기는 파일마다)
-      amlBox('up-aml', S.up.aml !== false) +
+      upPubHtml() +   // (RSV) 마지막: 공개 단계 · 공개 시각 (새 앨범일 때)
+      upRulesHtml() +   // (RULES, 형 11-19) 유해 곡 경고문 — 올리기 단추 바로 위에 늘
+      rightsHtml() +   // (RIGHTS-1) Suno 유료 플랜 곡만 + 체크 칸
       '<div id="up-need" class="notice warn up-need" role="alert" hidden></div>' +   // 3-24 꼭 골라야 하는 칸이 빈 파일
       '<p class="row" style="margin-top:14px"><button type="button" class="primary" id="up-start" data-act="up-start" data-help="help.tracks.up_start"' + (running ? ' disabled' : '') + '></button>' +
       '<button type="button" id="up-retry" data-act="up-retry" hidden data-help="help.tracks.up_retry">' + esc(t('upload.retry')) + '</button>' +
@@ -1725,6 +2286,46 @@
         '<button type="button" class="small danger" data-act="tly-del" data-help="help.tracks.lyrics_delete">' + esc(t('track.lyrics.delete')) + '</button>' : '') +
       '<span id="t-media-msg" class="msg"></span></p>';
   }
+  // (PROMPT-1·2) 곡 프롬프트 — 「AI 결과 붙여넣기」 상자 안 「또는」 아래 한 칸 (형 11-24: 입력 칸은 하나). 곡 저장 때 함께 저장.
+  //   글은 db 에 없어서 편집을 열 때 한 번 받아 온다 (S.prompts). [공개] 체크·「로그인한 사람만」 안내는 칸 바로 아래.
+  function promptBox() {
+    var x = trackById(S.editTrack) || {}, c = S.prompts && S.prompts[x.id], wait = !!x.prompt_v && !c;
+    if (wait) setTimeout(function () { promptLoad(x.id); }, 0);
+    var pub = c ? c.pub : !x.prompt_priv;
+    return '<hr class="aip-or" aria-hidden="true"><div class="aip-pr">' +
+      '<label for="t-prompt" data-help="help.tracks.prompt">' + esc(t('track.prompt.title')) + '</label>' +
+      '<p class="muted" style="margin:0 0 6px">' + esc(t('prompt.or_help')) + '</p>' +
+      '<textarea id="t-prompt" rows="3" maxlength="' + PROMPT_MAX + '" placeholder="' + esc(t('track.prompt.ph')) + '"' + (wait ? ' disabled' : '') + '>' + esc(c ? c.text : '') + '</textarea>' +
+      '<label class="check" style="margin:6px 0 0" data-help="help.tracks.prompt_public"><input type="checkbox" id="t-prompt-pub"' + (pub ? ' checked' : '') + '> ' + esc(t('track.prompt.public')) + '</label>' +
+      '<p class="row" style="margin:8px 0 0"><button type="button" data-act="pf-fill" data-p="te" data-help="help.tracks.prompt_fill">' + esc(t('prompt.fill')) + '</button>' +
+      '<span id="te-pf-msg" class="msg" role="status"></span></p></div>';
+  }
+  var PROMPT_MAX = 3000;
+  function promptLoad(id) {
+    api('GET', '/api/admin/tracks/' + encodeURIComponent(id) + '/prompt').then(function (r) {
+      S.prompts = S.prompts || {};
+      S.prompts[id] = { text: r.text || '', pub: r.public !== false };
+      var ta = $('t-prompt'), pb = $('t-prompt-pub'), fb = document.querySelector('[data-act="pf-fill"][data-p="te"]');
+      if (S.editTrack !== id || !ta) return;
+      if (!ta.value) ta.value = S.prompts[id].text;   // 받는 사이 아무것도 안 적었으면
+      ta.disabled = false; if (fb) fb.disabled = false;
+      if (pb) pb.checked = S.prompts[id].pub;
+    }).catch(function (e) { var m = $('te-pf-msg'); if (m) { m.className = 'msg err'; m.textContent = AML.errText(e); } });
+  }
+  // 곡 저장 때: 프롬프트가 바뀌었으면 함께 (빈 칸 = 지우기). 아직 받는 중이면 건드리지 않음
+  function promptSaveWith(id) {
+    var ta = $('t-prompt'), pb = $('t-prompt-pub'), x = trackById(id);
+    if (!ta || ta.disabled || !x) return Promise.resolve();
+    var text = ta.value.replace(/\r\n?/g, '\n').trim(), pub = pb ? pb.checked : true;
+    var was = (S.prompts && S.prompts[id]) || { text: '', pub: !x.prompt_priv };
+    if (text === was.text && (pub === was.pub || !text)) return Promise.resolve();
+    if (!text && !x.prompt_v) return Promise.resolve();
+    return api(text ? 'PUT' : 'DELETE', '/api/admin/tracks/' + encodeURIComponent(id) + '/prompt', text ? { text: text, public: pub } : null).then(function (r) {
+      S.prompts = S.prompts || {};
+      S.prompts[id] = { text: r.track.prompt_v ? text : '', pub: r.track.prompt_public !== false };
+    });
+  }
+
   function mediaDone(r, okText) {
     var x = trackById(r.track.id);
     if (x) { x.img_v = r.track.img_v || ''; x.img_lg_v = r.track.img_lg_v || ''; x.lyrics_v = r.track.lyrics_v || ''; }
@@ -1809,7 +2410,7 @@
       (r.noMood || (r.moods.length && !f) ? '<br><span class="muted">' + esc(t('aipaste.no_mood_field')) + '</span>' : '');
   }
   // 업로드 맨 위 안내 상자: 접기(✕) → 한 줄 버튼으로 다시 펼침 (브라우저 기억)
-  var UP_GUIDE_EX = 'Midnight Rain (R&B, Neo Soul; Romantic, en)';
+  var UP_GUIDE_EX = 'Midnight Rain(rb ns,ro lo,en)';
   function upGuideHtml() {
     var shut = false; try { shut = localStorage.getItem('aml_up_guide') === '0'; } catch (e) { /* 늘 펼침 */ }
     if (shut) return '<p id="up-guide" style="margin:0 0 10px"><button type="button" class="small" data-act="upguide-open" data-help="help.tracks.upguide">' + esc(t('upguide.open')) + '</button></p>';
@@ -1849,7 +2450,7 @@
   //   빈 칸이 있으면 [업로드]가 눌리지 않고, 어느 파일의 무엇이 비었는지 위에 보인다(누르면 그 칸으로).
   function ufInit(it) {
     var r = upTag(it);
-    it.v = { g: ['', '', ''], l: [], m: [] };
+    it.v = { g: ['', '', ''], l: [], m: [], p: '', pp: true };   // (PROMPT-1) p = 프롬프트, pp = 공개
     if (r) {
       if (r.main) it.v.g = [r.main, r.subs[0] || '', r.subs[1] || ''];
       it.v.l = r.langs.slice(0, 2);
@@ -1893,6 +2494,11 @@
         '<div class="ufc"><label for="' + p + 'l0">' + esc(t('track.field.lang')) + '</label><select id="' + p + 'l0" data-uf="' + i + '" data-k="l0">' + ufLangOpts(v.l[0] || '', false) + '</select></div>' +
         '<div class="ufc"><label for="' + p + 'l1">' + esc(t('track.field.lang2')) + '</label><select id="' + p + 'l1" data-uf="' + i + '" data-k="l1"' + (!v.l[0] || v.l[0] === 'zxx' ? ' disabled' : '') + '>' + ufLangOpts(v.l[1] || '', true) + '</select></div></div>' +
         '<p class="ufneed">' + esc(t('upf.need_l')) + '</p></div>' +
+      '<div class="ufg"><div class="ufh"><label for="' + p + 'p"' + (i === 0 ? ' data-help="help.tracks.uf_prompt"' : '') + '><b>' + esc(t('track.prompt.title')) + '</b> <span class="muted">(' + esc(t('track.prompt.optional')) + ')</span></label></div>' +   // (PROMPT-1)
+        '<textarea id="' + p + 'p" rows="2" maxlength="' + PROMPT_MAX + '" data-uf="' + i + '" data-k="p" placeholder="' + esc(t('track.prompt.ph')) + '">' + esc(v.p || '') + '</textarea>' +
+        '<label class="check" style="margin:4px 0 0"><input type="checkbox" data-uf="' + i + '" data-k="pp"' + (v.pp !== false ? ' checked' : '') + '> ' + esc(t('track.prompt.public')) + '</label>' +
+        '<p class="row" style="margin:6px 0 0"><button type="button" class="small" data-act="pf-fill" data-p="up" data-i="' + i + '"' + (i === 0 ? ' data-help="help.tracks.prompt_fill"' : '') + '>' + esc(t('prompt.fill')) + '</button>' +
+        '<span id="uf' + i + 'pf-msg" class="msg" role="status"></span></p></div>' +
       '</div>';
   }
   function ufSummary(it) {   // 올리는 중·끝난 파일: 고른 값 한 줄
@@ -1907,6 +2513,7 @@
     var items = S.up.items;
     q.innerHTML = items.length ? '<p class="row upf-top" style="margin:0 0 6px"><b class="grow" data-help="help.tracks.queue">' + esc(t('upf.title', { n: items.length })) + '</b>' +
       '<a class="muted" href="' + esc(guidePage()) + '" target="_blank" rel="noopener">' + esc(t('upf.rule')) + ' ↗</a></p>' +
+      '<p class="muted" style="margin:0 0 6px">' + esc(t('upf.lang_note')) + '</p>' +   // (ALBUM-LANG) 곡 언어 안내
       '<ol class="upq">' + items.map(function (it, i) {
       var tg = upTag(it), open = ufOpen(it);
       var bad = tg ? [].concat(tg.badMain ? [tg.badMain] : [], tg.bad.genre, tg.bad.mood, tg.bad.lang) : [];
@@ -1959,7 +2566,9 @@
       var a = $('uf' + i + 'l0'), b = $('uf' + i + 'l1');
       if (b) { b.disabled = !a.value || a.value === 'zxx'; if (b.disabled || b.value === a.value) b.value = ''; }
       it.v.l = a.value ? (a.value === 'zxx' ? ['zxx'] : [a.value].concat(b && b.value ? [b.value] : [])) : [];
-    } else if (k === 'm') {
+    } else if (k === 'p') { it.v.p = el.value; return; }   // (PROMPT-1) 빈 칸 표시와 상관없음
+    else if (k === 'pp') { it.v.pp = el.checked; return; }
+    else if (k === 'm') {
       var box = el.closest('.xopts');
       it.v.m = Array.prototype.filter.call(box.querySelectorAll('input[type=checkbox]'), function (c) { return c.checked; }).map(function (c) { return c.value; });
     }
@@ -2003,30 +2612,150 @@
     });
     m.textContent = t('upload.overall', { i: run.n, n: run.todo.length, pct: all ? Math.min(100, Math.floor(done / all * 100)) : 0 });
   }
+  // ── (RSV, 형 11-19) 업로드 = 앨범 먼저: [새 앨범 | 내 앨범] → 파일 → 마지막에 공개 단계·공개 시각 ─────────────
+  //   새 앨범 이름을 비우고 한 곡만 올리면 곡 제목이 앨범(싱글) 이름. 내 앨범을 고르면 그 앨범 끝에 들어가고 앨범의 공개 상태를 따른다.
+  function upAlbOpts() {
+    var cur = S.up.album || '';
+    return '<option value="">' + esc(t('upalb.new')) + '</option>' + S.state.albums.map(function (a) {
+      return '<option value="' + esc(a.id) + '"' + (a.id === cur ? ' selected' : '') + '>' + esc(a.title + ' · ' + AML.tn('album.track_count', a.track_ids.length) + (albPending(a) ? ' · ' + t('album.pub.sched', { when: fmtWhen(a.pub_at) }) : '')) + '</option>';
+    }).join('');
+  }
+  function upAlbumHtml() {
+    var a = S.up.album ? albumById(S.up.album) : null;
+    if (S.up.album && !a) S.up.album = '';
+    return '<fieldset class="alb-pub up-alb"><legend data-help="help.tracks.up_album">' + esc(t('upalb.label')) + '</legend>' +
+      '<select id="up-alb" aria-label="' + esc(t('upalb.label')) + '">' + upAlbOpts() + '</select>' +
+      '<div id="up-alb-new"' + (a ? ' hidden' : '') + ' style="margin-top:8px"><label for="up-alb-title">' + esc(t('upalb.title')) + '</label>' +
+        '<input id="up-alb-title" type="text" maxlength="100" value="' + esc(S.up.albTitle || '') + '" placeholder="' + esc(t('upalb.title_ph')) + '">' +
+        // (RSV-2, 형 11-19) 새 앨범 소개글 200자 (앨범 만들기와 같은 칸)
+        '<label for="up-alb-desc" style="margin-top:8px">' + esc(t('album.desc.label')) + '</label><textarea id="up-alb-desc" rows="3" placeholder="' + esc(t('album.desc.ph')) + '">' + esc(S.up.albDesc || '') + '</textarea>' +
+        '<p class="muted alb-desc-n" id="up-alb-desc-n" aria-live="polite">' + esc(t('album.desc.left', { n: ALB_DESC - cpLen(S.up.albDesc || '') })) + '</p>' +
+        // (ALBUM-LANG) 새 앨범 언어 — 처음 = 「곡 언어 중 가장 많은 것」(올릴 때 정함)
+        '<label for="up-alb-lang" style="margin-top:8px">' + esc(t('album.lang.label')) + '</label>' + albLangSelect('up-alb-lang', S.up.albLang || '', t('album.lang.auto')) + '</div>' +
+      '<p class="muted" id="up-alb-note" style="margin:6px 0 0">' + esc(a ? t('upalb.into', { album: a.title }) : t('upalb.new_note')) + '</p></fieldset>';
+  }
+  function upPubHtml() {
+    var a = S.up.album ? albumById(S.up.album) : null, vis = S.up.vis === 'private' ? 'private' : 'all', mode = S.up.pubMode || 'now';
+    if (a) return '<div class="notice up-pub" id="up-pub"><b>' + esc(t('album.pub.label')) + '</b> ' + esc(albPending(a) ? t('upalb.follow_sched', { when: fmtWhen(a.pub_at) }) : t('upalb.follow', { vis: t('vis.' + visOf(a)) })) + '</div>';
+    return '<div id="up-pub"><fieldset class="alb-pub"><legend data-help="help.tracks.up_vis">' + esc(t('album.vis.label')) + '</legend>' +
+        VIS.map(function (o) { return '<label class="check"><input type="radio" name="up-vis" value="' + o + '"' + (vis === o ? ' checked' : '') + '> ' + esc(t('vis.' + o)) + '</label>'; }).join('') + visDescHtml() + '</fieldset>' +
+      '<fieldset class="alb-pub" id="up-pub-fs"' + (vis === 'private' ? ' hidden' : '') + '><legend data-help="help.tracks.up_pub">' + esc(t('album.pub.label')) + '</legend>' +
+        '<label class="check"><input type="radio" name="up-pubm" value="now"' + (mode === 'now' ? ' checked' : '') + '> ' + esc(t('album.pub.now')) + '</label>' +
+        '<label class="check"><input type="radio" name="up-pubm" value="at"' + (mode === 'at' ? ' checked' : '') + '> ' + esc(t('album.pub.at')) + '</label>' +
+        '<div class="alb-pub-at" id="up-pub-box"' + (mode === 'at' ? '' : ' hidden') + '><input id="up-pub-at" type="datetime-local" value="' + esc(S.up.pubLocal || localInput(null)) + '" aria-label="' + esc(t('album.pub.at')) + '">' +
+        '<p class="muted" style="margin:4px 0 0">' + esc(t('album.pub.tz', { tz: tzLabel() })) + '</p></div>' +
+        '<p class="muted" style="margin:6px 0 0">' + esc(t('upalb.pub_help')) + '</p></fieldset></div>';
+  }
+  function albumById(id) { return S.state.albums.filter(function (a) { return a.id === id; })[0] || null; }
+  function upAlbRedraw() {   // 앨범을 바꾸면 위 칸과 아래 공개 칸만 다시
+    var nb = $('up-alb-new'), a = S.up.album ? albumById(S.up.album) : null;
+    if (nb) nb.hidden = !!a;
+    var note = $('up-alb-note'); if (note) note.textContent = a ? t('upalb.into', { album: a.title }) : t('upalb.new_note');
+    var p = $('up-pub'); if (p) p.outerHTML = upPubHtml();
+  }
+  function upPubRead() {
+    if ($('up-alb')) S.up.album = $('up-alb').value;
+    if ($('up-alb-title')) S.up.albTitle = $('up-alb-title').value;
+    if ($('up-alb-desc')) S.up.albDesc = $('up-alb-desc').value;
+    if ($('up-alb-lang')) S.up.albLang = $('up-alb-lang').value;   // (ALBUM-LANG) '' = 곡 언어 중 가장 많은 것
+    var v = document.querySelector('input[name="up-vis"]:checked'); if (v) S.up.vis = v.value;
+    var m = document.querySelector('input[name="up-pubm"]:checked'); if (m) S.up.pubMode = m.value;
+    if ($('up-pub-at')) S.up.pubLocal = $('up-pub-at').value;
+  }
+  document.addEventListener('change', function (e) {
+    var id = e.target && e.target.id, nm = e.target && e.target.name;
+    if (id === 'up-alb') { upPubRead(); upAlbRedraw(); }
+    else if (nm === 'up-vis' || nm === 'up-pubm') {
+      upPubRead();
+      var fs = $('up-pub-fs'); if (fs) fs.hidden = S.up.vis === 'private';
+      var bx = $('up-pub-box'); if (bx) bx.hidden = S.up.pubMode !== 'at';
+    } else if (id === 'up-pub-at' || id === 'up-alb-title' || id === 'up-alb-lang') upPubRead();
+  });
+  // 올릴 곳 정하기 → { album_id } 또는 { new_album } 또는 { err }
+  function upTarget(todo) {
+    upPubRead();
+    if (S.up.albumId && albumById(S.up.albumId)) return { album_id: S.up.albumId };   // 이번 업로드에서 이미 만든 앨범 (다시 시도 포함)
+    if (S.up.album) { if (albumById(S.up.album)) return { album_id: S.up.album }; S.up.album = ''; }
+    var title = String(S.up.albTitle || '').trim();
+    if (!title) {
+      if (todo.length === 1) title = todo[0].title;   // 한 곡이면 곡 제목 = 싱글 이름
+      else return { err: t('upalb.need_title') };
+    }
+    var na = { title: Array.from(title).slice(0, 100).join(''), vis: S.up.vis === 'private' ? 'private' : 'all' };
+    var ds = Array.from(String(S.up.albDesc || '').trim()).slice(0, ALB_DESC).join(''); if (ds) na.desc = ds;   // (RSV-2) 소개글
+    var lg = S.up.albLang || albLangGuess(todo.map(function (x) { return x.v && x.v.l; })); if (lg) na.lang = lg;   // (ALBUM-LANG)
+    if (na.vis !== 'private' && S.up.pubMode === 'at') {
+      var w = S.up.pubLocal ? new Date(S.up.pubLocal) : null;
+      if (!w || isNaN(w) || w.getTime() <= Date.now() + 60e3) return { err: t('album.pub.bad') };
+      na.pub_at = w.toISOString().replace(/\.\d{3}Z$/, 'Z');
+    }
+    var ar = S.up.artist || null; if (ar) na.artist = ar;
+    return { new_album: na };
+  }
   function keepUploadInputs() {
     if (!$('up-ai')) return;   // 3-24 장르·곡 언어·분위기는 파일마다 (it.v — 바꿀 때 바로 기억)
     S.up.artist = val('up-artist');
     S.up.ai = val('up-ai');   // 3-20
-    S.up.aml = $('up-aml').checked;
+    upPubRead();   // (RSV) 앨범·공개 칸
     S.up.ext = setOnly(readExt('track', 'up').ext);   // 3-8
+  }
+  // (UPLOAD-VERIFY) 「곡을 올리려면 이메일 인증이 한 번 필요해요」 + [인증 메일 보내기] [인증했어요, 올리기]
+  function upVerifyBox(r, retryOnly) {
+    var msg = $('up-msg');
+    msg.className = 'msg upv';
+    msg.innerHTML = '<b>' + esc(t('upv.h')) + '</b><span class="upv-p">' + esc(t('upv.p')) + '</span>'
+      + '<span class="upv-btns"><button type="button" class="small" id="upv-send">' + esc(t('upv.send')) + '</button> '
+      + '<button type="button" class="small primary" id="upv-again">' + esc(t('upv.again')) + '</button></span><span class="upv-say" id="upv-say" role="status"></span>';
+    var say = function (k, p, bad) { var el = $('upv-say'); el.textContent = t(k, p || {}); el.className = 'upv-say' + (bad ? ' err' : ''); };
+    $('upv-send').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      api('POST', '/api/admin/owner-verify', { send: true }).then(function (x) {
+        b.disabled = false;
+        if (!x.need) { S.up.ownerOk = true; msg.className = 'msg'; msg.textContent = ''; runUpload(retryOnly); return; }
+        if (x.sent === false) say('upv.limit', null, true); else say('upv.sent', { email: x.email || '' });
+      }, function (e) { b.disabled = false; say(e && e.code ? e.code : 'err.network', e && e.params, true); });
+    });
+    $('upv-again').addEventListener('click', function () {
+      var b = this; b.disabled = true;
+      api('POST', '/api/admin/owner-verify', {}).then(function (x) {
+        b.disabled = false;
+        if (x.need) { say('upv.still', null, true); return; }
+        S.up.ownerOk = true; msg.className = 'msg'; msg.textContent = ''; runUpload(retryOnly);
+      }, function () { b.disabled = false; say('err.network', null, true); });
+    });
   }
   // 올리기: 파일마다 ① 길이 검사 ② POST /tracks?defer=1 ③ PUT /tracks/{id}/audio?defer=1 → 끝나면 POST /commit 1번
   // retryOnly = true 면 실패한 곡만 다시 (이미 등록된 곡은 음원만 다시 올림)
   function runUpload(retryOnly) {
     var msg = $('up-msg');
+    var rc = $('up-rights');   // (RIGHTS-1) 체크 안 하면 올라가지 않음
+    if (rc && !rc.checked) { msg.className = 'msg err'; msg.textContent = t('rights.need'); rc.focus(); return; }
+    if (rc) { S.up.rights = true; try { localStorage.setItem(RIGHTS_KEY, '1'); } catch (e) { /* 이번만 */ } }
     keepUploadInputs();
     var todo0 = S.up.items.filter(function (x) { return retryOnly ? (x.status === 'fail' && okType(x.file)) : x.status === 'wait'; });
     // 3-24 파일마다 고른 장르·곡 언어·분위기 (꼭 고를 칸이 비면 시작하지 않는다 — 버튼도 막혀 있음)
     todo0.forEach(function (x) { if (!x.id) x.title = upTitle(x); });
     var gap = todo0.filter(function (x) { return !x.id && ufMissing(x).length; });
     if (gap.length) { msg.className = 'msg err'; msg.textContent = t('upf.need_title', { n: gap.length }); ufNeed(); ufGo(S.up.items.indexOf(gap[0]), ufMissing(gap[0])[0]); return; }
-    var artist = S.up.artist || null, aml = S.up.aml, ai = S.up.ai || null;
+    var artist = S.up.artist || null, ai = S.up.ai || null;
+    S.up.albumId = (retryOnly && S.up.albumId) || null;
+    var tgt0 = upTarget(todo0);   // (RSV) 앨범 먼저
+    if (tgt0.err) { msg.className = 'msg err'; msg.textContent = tgt0.err; var ti = $('up-alb-title'); if (ti) ti.focus(); return; }
     if (ai) { try { localStorage.setItem(AI_KEY, ai); } catch (e) { /* 이번만 */ } }   // 3-20 다음 업로드의 처음 값
     var xr = readExt('track', 'up');   // 3-8 추가 정보
     if (xr.err) { msg.className = 'msg err'; msg.textContent = xr.err; return; }
     var ext = setOnly(xr.ext);
     var todo = S.up.items.filter(function (x) { return retryOnly ? (x.status === 'fail' && okType(x.file)) : x.status === 'wait'; });
     if (!todo.length) return;
+    // (UPLOAD-VERIFY, 형 11-26) 처음 곡을 올릴 때 한 번: aimusiclist 계정 이메일 인증을 했는지 (한 번 되면 다시 묻지 않음)
+    if (!S.up.ownerOk) {
+      msg.className = 'msg'; msg.textContent = t('upv.checking');
+      api('POST', '/api/admin/owner-verify', {}).then(function (r) {
+        if (r && r.need) { upVerifyBox(r, retryOnly); return; }
+        S.up.ownerOk = true; msg.textContent = ''; runUpload(retryOnly);
+      }, function () { S.up.ownerOk = true; msg.textContent = ''; runUpload(retryOnly); });   // 확인 못 하면 막지 않는다(서버가 다시 확인)
+      return;
+    }
     if (retryOnly) todo.forEach(function (x) { x.status = 'wait'; x.err = ''; });
     S.up.running = true; renderQueue();
     var total = todo.length, ok = 0, n = 0;
@@ -2044,10 +2773,13 @@
           var v = it.v || { g: [], l: [], m: [] }, g2 = [], x2 = ext, l2 = v.l.length ? v.l.slice() : null;
           v.g.forEach(function (k) { if (k && g2.indexOf(k) < 0) g2.push(k); });
           if (v.m.length && moodField()) { x2 = Object.assign({}, ext); x2.mood = v.m.slice(); }   // 3-24 그 파일의 분위기
-          var created = it.id ? Promise.resolve() : api('POST', '/api/admin/tracks?defer=1', hasExt(x2)
-            ? { title: it.title, artist: artist, genres: g2, duration: c.duration, aml: aml, langs: l2, ai_tool: ai, ext: x2 }
-            : { title: it.title, artist: artist, genres: g2, duration: c.duration, aml: aml, langs: l2, ai_tool: ai })
-            .then(function (res) { it.id = res.track.id; });
+          var body = { title: it.title, artist: artist, genres: g2, duration: c.duration, langs: l2, ai_tool: ai };
+          if (hasExt(x2)) body.ext = x2;
+          if (v.p && v.p.trim()) { body.prompt = v.p; body.prompt_public = v.pp !== false; }   // (PROMPT-1)
+          var tg = S.up.albumId ? { album_id: S.up.albumId } : tgt0;   // 첫 곡이 새 앨범을 만들고, 다음 곡부터 그 앨범에
+          if (tg.album_id) body.album_id = tg.album_id; else body.new_album = tg.new_album;
+          var created = it.id ? Promise.resolve() : api('POST', '/api/admin/tracks?defer=1', body)
+            .then(function (res) { it.id = res.track.id; if (res.album) S.up.albumId = res.album.id; });
           return created
             .then(function () { return putAudio(it.id, c.blob || it.file, c.type, true, function (l) { it.loaded = l; upProg(it); }); })
             .then(function () { it.status = 'done'; it.err = ''; ok++; })
@@ -2065,6 +2797,11 @@
       S.up.running = false; S.up.run = null;
       var failed = S.up.items.filter(function (x) { return x.status === 'fail'; }).length;
       return reload().then(function () {
+        if (!failed) { S.up.album = ''; S.up.albTitle = ''; S.up.albDesc = ''; S.up.albLang = ''; }   // (RSV) 다 올렸으면 다음 업로드는 다시 [새 앨범] (실패가 있으면 [다시 시도]가 같은 앨범으로)
+        var ua = $('up-alb'); if (ua) { ua.innerHTML = upAlbOpts(); ua.value = S.up.album || ''; upAlbRedraw(); }
+        var ut = $('up-alb-title'); if (ut) ut.value = S.up.albTitle || '';
+        var ul = $('up-alb-lang'); if (ul) ul.value = S.up.albLang || '';
+        var ud = $('up-alb-desc'); if (ud) { ud.value = S.up.albDesc || ''; var un = $('up-alb-desc-n'); if (un) un.textContent = t('album.desc.left', { n: ALB_DESC - cpLen(ud.value) }); }
         var m = $('up-msg'); if (!m) return;
         m.className = failed ? 'msg err' : 'msg ok';
         m.textContent = t('upload.done', { ok: ok, n: total }) + (failed ? ' ' + t('upload.failed_some', { n: failed }) : '');
@@ -2077,6 +2814,11 @@
   function upAfter(todo) {
     var box = $('up-after'); if (!box) return;
     var a = S.state.aml || {};
+    var al = S.up.albumId ? albumById(S.up.albumId) : null;
+    if (al && albPending(al)) {   // (RSV) 예약: 앨범과 곡이 그 시각에 함께
+      box.innerHTML = '<p>' + esc(t('upalb.done_sched', { album: al.title, when: fmtWhen(al.pub_at) })) + '</p>';
+      box.hidden = false; return;
+    }
     var pub = (todo || []).some(function (it) { var x = it.status === 'done' && it.id && trackById(it.id); return x && (x.aml || inLiveAlbum(x.id)); });
     if (a.state !== 'ok' || !pub) { box.hidden = true; box.innerHTML = ''; return; }
     var s = S.state.site || {}, name = s.artist_name || s.name || '';
@@ -2141,6 +2883,7 @@
     var genres = readGenres('g');
     if (!genres) { msg.className = 'msg err'; msg.textContent = t('err.track.genre_invalid'); return; }
     var body = { title: val('t-title'), artist: val('t-artist') || null, genres: genres, langs: readLangs('tl') };   // 3-7: langs null = 지정 안 함
+    var old = S.state.tracks.filter(function (x) { return x.id === id; })[0], renamed = !!(old && old.title !== body.title.trim());
     if ($('t-ai')) body.ai_tool = val('t-ai') || null;   // 3-20 '' = 선택 안 함
     var xr = readExt('track', 'te');   // 3-8: 그린 칸만 보낸다(빈 칸 = 지우기). 숨긴 deprecated·모르는 key는 서버가 그대로 보관
     if (xr.err) { msg.className = 'msg err'; msg.textContent = xr.err; return; }
@@ -2159,7 +2902,8 @@
           var f = c.blob || file, m = $('t-msg');
           return putAudio(id, f, c.type, false, function (l) { var p = Math.min(100, Math.floor(l / f.size * 100)); if (m) m.textContent = t('upload.bytes', { done: fmtBytes(l), total: fmtBytes(f.size), pct: p }); });
         })
-        .then(function () { S.editTrack = null; toast(t('admin.saved')); return reload(); });
+        .then(function () { return promptSaveWith(id); })   // (PROMPT-2) 프롬프트도 곡 저장과 함께
+        .then(function () { S.editTrack = null; if (renamed) renameNote(); else toast(t('admin.saved')); return reload(); });
     }).catch(function (e) { if ($('t-msg')) { $('t-msg').className = 'msg err'; $('t-msg').textContent = e.text || AML.errText(e); } })
       .then(function () { if ($('t-submit')) $('t-submit').disabled = false; });
   }
@@ -2167,6 +2911,38 @@
   // 3-11 공개 스위치. 저장 동작은 그대로
   // 3-23: 줄마다 붙던 "aimusiclist 공개 중/비공개" 글자는 뺐다(열 제목이 있으므로). 화면 읽기 프로그램은 aria-label(곡 제목 + 상태)로 안다.
   //       lock = 흐린 스위치를 눌렀을 때 띄울 안내 키(휴대폰은 마우스 올림 title 이 안 보이므로)
+  // ── VIS3: 3단계 공개 (비공개 / 내 사이트만 / 내 사이트 + aimusiclist) — 곡·앨범 모두. 앨범 단계 = 그 앨범의 곡 단계 ──
+  // (VIS-2, 형 11-27) 두 단계: 비공개 / 공개(내 사이트 + aimusiclist.com + Player). 예전 「내 사이트만」은 없앰(서버가 비공개로 옮김)
+  var VIS = ['private', 'all'];
+  function visOf(x) { return x && x.aml && !x.hide ? 'all' : 'private'; }
+  function visDescHtml() {   // 두 단계 뜻 한 줄씩
+    return '<p class="muted vis-desc" style="margin:6px 0 0">' + esc(t('vis.desc.all')) + '<br>' + esc(t('vis.desc.private')) + '</p>';
+  }
+  // 곡은 그 곡이 든 앨범보다 낮게 못 내림 → 고를 수 있는 가장 낮은 단계
+  function albumVisMin(id) {
+    var m = 0;
+    S.state.albums.forEach(function (a) { if (a.track_ids.indexOf(id) >= 0) m = Math.max(m, VIS.indexOf(visOf(a))); });
+    return m;
+  }
+  function visSel(kind, id, v, min, name, noAll) {
+    return '<select class="vis-sel vis-' + v + '" data-vis="' + kind + '" data-id="' + esc(id) + '" aria-label="' + esc((name ? name + ' — ' : '') + t('vis.label')) + '"' +
+      (min ? ' title="' + esc(t('vis.locked_album')) + '"' : '') + '>' +
+      VIS.map(function (o, i) { return '<option value="' + o + '"' + (o === v ? ' selected' : '') + (i < min || (noAll && o === 'all') ? ' disabled' : '') + '>' + esc(t('vis.' + o)) + '</option>'; }).join('') + '</select>';
+  }
+  function setVis(el) {
+    var kind = el.getAttribute('data-vis'), id = el.getAttribute('data-id'), v = el.value;
+    el.disabled = true;
+    api('PATCH', '/api/admin/' + (kind === 'album' ? 'albums/' : 'tracks/') + encodeURIComponent(id), { vis: v })
+      .then(function (r) {
+        toast(t('vis.saved.' + v));
+        if (kind === 'album') return reload();
+        var tr = trackById(id); if (tr) { tr.aml = r.track.aml; tr.hide = r.track.hide; }
+        el.className = 'vis-sel vis-' + v; el.disabled = false;
+      })
+      .catch(function (e) { var x = kind === 'album' ? S.state.albums.filter(function (a) { return a.id === id; })[0] : trackById(id); el.value = visOf(x); el.disabled = false; fail(e); });
+  }
+  document.addEventListener('change', function (e) { if (e.target.classList && e.target.classList.contains('vis-sel')) setVis(e.target); });
+
   function pubSw(act, id, on, dis, why, name, lock) {
     return '<label class="sw"' + (why ? ' title="' + esc(why) + '"' : '') + (lock ? ' data-lock="' + esc(lock) + '"' : '') + '><input type="checkbox" role="switch" data-act="' + act + '" data-id="' + esc(id) + '"' +
       ' data-name="' + esc(name || '') + '" aria-label="' + esc(pubLabel(name, on)) + '"' +
@@ -2174,10 +2950,10 @@
   }
   function pubLabel(name, on) { return (name ? name + ' — ' : '') + t(on ? 'pub.on' : 'pub.off'); }
   // 곡 목록 열 제목 아래 한 줄: 음원 있는 곡 10곡 이상 = "최소 10곡은 꼭 공개", 그보다 적으면 "모든 곡 공개" (셈은 pubState 와 같음)
-  function pubColRule() { var c = pubState(); return c.total ? t(c.total >= MIN_PUBLIC ? 'pub.col.min' : 'pub.col.all') : ''; }
+  function pubColRule() { return ''; }   // VIS3
   // ── 3-21 "10곡은 꼭 공개": 공개 곡 수 ≥ min(10, 전체 곡 수). 서버(src/db.js pubCount)와 같은 셈 ──
   // 공개 = 음원 있음 + (곡 공개 켜짐 또는 공개 앨범에 들어 있음) / 전체 = 음원이 있는 곡
-  var MIN_PUBLIC = 10;
+  var MIN_PUBLIC = 0;   // VIS3: "10곡은 꼭 공개" 없앰
   function pubState() {
     var pub = 0, total = 0;
     S.state.tracks.forEach(function (x) { if (!x.has_audio) return; total++; if (x.aml || inLiveAlbum(x.id)) pub++; });
@@ -2188,7 +2964,7 @@
   }
   function pubMinHtml() {
     var c = pubState();
-    if (!c.total) return '';
+    if (!c.total || !c.need) return S.pubMinErr ? '<div class="notice" role="alert" style="margin:0 0 10px"><b>' + esc(S.pubMinErr) + '</b></div>' : '';   // PS-1: 최소 곡 수 규칙 없음 → 숫자 줄 안 보임
     var html = '<p class="muted" style="margin:0 0 8px" data-help="help.tracks.pubmin">' + esc(t('pubmin.count', { n: c.pub, need: c.need })) + '</p>';
     if (S.pubMinErr) html += '<div class="notice" role="alert" style="margin:0 0 10px"><b>' + esc(S.pubMinErr) + '</b>' + pubMinHints() + '</div>';
     else if (c.pub < c.need) html += '<div class="notice" style="margin:0 0 10px"><b>' + esc(t('pubmin.fix', { need: c.need })) + '</b>' + pubMinHints() + '</div>';
@@ -2196,6 +2972,29 @@
   }
   function renderPubMin() { var el = $('pub-min'); if (el) el.innerHTML = pubMinHtml(); var r = $('pub-rule'); if (r) r.textContent = pubColRule(); renderPubNote(); }
   // 관리 화면 맨 위: 공개 곡이 모자란 사이트(3-21 이전에 비공개로 둔 곳·곡을 지운 곳) 안내 한 줄. 강제로 바꾸지 않는다.
+  // (VIS-2) 맨 위 한 번: 「내 사이트만」 곡·앨범이 비공개로 바뀜 · 약관 바뀜 (닫으면 서버에 적어 다시 안 나옴)
+  var TERMS_V = '2026-11-27';
+  function renderVis2Note() {
+    var s = S.state && S.state.site, el = $('vis2-note'), tn = $('terms-note');
+    if (el && s) {
+      var m = s.vis2_moved, n = m ? (m.tracks || 0) : 0, na = m ? (m.albums || 0) : 0;
+      el.hidden = !m || !(n || na);
+      el.innerHTML = el.hidden ? '' : '<span class="grow">' + esc(t('vis2.moved', { n: n, a: na })) + '</span>' +
+        '<button type="button" class="small" data-act="vis2-close">' + esc(t('gal.close')) + '</button>';
+    }
+    if (tn && s) {
+      tn.hidden = s.terms_ack === TERMS_V;
+      tn.innerHTML = tn.hidden ? '' : '<span class="grow"><b>' + esc(t('terms2.title')) + '</b> ' + esc(t('terms2.body')) +
+        ' <a href="https://aimusiclist.com/legal/terms' + (AML.lang && AML.lang !== 'en' ? '.' + AML.lang : '') + '.html#vis2" target="_blank" rel="noopener">' + esc(t('terms2.read')) + ' ↗</a></span>' +
+        '<button type="button" class="small" data-act="terms-close">' + esc(t('gal.close')) + '</button>';
+    }
+  }
+  function vis2Close(which) {
+    var body = which === 'terms' ? { terms_ack: TERMS_V } : { vis2_ack: true };
+    if (which === 'terms') S.state.site.terms_ack = TERMS_V; else delete S.state.site.vis2_moved;
+    renderVis2Note();
+    api('PUT', '/api/admin/site', body).catch(function () { /* 다음에 다시 보임 */ });
+  }
   function renderPubNote() {
     var el = $('pubmin-note'); if (!el || !S.state) return;
     var c = pubState();
@@ -2233,13 +3032,25 @@
   }
 
   // 미리듣기 (같은 사이트 /a/{id} — 내 사이트 곡은 모두 재생 가능)
-  var pv = { audio: null, id: null };
+  // (PLAY-BTN, 형 11-26) 곡 그림 위 둥근 ▶ 단추(재생 중 ⏸). 화면 읽기 이름은 「{곡} 미리듣기」/「멈춤」
+  var PLAY_SVG = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+  function playBtn(x) {
+    var nm = t('track.preview') + ': ' + x.title;
+    return '<button type="button" class="tplay" data-act="preview" data-id="' + esc(x.id) + '" data-name="' + esc(nm) + '" aria-label="' + esc(nm) + '" title="' + esc(t('track.preview')) + '">' + PLAY_SVG + '</button>';
+  }
+  function playState(b, on) {
+    if (!b) return;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? t('track.stop') : (b.getAttribute('data-name') || t('track.preview')));
+    b.title = on ? t('track.stop') : t('track.preview');
+  }
   function stopPreview() {
     if (pv.audio) pv.audio.pause();
-    var b = pv.id && document.querySelector('[data-act="preview"][data-id="' + pv.id + '"]');
-    if (b) b.textContent = t('track.preview');
+    playState(pv.id && document.querySelector('[data-act="preview"][data-id="' + pv.id + '"]'), false);
     pv = { audio: null, id: null };
   }
+  var pv = { audio: null, id: null };
   function preview(id, btn) {
     if (pv.id === id) { stopPreview(); return; }
     stopPreview();
@@ -2247,14 +3058,15 @@
     pv.audio.onended = stopPreview;
     pv.audio.onerror = function () { fail({ code: 'err.track.no_audio' }); stopPreview(); };
     pv.audio.play().catch(function () {});
-    btn.textContent = t('track.stop');
+    playState(btn, true);
   }
 
   // ── B-2. 앨범 ───────────────────────────────────────────────────────────────
   // 3-24: 6~35곡 · 만들면 바로 공개(조건을 채우면) · 예약 공개 · 소개글 200자 · 곡이 수백 개여도 쉬운 곡 고르기
   //   왼쪽(휴대폰은 위) = 내 곡 찾기·거르기·체크 → [고른 곡 담기], 오른쪽(휴대폰은 아래) = 담은 곡(끌기·▲▼·빼기)
   //   이 앨범에 담은 곡은 왼쪽 목록에서 숨긴다. 목록은 60곡씩 이어 보기(곡 1,000개도 화면 전체를 다시 그리지 않음)
-  var ALB_MIN = 6, ALB_MAX = 35, ALB_DESC = 200, AP_STEP = 60;
+  var T_PAGE = 30;   // PS-1 곡 목록 한 페이지
+  var ALB_MIN = 1, ALB_MAX = 1000, ALB_DESC = 200, AP_STEP = 60;   // VIS3: 앨범 곡 수 제한 없음
   function cpLen(s) { return Array.from(String(s || '')).length; }
   function albPending(a) { return !!(a && a.pub_at && a.pub_at > new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')); }
   function albLive(a) { return !!(a && a.aml) && !albPending(a); }
@@ -2274,7 +3086,8 @@
   }
   function albDraftOf(a) {
     return { id: a ? a.id : null, title: a ? a.title : '', artist: a ? a.artist || '' : '', desc: a ? a.desc || '' : '',
-      track_ids: a ? a.track_ids.slice() : [], pubMode: a && albPending(a) ? 'at' : 'now', pubLocal: localInput(a && albPending(a) ? a.pub_at : null),
+      lang: a && a.lang ? a.lang : '', langSet: !!(a && a.lang),   // (ALBUM-LANG) 정한 앨범 언어가 없으면 곡 언어로 처음 값을 채움
+      track_ids: a ? a.track_ids.slice() : [], vis: a ? visOf(a) : 'all', pubMode: a && albPending(a) ? 'at' : 'now', pubLocal: localInput(a && albPending(a) ? a.pub_at : null),
       q: '', g: '', sort: 'new', lim: AP_STEP, sel: {}, last: -1, rn: 10 };
   }
   function renderAlbums() {
@@ -2282,14 +3095,22 @@
     var form;
     if (d) {
       var dl = ALB_DESC - cpLen(d.desc);
+      if (!d.langSet) d.lang = albLangOfTracks(d.track_ids);
       form = '<section class="card"><h2 data-help="help.albums.form">' + esc(t(d.id ? 'album.form.edit' : 'album.form.new')) + '</h2><form id="album-form">' +
         '<div class="grid3"><div><label for="a-title" data-help="help.albums.title">' + esc(t('album.field.title')) + '</label><input id="a-title" type="text" maxlength="100" required value="' + esc(d.title) + '"></div>' +
-        '<div><label for="a-artist" data-help="help.albums.artist">' + esc(t('track.field.artist')) + '</label>' + artistSelect('a-artist', d.artist || '') + '</div><div></div></div>' +
+        '<div><label for="a-artist" data-help="help.albums.artist">' + esc(t('track.field.artist')) + '</label>' + artistSelect('a-artist', d.artist || '') + '</div>' +
+          // (ALBUM-LANG) 앨범 언어 — 비면 칸 아래 안내 한 줄
+          '<div><label for="a-lang">' + esc(t('album.lang.label')) + '</label>' + albLangSelect('a-lang', d.lang, t('album.lang.unset')) +
+          '<p class="muted" id="a-lang-empty" style="margin:4px 0 0"' + (d.lang ? ' hidden' : '') + '>' + esc(t('album.lang.empty')) + '</p></div></div>' +
         // 소개글 200자 (더 써지지 않음 + 남은 글자 수)
         '<label for="a-desc" data-help="help.albums.desc">' + esc(t('album.desc.label')) + '</label><textarea id="a-desc" rows="3" placeholder="' + esc(t('album.desc.ph')) + '">' + esc(d.desc) + '</textarea>' +
         '<p class="muted alb-desc-n" id="a-desc-n" aria-live="polite">' + esc(t('album.desc.left', { n: dl })) + '</p>' +
+        // PS-1 공개 단계 (비공개 / 내 사이트만 / 둘 다) — 곡도 같은 단계
+        '<fieldset class="alb-pub"><legend>' + esc(t('album.vis.label')) + '</legend>' +
+          VIS.map(function (o) { return '<label class="check"><input type="radio" name="a-vis" value="' + o + '"' + (d.vis === o ? ' checked' : '') + '> ' + esc(t('vis.' + o)) + '</label>'; }).join('') + visDescHtml() +
+          '<p class="muted" style="margin:6px 0 0">' + esc(t('album.vis.help')) + '</p></fieldset>' +
         // 공개 시각: 지금 | 날짜·시각 정해서
-        '<fieldset class="alb-pub"><legend data-help="help.albums.pub">' + esc(t('album.pub.label')) + '</legend>' +
+        '<fieldset class="alb-pub" id="a-pub-fs"' + (d.vis === 'all' ? '' : ' hidden') + '><legend data-help="help.albums.pub">' + esc(t('album.pub.label')) + '</legend>' +
           '<label class="check" data-help="help.albums.pub_now"><input type="radio" name="a-pub" value="now"' + (d.pubMode === 'now' ? ' checked' : '') + '> ' + esc(t('album.pub.now')) + '</label>' +
           '<label class="check" data-help="help.albums.pub_at"><input type="radio" name="a-pub" value="at"' + (d.pubMode === 'at' ? ' checked' : '') + '> ' + esc(t('album.pub.at')) + '</label>' +
           '<div class="alb-pub-at"' + (d.pubMode === 'at' ? '' : ' hidden') + ' id="a-pub-box"><input id="a-pub-at" type="datetime-local" value="' + esc(d.pubLocal) + '" aria-label="' + esc(t('album.pub.at')) + '">' +
@@ -2304,18 +3125,19 @@
     }
     var rows = S.state.albums.map(function (a) {
       var ok = albumOk(a), wait = albPending(a);
-      return '<tr><td>' + pubSw('aml-album', a.id, a.aml, !(ok || a.aml), ok ? '' : t('album.public_rule'), a.title) + '</td>' +
-        '<td><b>' + esc(a.title) + '</b><br><span class="muted">' + esc(artistName(a)) + '</span>' +
+      return '<tr><td>' + visSel('album', a.id, visOf(a), 0, a.title, !(ok || a.aml)) + '</td>' +
+        '<td><span class="trow">' + (a.has_cover ? '<img class="tthumb" src="/c/' + encodeURIComponent(a.id) + (a.cover_v ? '?v=' + esc(a.cover_v) : '') + '" alt="" loading="lazy" width="40" height="40">' : '<span class="tthumb"></span>') +
+          '<span><b>' + esc(a.title) + '</b><br><span class="muted">' + esc(artistName(a)) + '</span>' +
           (wait ? ' <span class="tag sched">' + esc(t('album.pub.sched', { when: fmtWhen(a.pub_at) })) + '</span>' : '') +
-          (ok ? '' : ' <span class="tag warn">' + esc(t('album.public_rule')) + '</span>') + '</td>' +
-        '<td class="num">' + esc(AML.tn('album.track_count', a.track_ids.length)) + '</td>' +
+          (ok ? '' : ' <span class="tag warn">' + esc(t('album.public_rule')) + '</span>') + '</span></span></td>' +
+        '<td class="num">' + albLangChip(a) + esc(AML.tn('album.track_count', a.track_ids.length)) + '</td>' +
         '<td><span class="row"><button type="button" class="small" data-act="alb-edit" data-id="' + esc(a.id) + '">' + esc(t('track.edit')) + '</button>' +
         '<button type="button" class="small danger" data-act="alb-del" data-id="' + esc(a.id) + '">' + esc(t('track.delete')) + '</button></span></td></tr>';
     }).join('');
     return form + '<section class="card"><h2 data-help="help.albums.list">' + esc(t('album.list.title')) + '</h2>' +
-      '<p class="muted" style="margin:0 0 6px">' + esc(t('pub.album_help')) + '</p>' + (rows ? pubTipHtml() : '') +
+      '<p class="muted" style="margin:0 0 6px">' + esc(t('pub.album_help')) + '</p>' + rightsLine() + (rows ? pubTipHtml() : '') +   // (RIGHTS-1)
       (rows ? '<div id="pub-min">' + pubMinHtml() + '</div>' : '') +   // 3-21 앨범을 비공개로 할 때도 같은 규칙
-      (rows ? '<table><thead><tr><th data-help="help.albums.pub_switch">' + esc(t('pub.col')) + '</th><th data-help="help.albums.col_title" data-help-name="' + esc(t('album.field.title')) + '"></th><th data-help="help.albums.col_count" data-help-name="' + esc(AML.tn('album.track_count', 6)) + '"></th><th data-help="help.albums.row_buttons" data-help-name="' + esc(t('track.edit')) + '"></th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p class="muted">' + esc(t('album.list.empty')) + '</p>') + '</section>';
+      (rows ? '<table><thead><tr><th data-help="help.albums.pub_switch">' + esc(t('vis.label')) + '</th><th data-help="help.albums.col_title" data-help-name="' + esc(t('album.field.title')) + '"></th><th data-help="help.albums.col_count" data-help-name="' + esc(AML.tn('album.track_count', 6)) + '"></th><th data-help="help.albums.row_buttons" data-help-name="' + esc(t('track.edit')) + '"></th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p class="muted">' + esc(t('album.list.empty')) + '</p>') + '</section>';
   }
 
   // ── 3-24 곡 고르기 ──
@@ -2361,6 +3183,11 @@
     var d = S.albumDraft; if (!d || !$('ap')) return;
     if (only !== 'right') apDrawLeft(d);
     if (only !== 'left') apDrawRight(d);
+    albLangSync(d);
+  }
+  function albLangSync(d) {   // (ALBUM-LANG) 아직 고르지 않았으면 곡을 넣고 뺄 때 처음 값도 따라감
+    if (!d.langSet) { d.lang = albLangOfTracks(d.track_ids); var sl = $('a-lang'); if (sl) sl.value = d.lang; }
+    var h = $('a-lang-empty'); if (h) h.hidden = !!d.lang;
   }
   function apDrawLeft(d) {
     var rows = apRows(d), other = apInOther(d), nSel = 0, room = ALB_MAX - d.track_ids.length;
@@ -2400,7 +3227,7 @@
     $('ap-picked').innerHTML = n ? d.track_ids.map(function (id, i) {
       var tr = trackById(id);
       return '<li class="ap-p" data-i="' + i + '"><button type="button" class="ap-drag" data-drag="' + i + '" aria-label="' + esc(t('album.pick.drag_one')) + '" title="' + esc(t('album.pick.drag_one')) + '">⠿</button>' +
-        '<span class="ap-no">' + (i + 1) + '</span><span class="ap-pt">' + esc(tr ? tr.title : id) + (tr && !tr.has_audio ? ' <span class="tag warn">' + esc(t('track.no_audio')) + '</span>' : '') + '</span>' +
+        '<span class="ap-pt">' + esc(tr ? tr.title : id) + (tr && !tr.has_audio ? ' <span class="tag warn">' + esc(t('track.no_audio')) + '</span>' : '') + '</span>' +
         '<button type="button" class="small" data-act="alb-up" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="' + esc(t('album.up')) + '" title="' + esc(t('album.up')) + '">▲</button>' +
         '<button type="button" class="small" data-act="alb-down" data-i="' + i + '"' + (i === n - 1 ? ' disabled' : '') + ' aria-label="' + esc(t('album.down')) + '" title="' + esc(t('album.down')) + '">▼</button>' +
         '<button type="button" class="small" data-act="alb-rm" data-i="' + i + '" aria-label="' + esc(t('album.remove')) + '" title="' + esc(t('album.remove')) + '">✕</button></li>';
@@ -2443,7 +3270,9 @@
   // 담은 곡 끌어서 순서 바꾸기 (마우스·손가락 모두 — 손잡이 ⠿ 를 누른 채 위아래로)
   var apDrag = null;
   document.addEventListener('pointerdown', function (e) {
-    var h = e.target.closest && e.target.closest('.ap-drag'); if (!h || !S.albumDraft) return;
+    var h = e.target.closest && e.target.closest('.ap-drag');
+    if (!h && e.pointerType === 'mouse' && e.button === 0 && e.target.closest && !e.target.closest('button,input,a')) { var row = e.target.closest('#ap-picked .ap-p'); h = row && row.querySelector('.ap-drag'); }   // (PC-10) 마우스는 줄 어디를 잡아도
+    if (!h || !S.albumDraft) return;
     e.preventDefault();
     apDrag = { from: +h.getAttribute('data-drag'), to: +h.getAttribute('data-drag'), id: e.pointerId };
     var li = h.closest('.ap-p'); if (li) li.classList.add('dragging');
@@ -2470,6 +3299,13 @@
   }
   document.addEventListener('pointerup', apDrop);
   document.addEventListener('pointercancel', apDrop);
+  document.addEventListener('input', function (e) {   // (RSV-2) 곡 올리기 새 앨범 소개글: 200자에서 더 안 써짐
+    if (e.target.id !== 'up-alb-desc') return;
+    var a = Array.from(e.target.value);
+    if (a.length > ALB_DESC) e.target.value = a.slice(0, ALB_DESC).join('');
+    S.up.albDesc = e.target.value;
+    var n = $('up-alb-desc-n'); if (n) { var left = ALB_DESC - cpLen(S.up.albDesc); n.textContent = t('album.desc.left', { n: left }); n.classList.toggle('low', left <= 20); }
+  });
   document.addEventListener('input', function (e) {
     var d = S.albumDraft; if (!d) return;
     var id = e.target.id;
@@ -2488,7 +3324,9 @@
     var tg = e.target;
     if (tg.id === 'ap-g') { d.g = tg.value; d.lim = AP_STEP; d.last = -1; apDrawLeft(d); }
     else if (tg.id === 'a-artist') d.artist = tg.value;
+    else if (tg.id === 'a-lang') { d.lang = tg.value; d.langSet = true; albLangSync(d); }
     else if (tg.id === 'ap-sort') { d.sort = tg.value; d.lim = AP_STEP; d.last = -1; apDrawLeft(d); }
+    else if (tg.name === 'a-vis') { d.vis = tg.value; var fs = $('a-pub-fs'); if (fs) fs.hidden = d.vis !== 'all'; }
     else if (tg.name === 'a-pub') { d.pubMode = tg.value; var b = $('a-pub-box'); if (b) b.hidden = d.pubMode !== 'at'; if (d.pubMode === 'at' && $('a-pub-at')) $('a-pub-at').focus(); }
   });
   // 3-6 앨범 커버: 200×200 (자르기 또는 전체 줄이기). 고른 이미지는 "앨범 저장" 때 함께 올라간다.
@@ -2501,10 +3339,10 @@
       (!d.coverBlob && a && a.has_cover ? '<button type="button" class="small danger" data-act="cover-del" data-help="help.albums.cover_delete">' + esc(t('album.cover.delete')) + '</button>' : '') +
       '</div><p class="muted" style="margin:4px 0 0">' + esc(t('album.cover.help')) + '</p>';
   }
-  function setCoverDraft(blob) {
+  function setCoverDraft(blob, big) {
     var d = S.albumDraft; if (!d) return;
     if (d.coverUrl) URL.revokeObjectURL(d.coverUrl);
-    d.coverBlob = blob || null; d.coverUrl = blob ? URL.createObjectURL(blob) : '';
+    d.coverBlob = blob || null; d.coverBig = (blob && big) || null; d.coverUrl = blob ? URL.createObjectURL(blob) : '';   // IMG-800 큰 표지(있으면)
     if ($('a-cover-box')) $('a-cover-box').innerHTML = albumCoverBox(d);
   }
   function keepAlbumInputs() {
@@ -2516,20 +3354,26 @@
   function submitAlbum() {
     var d = S.albumDraft, msg = $('a-msg'), btn = $('a-submit');
     keepAlbumInputs();
-    var cover = d.coverBlob;
+    var cover = d.coverBlob, coverBig = d.coverBig;
     // 3-24 예약: 이 기기의 시간대로 고른 시각 → UTC. 지금보다 앞이어야 한다
     var pubAt = null;
-    if (d.pubMode === 'at') {
+    if (d.pubMode === 'at' && d.vis === 'all') {
       var w = d.pubLocal ? new Date(d.pubLocal) : null;
       if (!w || isNaN(w) || w.getTime() <= Date.now() + 30e3) { msg.className = 'msg err'; msg.textContent = t('album.pub.bad'); if ($('a-pub-at')) $('a-pub-at').focus(); return; }
       pubAt = w.toISOString().replace(/\.\d{3}Z$/, 'Z');
     }
     btn.disabled = true;
-    var body = { title: d.title.trim(), artist: d.artist || null, track_ids: d.track_ids.slice(0, 35), desc: Array.from(d.desc || '').slice(0, 200).join(''), pub_at: pubAt };
+    var body = { title: d.title.trim(), artist: d.artist || null, track_ids: d.track_ids.slice(0, ALB_MAX), desc: Array.from(d.desc || '').slice(0, 200).join(''), pub_at: pubAt, vis: d.vis || 'all', lang: d.lang || null };
     var made = null;
     var save = d.id ? api('PATCH', '/api/admin/albums/' + encodeURIComponent(d.id), body).then(function (r) { made = r.album; return d.id; })
                     : api('POST', '/api/admin/albums', body).then(function (r) { made = r.album; return r.album.id; });   // 3-24 aml 을 보내지 않으면 조건을 채웠을 때 바로 공개
-    save.then(function (id) { d.id = id; if (cover) return api('PUT', '/api/admin/albums/' + encodeURIComponent(id) + '/cover', cover, 'image/webp'); })
+    save.then(function (id) {
+      d.id = id; if (!cover) return;
+      // IMG-800: 큰 표지(있으면)를 먼저 올리고 → 작은 표지에 그 표시(X-Aml-Large)를 붙여 한 번에 반영. 큰 표지가 실패해도 작은 표지는 저장된다 (곡 그림 3-16 과 같음)
+      var base = '/api/admin/albums/' + encodeURIComponent(id) + '/cover';
+      var first = coverBig ? api('PUT', base + '?s=l', coverBig, 'image/webp').then(function (r) { return (r.large && r.large.v) || ''; }, function () { return ''; }) : Promise.resolve('');
+      return first.then(function (v) { return api('PUT', base, cover, { type: 'image/webp', headers: { 'X-Aml-Large': v } }); });
+    })
       .then(function () {
         setCoverDraft(null); S.albumDraft = null;
         toast(!made ? t('admin.saved') : made.pub_at ? t('album.saved_sched', { when: fmtWhen(made.pub_at) }) : made.aml ? t('album.saved_pub') : t('album.saved_priv', { min: ALB_MIN, max: ALB_MAX }));
@@ -2548,6 +3392,37 @@
   // ── B-3. 스킨 ───────────────────────────────────────────────────────────────
   // 3-10: [설치된 스킨 | 둘러보기]. 둘러보기 목록(meshmelo skins/index.json)은 이 브라우저가 직접 읽는다(Worker 요청 0, 10분 캐시).
   //       미리보기·설치만 서버(POST /api/admin/skins/preview·install)가 받아서 검사한다. 받은 글자는 모두 esc().
+  // VIZ-PICK: style IDs and palette come from /api/admin/ui, not a client colour list.
+  var vizSaving = false;
+  var VIZ_ICONS = {"auto":"<rect x=\"7\" y=\"6\" width=\"50\" height=\"22\" rx=\"3\" fill=\"none\"/><path d=\"M12 24l8-9 8 6 8-12 8 8 8-5\"/>","wave":"<path d=\"M3 28Q11 28 17 13T32 13T47 10T61 28Z\" fill=\"currentColor\" fill-opacity=\".24\"/><path d=\"M3 28Q11 28 17 13T32 13T47 10T61 28\"/>","ribbon":"<path d=\"M3 19Q15 2 32 18T61 12M3 23Q17 34 32 17T61 21M3 12Q18 28 32 13T61 24\" stroke-width=\"3\" opacity=\".8\"/>","dots":"<path d=\"M7 23h.1M15 17h.1M23 9h.1M31 20h.1M39 13h.1M47 8h.1M55 24h.1\" stroke-width=\"5\" stroke-linecap=\"round\"/>","pulse":"<ellipse cx=\"9\" cy=\"17\" rx=\"8\" ry=\"7\"/><ellipse cx=\"9\" cy=\"17\" rx=\"17\" ry=\"11\"/><ellipse cx=\"9\" cy=\"17\" rx=\"30\" ry=\"15\"/><ellipse cx=\"9\" cy=\"17\" rx=\"49\" ry=\"20\"/>","bars":"<path d=\"M8 28V16M18 28V7M28 28V12M38 28V4M48 28V20M58 28V13\" stroke-width=\"6\" stroke-linecap=\"round\"/>"};
+  function vizPanel(ui) {
+    if (!Array.isArray(ui.viz_styles) || !Array.isArray(ui.viz_palette)) return '';
+    var current = ui.viz || { style: 'auto', color: '' };
+    var disabled = vizSaving ? ' disabled' : '';
+    var styles = ui.viz_styles.filter(function (id) { return Object.prototype.hasOwnProperty.call(VIZ_ICONS, id); }).map(function (id) {
+      var on = current.style === id;
+      return '<button type="button" class="viz-shape'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="viz-style" data-v="'+esc(id)+'"'+disabled+'><svg viewBox="0 0 64 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">'+VIZ_ICONS[id]+'</svg><span>'+esc(t('viz.style.'+id))+'</span></button>';
+    }).join('');
+    var palette = [{id:'auto',hex:''}].concat(ui.viz_palette.filter(function (x) { return x && typeof x.id === 'string' && /^#[0-9a-f]{6}$/.test(x.hex); }));
+    var colors = palette.map(function (x) {
+      var on = current.color === x.hex, label = esc(t('viz.color.'+x.id));
+      return '<button type="button" class="viz-swatch'+(x.hex?'':' auto')+(on?' on':'')+'" aria-pressed="'+on+'" title="'+label+'" aria-label="'+label+'" data-act="viz-color" data-v="'+esc(x.hex)+'"'+(x.hex?' style="--viz-swatch:'+esc(x.hex)+'"':'')+disabled+'>'+(on?'<span aria-hidden="true">✓</span>':'')+'</button>';
+    }).join('');
+    return '<section class="card viz-pick"><h2>'+esc(t('viz.title'))+'</h2><h3>'+esc(t('viz.shape'))+'</h3><div class="viz-shapes" role="group" aria-label="'+esc(t('viz.shape'))+'">'+styles+'</div><h3>'+esc(t('viz.color'))+'</h3><div class="viz-colors" role="group" aria-label="'+esc(t('viz.color'))+'">'+colors+'</div><p class="muted">'+esc(t('viz.color_hint'))+'</p></section>';
+  }
+  function saveViz(kind, value) {
+    if (vizSaving || !S.ui || !S.ui.viz) return;
+    if (kind === 'style' && S.ui.viz_styles.indexOf(value) < 0) return;
+    if (kind === 'color' && value !== '' && !S.ui.viz_palette.some(function (x) { return x.hex === value; })) return;
+    if (S.ui.viz[kind] === value) return;
+    vizSaving = true; render();
+    api('PUT', '/api/admin/viz', function () {
+      var v = S.ui.viz;
+      return { style: kind === 'style' ? value : v.style, color: kind === 'color' ? value : v.color, etag: S.ui.etag };
+    }).then(function (ui) { S.ui = ui; toast(t('viz.saved')); }).catch(fail).then(function () {
+      vizSaving = false; if (S.tab === 'skins') render();
+    });
+  }
   function renderSkins() {
     var ui = S.ui, meta = ui.skins_meta || {};
     var all = ui.builtin_skins.map(function (n) { return { name: n, builtin: true }; })
@@ -2572,8 +3447,8 @@
     var note = n ? '<p class="notice info row">' + esc(AML.tn('gal.upd_note', n)) + '</p>' : '';
     var head = '<section class="card"><div class="skin-head"><h2 data-help="help.skins.title">' + esc(t('admin.tab.skins')) + '</h2>' +
       '<span class="seg" role="tablist" data-help="help.skins.view">' + seg('inst', 'skin.installed') + seg('gal', 'gal.browse') + '</span></div>' + note + prev;
-    if (gal) return head + galHtml() + '</section>';
-    return head + '<div class="skins">' + cards + '</div></section>' +
+    if (gal) return head + galHtml() + '</section>' + vizPanel(ui);
+    return head + '<div class="skins">' + cards + '</div></section>' + vizPanel(ui) +
       '<section class="card"><h2 data-help="help.skins.upload">' + esc(t('skin.upload.title')) + '</h2><p class="muted">' + esc(t('skin.upload.help')) + '</p>' +
       '<form id="skin-form"><div class="grid3"><div><label for="s-name" data-help="help.skins.upload_name">' + esc(t('skin.upload.name')) + '</label>' +
       '<input id="s-name" type="text" required maxlength="32" pattern="[a-z0-9_\\-]{1,32}"></div>' +
@@ -2588,7 +3463,7 @@
 
   // ── 3-10 스킨 둘러보기 ─────────────────────────────────────────────────────
   var G = { items: null, err: false, busy: '', f: 'all', upd: {}, pv: null };
-  var GV = '17';   // (3.31 17 프로필 도움말) (3-27 16) 관리 화면이 따로 부르는 파일(lang-admin·분석·통계·WAV 변환) 주소 뒤 버전. 그 파일들을 고치면 올린다
+  var GV = '45';   // (12-20 45 곡 이름 알림 rename.spread·관리 번역 채움·AIMusicList 표기) (12-17 44 BGM-SEARCH 배경음악 허락·보컬) (12-16 43 사용량 주황 줄·템플릿 일괄 적용 줄) (12-02 42 업로드 전체 진행 막대·삭제 문구) (12-02 41 STUDIO-WEB 스튜디오 탭·분석·통계 지움) (11-26 40 광고 다른 채널에도 복사) (11-21 39 GAME-1 게임 칸) (11-20 38 그림 칸 누르면 파일 창 안 열림) (11-20 37 태그 뒤 글 → 짧은 글) (11-20 36 빠른 광고 만들기) (11-20 35 채널 삭제) (11-20 34 새 사이트 만든 뒤 그 자리에서 목록) (11-20 33 CH-SUB 새 사이트 주소 고르기) (11-20 32 ADS-4 📱 앱 광고 칸) (11-20 31 쿠팡 앱 보내기) (11-20 30 ADS-3 내 홍보·영상·나라) (11-20 29 그림 10MB·800 도움말) (11-19 28 닫힌 사이트) (11-19 27 사이트 지우기 확인 칸) (11-19 26 광고 하위 메뉴 순서) (11-19 25 광고 탭·유해 곡 경고) (11-18 24 그림 6MB 도움말) (11-18 23 그림 4MB 도움말) (MS-1 22 내 사이트들) (PS-2 21 끝없는 막대) (PS-1 20 곡 올리기 탭) (SUB 19 내 주소)   // (11-16 18 곡 보내기) (3.31 17 프로필 도움말) (3-27 16) 관리 화면이 따로 부르는 파일(lang-admin·분석·통계·WAV 변환) 주소 뒤 버전. 그 파일들을 고치면 올린다
   var ID_RE = /^[a-z0-9-]{1,32}$/, VER_RE = /^\d{1,6}(\.\d{1,6}){0,3}$/;
   function cmpVer(a, b) {
     var x = String(a).split('.'), y = String(b).split('.');
@@ -2611,13 +3486,14 @@
     return one('en').then(function () { return AML.lang !== 'en' && AML.LANGS[AML.lang] ? one(AML.lang) : null; })
       .then(function (r) { if (window.AMLHelp && AMLHelp.relabel) AMLHelp.relabel(); return r; });   // 3-26 ? 의 읽는 이름도 이 언어로
   }
-  function galSet(d) {
-    var http = /^https?:\/\//;
+  // (12-14 총괄) 목록의 preview 는 「tidal-atlas/preview.webp」 같은 짧은 주소(PC판처럼 목록 주소 기준으로 붙임) — 예전엔 https 만 받아서 그림이 안 나왔다
+  function galAbs(u, base) { try { var a = new URL(String(u || ''), base || location.href).href; return /^https?:\/\//.test(a) ? a : ''; } catch (e) { return ''; } }
+  function galSet(d, base) {
     G.items = d.skins.filter(function (x) { return x && ID_RE.test(x.id) && VER_RE.test(String(x.version)) && x.id !== 'light' && x.id !== 'dark'; }).map(function (x) {
       return { id: x.id, version: String(x.version), spec: String(x.spec || ''), name: x.name, description: x.description,
         mode: x.mode === 'dark' ? 'dark' : 'light', author: String(x.author || '').slice(0, 40), updated: String(x.updated || ''),
         tags: (Array.isArray(x.tags) ? x.tags : []).filter(function (g) { return /^[a-z0-9-]{1,20}$/.test(g); }).slice(0, 5),
-        preview: http.test(x.preview || '') ? x.preview : '' };
+        preview: x.preview ? galAbs(x.preview, base) : '' };
     }).sort(function (a, b) { return a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0; });   // 최신 순
     G.err = false; galCalc();
   }
@@ -2639,7 +3515,7 @@
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         if (!d || d.schema !== 'skin-index-1' || !Array.isArray(d.skins)) throw 0;
-        galSet(d);
+        galSet(d, url);
       }).catch(function () { G.err = true; G.items = null; });
   }
   function galGone(e) { if (e && e.code === 'err.gallery.not_found') galLoad().then(galRefresh); }
@@ -2741,7 +3617,8 @@
       return '<li class="row"><span class="grow">' + esc(n) + '</span><button type="button" class="small danger" data-act="artist-del" data-i="' + i + '"' + (i === 0 ? ' data-help="help.site.artist_del"' : '') + '>' + esc(t('track.delete')) + '</button></li>';
     }).join('');
     var max = S.state.config.max_artists || 20;
-    return '<section class="card"><h2 data-help="help.site.info">' + esc(t('admin.tab.site')) + '</h2><form id="site-form">' +
+    return siteImagesCard() +   // (11-18 형) 배너·프로필 그림을 맨 위에
+      '<section class="card"><h2 data-help="help.site.info">' + esc(t('admin.tab.site')) + '</h2><form id="site-form">' +
       '<div class="grid3"><div><label for="si-name" data-help="help.site.name">' + esc(t('site.field.name')) + '</label><input id="si-name" type="text" maxlength="40" required value="' + esc(s.name || '') + '"></div>' +
       '<div><label for="si-artist" data-help="help.site.artist">' + esc(t('site.field.artist')) + '</label><input id="si-artist" type="text" maxlength="40" required value="' + esc(s.artist_name || '') + '"></div>' +
       '<div><label for="si-lang" data-help="help.site.lang">' + esc(t('site.field.lang')) + '</label><select id="si-lang">' + langs.map(function (l) {
@@ -2758,8 +3635,10 @@
       '<section class="card" id="plays-card">' + playsCardInner() + '</section>' +   // 3-14 재생 횟수
       '<section class="card" id="likes-card">' + likesCardInner() + '</section>' +   // 3-18 좋아요 버튼
       '<section class="card" id="add-card">' + addCardInner() + '</section>' +   // 3-25 + aimusiclist 담기 버튼
+      '<section class="card" id="games-card">' + gamesCardInner() + '</section>' +   // (GAME-1) 🎮 게임 보이기
+      '<section class="card" id="bgm-card">' + bgmCardInner() + '</section>' +   // (BGM-SEARCH 3.78.0) 영상 배경음악 사용 허락
       '<section class="card" id="seo-card">' + seoCardInner() + '</section>' +   // 3-27 검색에 보이기 · Google Search Console
-      siteImagesCard() + adsCard() +
+      '<section class="card"><p class="muted" style="margin:0">' + esc(t('ads2.moved')) + ' <a href="#ads">' + esc(t('admin.tab.ads')) + ' →</a></p></section>' +   // (ADS-2) 애드센스는 [광고] 탭으로
       '<section class="card" id="fields-card">' + fieldsCard() + '</section>' +   // 3-8 [Update fields]
 
       '<section class="card"><h2 data-help="help.site.artists">' + esc(t('artist.title')) + ' (' + s.artists.length + '/' + max + ')</h2><p class="muted">' + esc(t('artist.help', { name: s.name || '' })) + '</p>' +
@@ -2845,7 +3724,7 @@
       '<p class="muted">' + esc(t('mm.export_note')) + '</p>' +
       '<details class="guide"><summary data-help="help.site.mm_delete">' + esc(t('mm.delete')) + '</summary><p>' + esc(t('mm.delete_help', { name: m.name || '' })) + '</p>' +
       '<form id="mm-delete-form" novalidate><label for="mm-del-name" data-help="help.site.mm_delete_name">' + esc(t('mm.delete_name', { name: m.name || '' })) + '</label>' +
-      '<input id="mm-del-name" type="text" autocomplete="off" spellcheck="false" maxlength="40">' +
+      '<input id="mm-del-name" type="text" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="' + esc(m.name || '') + '">' +   // (11-19) 크롬이 아래 비밀번호 칸 때문에 이 칸을 아이디로 보고 이메일을 채우던 문제 → 저장된 아이디를 넣지 않는 칸으로
       '<label for="mm-del-pw">' + esc(t('account.current_password')) + '</label><input id="mm-del-pw" type="password" autocomplete="current-password" maxlength="200">' +
       '<p class="row"><button class="danger" data-help="help.site.mm_delete_btn">' + esc(t('mm.delete_button')) + '</button><span id="mm-del-msg" class="msg"></span></p></form></details></section>';
   }
@@ -2887,7 +3766,7 @@
   // 3-6 구글 애드센스: 코드 붙여넣기 없이 ID만. 광고 코드·ads.txt 는 사이트가 만든다. 관리 화면에는 광고가 나오지 않는다.
   function adsCard() {
     var a = S.state.site.ads || {}, dm = S.state.domain || {};
-    var base = (dm.origin || location.origin);
+    var base = String(dm.public || dm.origin || location.origin).replace(/\/+$/, '');   // (11-18) ads.txt 도 방문자 주소({아이디}.aimusiclist.com·내 도메인)로
     return '<section class="card"><h2 data-help="help.site.ads">' + esc(t('ads.title')) + '</h2>' +
       (dm.workers_dev ? '<p class="notice">' + esc(t('ads.need_domain')) + ' <a href="#domain">' + esc(t('admin.tab.domain')) + ' →</a></p>' : '') +
       '<p class="muted">' + esc(t('ads.help')) + '</p>' +
@@ -2906,6 +3785,9 @@
     if (body.client && !/^ca-pub-\d{16}$/.test(body.client)) { msg.className = 'msg err'; msg.textContent = t('err.ads.client'); return; }
     if ((body.top && !/^\d{6,20}$/.test(body.top)) || (body.left && !/^\d{6,20}$/.test(body.left))) { msg.className = 'msg err'; msg.textContent = t('err.ads.slot'); return; }
     if (body.on && !body.client) { msg.className = 'msg err'; msg.textContent = t('err.ads.client'); return; }
+    var geo = AML.adminAds && AML.adminAds.geoValue ? AML.adminAds.geoValue() : null;   // (ADS-3) 보여 줄 나라
+    if (geo === false) { msg.className = 'msg err'; msg.textContent = t('ads3.geo.need'); return; }
+    if (geo) body.geo = geo;
     api('PUT', '/api/admin/site', { ads: body }).then(function () { toast(t(body.on ? 'ads.saved_on' : 'ads.saved_off')); return reload(); }).catch(fail);
   }
   function uploadSiteImage(kind, blob, color) {
@@ -3088,9 +3970,15 @@
 
   // ── 3-6 방명록 관리: 켜기/끄기, 글 지우기 (꺼져 있어도 지난 글을 볼 수 있다) ─────────────────────
   function renderGuestbook() {
-    var on = S.state.site.guestbook !== false;
+    // (GB-MODE 3.66.0) 누구나 / 회원만 / 비공개 — 비공개 = 예전 「끄기」(guestbook false), 회원만 = gb_mode 'members'
+    var on = S.state.site.guestbook !== false, mode = !on ? 'off' : (S.state.site.gb_mode === 'members' ? 'members' : 'open');
+    var opt = function (v, key) {
+      return '<label class="check" style="display:block;margin:4px 0"><input type="radio" name="gb-mode" value="' + v + '" data-act="gb-mode"' + (mode === v ? ' checked' : '') + '> ' + esc(t(key)) + '</label>';
+    };
     return '<section class="card"><h2 data-help="help.guestbook.title">' + esc(t('admin.tab.guestbook')) + '</h2>' +
-      '<label class="check" data-help="help.guestbook.on"><input type="checkbox" data-act="gb-toggle"' + (on ? ' checked' : '') + '> <b>' + esc(t('gbadmin.on')) + '</b></label>' +
+      (S.state.gb_remote ? '<p class="msg warn" role="status">' + esc(t('gbadmin.remote')) + '</p>' : '') +
+      '<fieldset style="border:0;padding:0;margin:0" data-help="help.guestbook.on"><legend><b>' + esc(t('gbadmin.mode')) + '</b></legend>' +
+      opt('open', 'gbadmin.mode_open') + opt('members', 'gbadmin.mode_members') + opt('off', 'gbadmin.mode_off') + '</fieldset>' +
       '<p class="muted">' + esc(t('gbadmin.help')) + '</p></section>' +
       '<section class="card"><h2 id="gb-head" data-help="help.guestbook.list">' + esc(t('gbadmin.list')) + '</h2><div id="gb-list"><p class="muted">' + esc(t('admin.loading')) + '</p></div>' +
       '<p class="row" id="gb-pager"></p></section>';
@@ -3102,11 +3990,19 @@
       $('gb-head').textContent = t('gbadmin.list') + ' (' + d.total + ')';
       box.innerHTML = d.posts.length ? '<table><tbody>' + d.posts.map(function (p, i) {
         var tr = p.track ? trackById(p.track) : null;
-        return '<tr><td><b>' + esc(p.name) + '</b> <span class="muted">' + esc(fmtClock(p.at)) + '</span>' +
+        // (GB-PASS 3.63.0) 회원 글(사진·「회원」) · 비밀글 표시(주인은 내용까지) · 주인 답글 칸
+        var av = p.mv ? (p.a ? '<img src="' + esc(p.a) + '" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer" style="width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:-7px;margin-right:6px">' : '') : '';
+        return '<tr><td>' + av + '<b>' + esc(p.name) + '</b>' + (p.mv ? ' <span class="tag"' + (i === 0 ? ' data-help="help.guestbook.member"' : '') + '>' + esc(t(p.ar ? 'gb.artist' : 'gbadmin.member')) + '</span>' : '') +
+          (p.secret ? ' <span class="tag">🔒 ' + esc(t('gbadmin.secret')) + '</span>' : '') + ' <span class="muted">' + esc(fmtClock(p.at)) + (p.edited_at ? ' · <span title="' + esc(fmtClock(p.edited_at)) + '">' + esc(t('gb.edited')) + '</span>' : '') + '</span>' +
           (p.track ? ' <span class="tag">♪ ' + esc(tr ? tr.title : t('gb.deleted_song')) + '</span>' : '') +
-          '<div class="gb-text">' + esc(p.text) + '</div></td>' +
-          '<td style="width:1%"><button type="button" class="small danger" data-act="gb-del" data-id="' + esc(p.id) + '"' + (i === 0 ? ' data-help="help.guestbook.delete"' : '') + '>' + esc(t('track.delete')) + '</button></td></tr>';
+          '<div class="gb-text">' + esc(p.text) + '</div>' +
+          '<div class="gb-reply" style="margin-top:8px;padding-left:12px;border-left:2px solid var(--line, #ddd)">' +
+            '<textarea rows="2" maxlength="500" data-gb-reply="' + esc(p.id) + '" placeholder="' + esc(t('gbadmin.reply_ph')) + '" aria-label="' + esc(t('gbadmin.reply')) + '" style="width:100%;box-sizing:border-box">' + esc(p.reply && p.reply.text ? p.reply.text : '') + '</textarea>' +
+            '<div class="row" style="margin-top:4px;gap:8px"><button type="button" class="small" data-act="gb-reply" data-id="' + esc(p.id) + '"' + (i === 0 ? ' data-help="help.guestbook.reply"' : '') + '>' + esc(t(p.reply && p.reply.text ? 'gbadmin.reply_save' : 'gbadmin.reply')) + '</button>' +
+            (p.reply && p.reply.text ? '<span class="muted">' + esc(t('gbadmin.reply_at', { at: fmtClock(p.reply.at) })) + '</span>' : '') + '</div></div></td>' +
+          '<td style="width:1%;white-space:nowrap;vertical-align:top"><button type="button" class="small danger" data-act="gb-del" data-id="' + esc(p.id) + '"' + (i === 0 ? ' data-help="help.guestbook.delete"' : '') + '>' + esc(t('track.delete')) + '</button></td></tr>';
       }).join('') + '</tbody></table>' : '<p class="muted">' + esc(t('gb.empty')) + '</p>';
+      Array.prototype.forEach.call(box.querySelectorAll('img[src]'), function (im) { im.addEventListener('error', function () { im.remove(); }, { once: true }); });   // (GB-PASS) 못 읽는 프로필 사진은 빼기
       $('gb-pager').innerHTML = d.pages > 1 ? '<button type="button" class="small" data-act="gb-page" data-i="' + (d.page - 1) + '"' + (d.page <= 1 ? ' disabled' : '') + '>' + esc(t('gb.prev')) + '</button>' +
         '<span class="muted">' + d.page + ' / ' + d.pages + '</span>' +
         '<button type="button" class="small" data-act="gb-page" data-i="' + (d.page + 1) + '"' + (d.page >= d.pages ? ' disabled' : '') + '>' + esc(t('gb.next')) + '</button>' : '';
@@ -3116,14 +4012,64 @@
   // ── 3-6 내 도메인: 단계별 안내 → 입력 → 그 주소로 이 사이트가 열리는지 확인 → aimusiclist 주소 변경 ──────
   var DOMAIN_STEPS = ['domain.step.1', 'domain.step.2', 'domain.step.3', 'domain.step.4', 'domain.step.5', 'domain.step.6'];
   var PHP_DOMAIN_STEPS = ['php.domain.step.1', 'php.domain.step.2', 'php.domain.step.3', 'php.domain.step.4', 'php.domain.step.5'];   // P-1
+  // (SUB) 내 주소 {아이디}.aimusiclist.com — 처음엔 무작위, 30일에 한 번 바꿀 수 있음
+  function renderHandle() {
+    var h = S.handle;
+    if (h === undefined) { S.handle = null; api('GET', '/api/admin/handle').then(function (r) { S.handle = r; if (S.tab === 'domain') render(); }).catch(function () { S.handle = { ok: false }; if (S.tab === 'domain') render(); }); }
+    if (!h) return '<section class="card" id="handle-card"><h2>' + esc(t('handle.title')) + '</h2><p class="muted">…</p></section>';
+    if (!h.handle) return '<section class="card" id="handle-card"><h2>' + esc(t('handle.title')) + '</h2><p class="muted">' + esc(t('handle.not_yet')) + '</p></section>';
+    var u = 'https://' + h.handle + '.aimusiclist.com';
+    return '<section class="card" id="handle-card"><h2>' + esc(t('handle.title')) + '</h2>' +
+      '<p class="big-url"><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace('https://', '')) + '</a></p>' +
+      '<p class="muted">' + esc(t('handle.desc')) + '</p>' + (h.live ? '' : '<p class="notice">' + esc(t('handle.soon')) + '</p>') +
+      '<form id="handle-form" novalidate><label for="hd-input">' + esc(t('handle.new')) + '</label>' +
+      '<div class="row hd-row"><input id="hd-input" class="grow" type="text" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="30" value="' + esc(h.handle) + '"' + (h.next_change ? ' disabled' : '') + '><span class="muted">.aimusiclist.com</span>' +
+      '<button class="primary" id="hd-submit"' + (h.next_change ? ' disabled' : '') + '>' + esc(t('handle.change')) + '</button></div>' +
+      '<p id="hd-msg" class="msg" role="status">' + esc(h.next_change ? t('handle.next', { time: new Date(h.next_change).toLocaleString() }) : t('handle.rule')) + '</p></form></section>';
+  }
+  var hdTimer = 0;
+  function checkHandle(v) {
+    clearTimeout(hdTimer);
+    var msg = $('hd-msg'); if (!msg) return;
+    v = String(v || '').trim().toLowerCase();
+    if (!v || (S.handle && v === S.handle.handle)) { msg.className = 'msg'; msg.textContent = t('handle.rule'); return; }
+    hdTimer = setTimeout(function () {
+      api('GET', '/api/admin/handle?h=' + encodeURIComponent(v)).then(function (r) {
+        var m = $('hd-msg'); if (!m || !r.check || r.check.handle !== String(($('hd-input') || {}).value || '').trim().toLowerCase()) return;
+        m.className = 'msg ' + (r.check.free ? 'ok' : 'err');
+        m.textContent = r.check.free ? t('handle.free', { url: r.check.handle + '.aimusiclist.com' }) : t('handle.err.' + String(r.check.code || '').replace(/^handle\.err\.|^err\.name\./, ''));
+      }).catch(function () {});
+    }, 350);
+  }
+  function submitHandle() {
+    var msg = $('hd-msg'), btn = $('hd-submit'), v = String(val('hd-input') || '').trim().toLowerCase();
+    if (!v || !S.handle || v === S.handle.handle) return;
+    if (!confirm(t('handle.confirm', { url: v + '.aimusiclist.com' }))) return;
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = '…';
+    api('POST', '/api/admin/handle', { handle: v }).then(function (r) {
+      S.handle = r; render();
+      var m = $('hd-msg'); if (m) { m.className = 'msg ok'; m.textContent = t('handle.done', { url: r.handle + '.aimusiclist.com' }); }
+    }).catch(function (e) {
+      var code = e && e.code ? String(e.code).replace(/^handle\.err\.|^err\.name\./, '') : '';
+      var m = $('hd-msg'); if (m) { m.className = 'msg err'; m.textContent = code && AML.strings.en['handle.err.' + code] != null ? t('handle.err.' + code, e.params || {}) : AML.errText(e); }
+      if ($('hd-submit')) $('hd-submit').disabled = false;
+    });
+  }
+
+  // PS-1 지금 내 사이트 주소: {아이디}.aimusiclist.com 이 열려 있으면 그 주소
+  function myUrl(dm) {
+    var h = S.handle;
+    if (h && h.handle && h.live) return 'https://' + h.handle + '.aimusiclist.com';
+    return dm.public || dm.origin || location.origin;   // (11-18) 아이디 주소를 이미 알면 그 주소
+  }
   function renderDomain() {
     var dm = S.state.domain || {};
-    if (isMm()) return '<section class="card"><h2 data-help="help.domain.mm">' + esc(t('admin.tab.domain')) + '</h2><p>' + esc(t('domain.current', { url: dm.origin || location.origin })) + '</p>' +   // M-2
+    if (isMm()) return renderHandle() + '<section class="card"><h2 data-help="help.domain.mm">' + esc(t('admin.tab.domain')) + '</h2><p>' + esc(t('domain.current', { url: myUrl(dm) })) + '</p>' +   // M-2
       '<p class="notice">' + esc(t('mm.domain.later')) + '</p></section>';
     var now = dm.domain
       ? '<p class="ok-line">✓ ' + esc(t('domain.connected', { domain: dm.domain })) + '</p><p class="muted">' + esc(tp('domain.redirect_note')) + '</p>'
-      : '<p>' + esc(t('domain.current', { url: dm.origin || location.origin })) + '</p>' + (dm.workers_dev ? '<p class="muted">' + esc(t('domain.why')) + '</p>' : '');
-    return '<section class="card"><h2 data-help="help.domain.title">' + esc(t('admin.tab.domain')) + '</h2>' + now +
+      : '<p>' + esc(t('domain.current', { url: myUrl(dm) })) + '</p>' + (dm.workers_dev ? '<p class="muted">' + esc(t('domain.why')) + '</p>' : '');
+    return renderHandle() + '<section class="card"><h2 data-help="help.domain.title">' + esc(t('admin.tab.domain')) + '</h2>' + now +
       (dm.from_env ? '<p class="notice">' + esc(t('domain.env')) + '</p>' : '') +
       '<details class="guide"' + (dm.domain ? '' : ' open') + '><summary data-help="help.domain.guide">' + esc(t('domain.guide.title')) + '</summary><ol>' +
         (isPhp() ? PHP_DOMAIN_STEPS : DOMAIN_STEPS).map(function (k) { return '<li>' + esc(t(k, { worker: workerLabel() })) + '</li>'; }).join('') +
@@ -3177,18 +4123,24 @@
       case 'plays-pub': togglePlaysPub(el); break;   // 3-14
       case 'likes-toggle': toggleLikes(el); break;   // 3-18
       case 'add-toggle': toggleAdd(el); break;   // 3-25
+      case 'games-toggle': toggleGames(el); break;   // (GAME-1)
+      case 'bgm-toggle': toggleBgm(el); break;   // (BGM-SEARCH)
       case 'seo-toggle': toggleSeo(el); break;   // 3-27
       case 'seo-copy': seoCopy(el); break;   // 3-27
       case 'bulk-plays': bulkPlays(el); break;       // 3-14
+      case 'bulk-move': bulkMove(el); break;         // 11-16 meshmelo 곡 보내기
       case 'aml-album': toggleAlbumAml(el, id); break;
       case 'pub-never': try { localStorage.setItem('aml_pub_tip', '1'); } catch (e) { /* 이번만 */ }   // 3-11 (아래로 이어짐)
       case 'pub-close': S.pubTip = 2; $('pub-tip').remove(); break;
+      case 'vis2-close': vis2Close('vis2'); break;   // (VIS-2)
+      case 'terms-close': vis2Close('terms'); break;
       case 'preview': preview(id, el); break;
       case 'track-edit': keepUploadInputs(); S.editTrack = id; render(); window.scrollTo(0, 0); break;
       case 'track-cancel': S.editTrack = null; render(); break;
       case 'track-del': {
         var tr = trackById(id);
-        if (confirm(t('track.delete.confirm', { title: tr.title }))) {
+        var last = S.state.albums.filter(function (a) { return a.track_ids.length === 1 && a.track_ids[0] === id; });   // (RSV) 마지막 곡이면 앨범도 함께 지워짐
+        if (confirm(t('track.delete.confirm', { title: tr.title }) + (last.length ? '\n\n' + t('track.delete.last_album', { album: last.map(function (a) { return a.title; }).join(', ') }) : ''))) {
           api('DELETE', '/api/admin/tracks/' + encodeURIComponent(id)).then(function () { toast(t('admin.saved')); return reload(); }).catch(fail);
         }
         break;
@@ -3200,6 +4152,7 @@
       case 'up-remove': S.up.items.splice(+el.getAttribute('data-i'), 1); renderQueue(); break;
       case 'uf-all': ufAll(+el.getAttribute('data-i'), el.getAttribute('data-k')); break;   // 3-24
       case 'uf-go': ufGo(+el.getAttribute('data-i'), el.getAttribute('data-k')); break;
+      case 't-page': S.tPage = +el.getAttribute('data-i') || 1; filterTracks(); { var tt = $('t-table'); if (tt) tt.scrollIntoView({ block: 'start' }); } break;
       case 'alb-new': S.albumDraft = albDraftOf(null); render(); break;
       case 'alb-edit': {
         var a = S.state.albums.filter(function (x) { return x.id === id; })[0];
@@ -3252,10 +4205,11 @@
       case 'timg-reset':
         api('DELETE', '/api/admin/tracks/' + encodeURIComponent(S.editTrack) + '/image').then(function (r) { mediaDone(r, t('track.image.reset_done')); }).catch(mediaFail);
         break;
+      case 'pf-fill': promptFill(el); break;   // (PROMPT-2) 프롬프트로 채우기 (곡 편집 te · 업로드 파일마다 up)
       case 'tly-del':
         if (confirm(t('track.lyrics.delete_confirm'))) api('DELETE', '/api/admin/tracks/' + encodeURIComponent(S.editTrack) + '/lyrics').then(function (r) { mediaDone(r); }).catch(mediaFail);
         break;
-      case 'cover-pick': keepAlbumInputs(); pickImage('cover', function (blob) { setCoverDraft(blob); }); break;
+      case 'cover-pick': keepAlbumInputs(); pickImage('cover', function (blob, big) { setCoverDraft(blob, big); }); break;
       case 'cover-undo': setCoverDraft(null); break;
       case 'cover-del':
         if (d && d.id && confirm(t('album.cover.delete_confirm'))) {
@@ -3273,15 +4227,42 @@
         if (confirm(t('site.image.delete_confirm'))) api('DELETE', '/api/admin/site/' + k2).then(function () { toast(t('admin.saved')); return reload(); }).catch(fail);
         break;
       }
+      case 'sw-open': {   // (CH-SWITCH) 아티스트 바꾸기 목록 — 처음 열 때만 /_app/switch.js
+        var pop = $('sw-pop'); pop.hidden = !pop.hidden; el.setAttribute('aria-expanded', String(!pop.hidden));
+        if (!pop.hidden) {
+          var go = function () { if (!pop.firstChild) S.swCtl = AML.switcher.mount(pop, { tab: function () { return location.hash.slice(1) || S.tab; }, onSame: function () { pop.hidden = true; } }); if (S.swCtl) S.swCtl.focus(); };
+          if (AML.switcher) go(); else { var sc = document.createElement('script'); sc.src = '/_app/switch.js?v=1'; sc.onload = go; document.head.appendChild(sc); }
+        }
+        break;
+      }
       case 'gb-toggle':
         el.disabled = true;
         api('PUT', '/api/admin/site', { guestbook: el.checked }).then(function (r) { S.state.site.guestbook = r.site.guestbook; toast(t(el.checked ? 'gbadmin.saved_on' : 'gbadmin.saved_off')); })
           .catch(function (e) { el.checked = !el.checked; fail(e); }).then(function () { el.disabled = false; });
         break;
+      case 'gb-mode': {   // (GB-MODE 3.66.0)
+        var gv = el.value, prev = S.state.site.guestbook === false ? 'off' : (S.state.site.gb_mode === 'members' ? 'members' : 'open');
+        var body = gv === 'off' ? { guestbook: false } : { guestbook: true, gb_mode: gv };
+        var radios = document.querySelectorAll('input[name="gb-mode"]');
+        Array.prototype.forEach.call(radios, function (x) { x.disabled = true; });
+        api('PUT', '/api/admin/site', body).then(function (r) {
+          S.state.site.guestbook = r.site.guestbook; S.state.site.gb_mode = r.site.gb_mode;
+          toast(t(gv === 'off' ? 'gbadmin.saved_off' : gv === 'members' ? 'gbadmin.saved_members' : 'gbadmin.saved_on'));
+        }).catch(function (e) { Array.prototype.forEach.call(radios, function (x) { x.checked = x.value === prev; }); fail(e); })
+          .then(function () { Array.prototype.forEach.call(radios, function (x) { x.disabled = false; }); });
+        break;
+      }
       case 'gb-del':
         if (confirm(t('gbadmin.delete_confirm'))) api('DELETE', '/api/admin/gb/' + encodeURIComponent(id)).then(function () { toast(t('admin.saved')); loadGb(S.gbPage); }).catch(fail);
         break;
       case 'gb-page': loadGb(+el.getAttribute('data-i')); break;
+      case 'gb-reply': {   // (GB-PASS) 주인 답글 (빈칸으로 저장 = 지우기)
+        var ta = document.querySelector('textarea[data-gb-reply="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+        el.disabled = true;
+        api('PUT', '/api/admin/gb/' + encodeURIComponent(id) + '/reply', { text: ta ? ta.value : '' })
+          .then(function (r) { toast(t(r.post && r.post.reply ? 'gbadmin.reply_saved' : 'gbadmin.reply_removed')); loadGb(S.gbPage); }).catch(fail).then(function () { el.disabled = false; });
+        break;
+      }
       // 3-7 곡 언어 여러 곡
       case 'sel-track': if (el.checked) S.sel[id] = true; else delete S.sel[id]; updateBulk(); break;
       case 'sel-all': visibleIds().forEach(function (x) { if (el.checked) S.sel[x] = true; else delete S.sel[x]; });
@@ -3308,7 +4289,9 @@
         snsRedraw(); if (gone && gone.saved) snsSave();
         break;
       }
-      case 'skin-use': useSkin(el.getAttribute('data-name')); break;
+      case 'viz-style': saveViz('style', el.getAttribute('data-v')); break;
+      case 'viz-color': saveViz('color', el.getAttribute('data-v')); break;
+      case 'skin-use': if (!vizSaving) useSkin(el.getAttribute('data-name')); break;
       // 3-10 스킨 둘러보기
       case 'skin-view': S.skinView = el.getAttribute('data-v'); if (S.skinView === 'gal' && !G.items && !G.err) galLoad().then(galRefresh); render(); break;
       case 'skin-revert': useSkin(S.ui.prev_skin, 'gal.reverted'); break;
@@ -3348,15 +4331,17 @@
     else if (id === 'gsv-form') submitGsv();   // 3-27
     else if (id === 'ads-form') submitAds();
     else if (id === 'domain-form') submitDomain();
+    else if (id === 'handle-form') submitHandle();   // (SUB)
     else if (id === 'mm-delete-form') mmDelete();   // M-2
     else if (AML.adminSubmit) AML.adminSubmit(id, S, api, render);
   });
   document.addEventListener('input', function (e) {
-    if (e.target.id === 't-search') { S.q = e.target.value; filterTracks(); }
+    if (e.target.id === 'hd-input') checkHandle(e.target.value);   // (SUB)
+    if (e.target.id === 't-search') { S.q = e.target.value; S.tPage = 1; filterTracks(); }
   });
   document.addEventListener('change', function (e) {
     var tg = e.target;
-    if (tg.id === 't-nolang') { S.onlyNoLang = tg.checked; filterTracks(); updateBulk(); }
+    if (tg.id === 't-nolang') { S.onlyNoLang = tg.checked; S.tPage = 1; filterTracks(); updateBulk(); }
     if (tg.id === 'mmuse-notify') mmUseNotify(tg);   // M-6
     if (tg.id === 'bx-key') { S.bulkKey = tg.value; var bv = $('bx-val'); if (bv) bv.innerHTML = bulkExtValue(); var bw = $('bx-what'); if (bw) bw.textContent = bulkWhat(); }   // 3-8 · 3-24 설명 한 줄
     // 3-7 SNS 칸
@@ -3449,6 +4434,7 @@
     if (pw.length < 6) { msg.textContent = t('err.setup.password_short', { min: 6 }); return; }
     if (pw !== pw2) { msg.textContent = t('err.setup.password_mismatch'); return; }
     if (!val('su-token')) { msg.textContent = t('err.cf.no_token'); return; }
+    if (!$('su-age').checked) { msg.textContent = t('err.setup.age'); $('su-age').focus(); return; }   // (LAW, 형 11-19) 만 18세 이상 + 약관 동의
     btn.disabled = true;
     (tokenOk ? Promise.resolve(true) : checkSetupToken()).then(function (ok) {
       if (!ok) { msg.textContent = t('setup.token_needed'); return; }
@@ -3474,7 +4460,7 @@
   $('login-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = $('login-submit'); btn.disabled = true; $('login-msg').textContent = '';
-    api('POST', '/api/auth/login', { email: val('login-email'), password: $('login-pw').value })
+    api('POST', '/api/auth/login', { email: val('login-email'), password: $('login-pw').value, keep: !!($('login-keep') && $('login-keep').checked) })   // (CH-2a) 고르지 않으면 브라우저를 닫으면 로그아웃
       .then(function () { $('login-pw').value = ''; start(); })
       .catch(function (err) {
         var m = AML.errText(err);
@@ -3489,14 +4475,29 @@
     panel.innerHTML = '<p class="muted">' + esc(t('admin.loading')) + '</p>';
     Promise.all([api('GET', '/api/admin/state'), api('GET', '/api/admin/ui')])
       .then(function (r) { S.ui = r[1]; return Promise.all([loadGenres(), loadLists(), loadAiTools(), galLang()]).then(function () { return r; }); })
-      .then(function (r) { S.state = normalizeState(r[0]); render(); loadUsage(false); admFlag(true); loadPlays(); loadMmUse();   // 3-14 · M-6
+      .then(function (r) { S.state = normalizeState(r[0]); render(); admFlag(true); loadPlays(); loadMmUse();   // 3-14 · M-6
         galLoad().then(galRefresh); })   // 3-10: 스킨 새 버전 확인 — 목록은 이 브라우저가 직접, 실패해도 조용히
       .catch(function (e) { if (S.status && S.status.logged_in !== false) fail(e); });
   }
 
+  // (CH-2a) 피씨판 [관리] → /admin/#pass=확인표 : 비밀번호 없이 관리 세션 (확인표는 주소에서 바로 지운다 — 기록·뒤로 가기에 남지 않게)
+  function passFirst() {
+    var m = /^#pass=([A-Za-z0-9_.-]{20,900})(&go=new)?$/.exec(location.hash || '');
+    if (!m) return Promise.resolve(null);
+    // (CH-SUB) aimusiclist [My sites] → [새 아티스트채널 만들기] = #pass=…&go=new → 들어가자마자 「내 사이트들」 탭의 새 사이트 칸
+    var go = m[2] ? '#sites' : '';
+    if (m[2]) S.msGoNew = true;
+    try { history.replaceState(null, '', location.pathname + location.search + go); } catch (e) { location.hash = go.slice(1); }
+    show('login'); $('login-msg').textContent = t('admin.pass.working');
+    return api('POST', '/api/auth/pass', { token: m[1] }).then(function () { $('login-msg').textContent = ''; return null; },
+      function (err) { return AML.errText(err); });
+  }
+  window.addEventListener('hashchange', function () { if (/^#pass=/.test(location.hash)) boot(); });   // 이미 열린 탭에서 같은 주소로 열 때
   // 시작: 관리자 있음/없음, 로그인 여부
   function boot() {
-    return api('GET', '/api/auth/status').then(function (st) {
+    var passErr = null;
+    return passFirst().then(function (e) { passErr = e; return api('GET', '/api/auth/status'); }).then(function (st) {
+      if (passErr) setTimeout(function () { if (!st.logged_in) $('login-msg').textContent = passErr; }, 0);
       S.status = st;
       if (st.server === 'php') {   // P-1
         if (!st.admin_exists) { location.replace('/install/'); return; }
@@ -3516,11 +4517,33 @@
         if (location.pathname !== '/admin/') { location.replace('/admin/'); return; }
         start();
       }
-    }).catch(function (e) { show('login'); $('login-msg').textContent = AML.errText(e); });
+    }).catch(function (e) {
+      show('login'); $('login-msg').textContent = AML.errText(e);
+      if (e && e.code === 'err.site.closed') $('login-form').hidden = true;   // (WD-1) 닫힌 사이트: 로그인 칸 대신 안내만 (음악 파일은 남아 있음)
+    });
   }
 
-  AML.admin = { S: S, api: api, render: render, reload: reload, esc: esc, gName: gName, mainOptions: mainOptions, toast: toast, fail: fail,
+  AML.admin = { GV: GV, S: S, api: api, render: render, reload: reload, esc: esc, gName: gName, mainOptions: mainOptions, toast: toast, renameNote: renameNote, fail: fail, adsCard: function () { return adsCard(); },   // (ADS-2)
     fmtNum: fmtNum, fmtBytes: fmtBytes, fmtClock: fmtClock, isPhp: isPhp, isMm: isMm, tp: tp, loadUsage: loadUsage, artistName: artistName, loadPlays: loadPlays, drawTabs: function () { drawTabs(); } };   // 3-15 drawTabs   // 3-14 loadPlays   // 3-12 통계 탭이 쓴다
+
+  // (STUDIO-WEB 3.68.0) [곡] [앨범] 화면(/_app/studio.js)이 쓰는 도우미
+  //   처음 곡을 올릴 때 한 번: aimusiclist 계정 메일 인증 (UPLOAD-VERIFY — 확인 못 하면 막지 않음, 서버가 다시 확인)
+  function ownerVerify() {
+    if (S.up.ownerOk) return Promise.resolve(true);
+    return api('POST', '/api/admin/owner-verify', {}).then(function (r) {
+      if (!r || !r.need) { S.up.ownerOk = true; return true; }
+      if (!confirm(t('upv.h') + '\n' + t('upv.p') + '\n\n' + t('upv.send') + '?')) return false;
+      return api('POST', '/api/admin/owner-verify', { send: true }).then(function (x) {
+        if (!x.need) { S.up.ownerOk = true; return true; }
+        toast(x.sent === false ? t('upv.limit') : t('upv.sent', { email: x.email || '' }), x.sent === false);
+        return false;
+      }, function (e) { fail(e); return false; });
+    }, function () { S.up.ownerOk = true; return true; });
+  }
+  if (AML.studio) AML.studio.init({ S: S, api: api, esc: esc, toast: toast, renameNote: renameNote, render: render, reload: reload, gName: gName, langName: langName, langLabel: langLabel,
+    moodField: moodField, fLabel: fLabel, tagRead: tagRead, tagCx: tagCx, checkAudio: checkAudio, putAudio: putAudio, trackImgUrl: trackImgUrl,
+    pickImage: pickImage, editImage: editImage, toWebp: toWebp, sIcon: sIcon, RIGHTS_KEY: RIGHTS_KEY, guideFile: guideFile, guidePage: guidePage, aiPick: aiPick,
+    ownerVerify: ownerVerify, mergeTrack: function (dst, raw) { return mergeInto(dst, normTrack(raw)); }, mergeAlbum: function (dst, raw) { return mergeInto(dst, normAlbum(raw)); } });
 
   // ── 언어 (3-3): 저장값 → 브라우저 언어 → en ──────────────────────────────────
   AML.setLang(AML.pickLang('en')).then(function () {
@@ -3648,5 +4671,5 @@
   };
 
   // 탭 등록: Tracks, Albums 다음에 Menus
-  AML.adminTabs.splice(2, 0, { id: 'menus', label: 'admin.tab.menus', render: renderMenus, help: 'help.tab.menus' });
+  AML.adminTabs.splice(AML.adminTabs.map(function (x) { return x.id; }).indexOf('site') + 1, 0, { id: 'menus', group: 'site', label: 'studio.sec.menu', render: renderMenus, help: 'help.tab.menus' });   // (STUDIO-WEB) [사이트] › 메뉴 (피씨판 차례)
 })();

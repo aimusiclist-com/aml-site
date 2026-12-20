@@ -1,0 +1,25 @@
+{
+  "schema": "skin-1",
+  "id": "signal-yard",
+  "version": "1.1.0",
+  "spec": "1.5",
+  "name": {
+    "en": "Signal Yard",
+    "ko": "시그널 야드",
+    "ja": "シグナル・ヤード"
+  },
+  "description": {
+    "en": "A sound-system poster meets a grid of circular play dials.",
+    "ko": "사운드시스템 포스터와 원형 재생 다이얼이 만나는 음악 공간.",
+    "ja": "サウンドシステムのポスターと円形の再生ダイヤルが出会う音楽空間。"
+  },
+  "mode": "dark",
+  "tags": [
+    "afrobeats",
+    "radio",
+    "dance",
+    "graphic"
+  ],
+  "author": "aimusiclist",
+  "license": "CC0-1.0"
+}

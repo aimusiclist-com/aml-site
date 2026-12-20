@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111113">
+<meta name="color-scheme" content="dark">
+<title>{{site_name}}</title>
+<style>
+:root{
+ --aml-viz-style: wave;
+ --aml-bg:#111113;--aml-panel:#1c1c21;--aml-panel-2:#2a2a31;--aml-text:#f5f5f7;--aml-muted:#a9a9b3;--aml-line:rgb(255 255 255/.09);
+ --aml-glass:rgb(17 17 19/.82);--aml-accent:#ff8fab;--aml-accent-fill:#ffffff;--aml-accent-ink:#111113;
+ --aml-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Hiragino Sans",system-ui,"Segoe UI",Roboto,"Noto Sans Thai","Leelawadee UI","Noto Sans Devanagari","Nirmala UI",sans-serif;
+ --aml-hero-a:0%;--aml-art-shadow:0 8px 24px rgb(0 0 0/.35);--aml-viz-color:#ff8fab;--aml-viz-opacity:.22;
+ --aml-max:1180px;--aml-player-left:0;--aml-modal-bg:#1c1c21;--aml-modal-text:#f5f5f7;--aml-card-bg:#1c1c21;
+ --aml-footer-color:#a9a9b3;--aml-social-color:#f5f5f7;--aml-ext-color:#a9a9b3;
+ --aml-rank-up:#7ee2a8;--aml-rank-down:#ff8fab;--aml-plays-color:#a9a9b3;--aml-like-color:#ff8fab;
+ --aml-chip-bg:#1c1c21;--aml-chip-fg:#f5f5f7;--aml-chip-border:rgb(255 255 255/.12);--aml-chip-on-bg:#ffffff;--aml-chip-on-fg:#111113;--aml-chip-radius:999px;
+ --pd-g1:linear-gradient(135deg,#8b7cf6,#ec6fb0 55%,#ffb36b);
+ --pd-g2:linear-gradient(135deg,#ff9a5a,#ffd166);
+ --pd-g3:linear-gradient(135deg,#b9a6ff,#7dd3fc);
+ --pd-r:18px;
+ color-scheme:dark;
+}
+body.aml-kit{background:var(--aml-bg);color:var(--aml-text)}
+.aml-kit .pd-wrap{max-width:var(--aml-max);margin:0 auto;padding:0 32px}
+.aml-kit :focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px rgb(255 143 171/.55)}
+
+/* top bar: pill tabs */
+.aml-kit .aml-bar{background:var(--aml-glass);border-bottom:1px solid var(--aml-line)}
+.aml-kit .aml-menu{gap:6px}
+.aml-kit .aml-menu-item{height:36px;padding:0 16px;background:transparent;color:var(--aml-text);font-weight:600;border:1px solid var(--aml-line)}
+.aml-kit .aml-menu-item:hover{background:var(--aml-panel-2)}
+.aml-kit .aml-menu-item.is-active{background:#fff;color:#111113;border-color:#fff}
+.aml-kit .aml-lang-select,.aml-kit .aml-search-input{background:var(--aml-panel);color:var(--aml-text);border:1px solid var(--aml-line);border-radius:999px}
+.aml-kit .aml-search-input::placeholder{color:var(--aml-muted);opacity:1}
+
+/* hero = spotlight card */
+.aml-kit .pd-spot{position:relative;margin:24px 0 8px;border-radius:var(--pd-r);overflow:hidden;background:var(--pd-g1);isolation:isolate;min-height:260px}
+.aml-kit .pd-spot .aml-banner{position:absolute;inset:0;z-index:-2;margin:0}
+.aml-kit .pd-spot .aml-banner-img{width:100%;height:100%;object-fit:cover}
+.aml-kit .pd-spot::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(12 12 14/.92) 0,rgb(12 12 14/.72) 45%,rgb(12 12 14/.25) 100%),linear-gradient(0deg,rgb(12 12 14/.55),transparent 60%)}
+.aml-kit .pd-spot .aml-hero{background:none;padding:28px 32px 26px;color:#fff;min-height:260px;display:flex;align-items:flex-end}
+.aml-kit .pd-spot .aml-hero-in{max-width:none;width:100%;margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-areas:"pic meta" "pic name" "pic desc" "pic soc" "act act";column-gap:24px;row-gap:6px;align-items:end;text-align:left}
+.aml-kit .pd-spot .aml-profile{grid-area:pic;align-self:center;width:120px;height:120px;border-radius:16px;object-fit:cover;box-shadow:0 10px 30px rgb(0 0 0/.4)}
+.aml-kit .pd-spot .aml-profile.is-letter{display:grid;place-items:center;font-size:52px;font-weight:800;color:#fff}
+.aml-kit .pd-spot .aml-hero-meta{grid-area:meta;justify-self:start;display:inline-flex;gap:6px;margin:0;padding:4px 10px;border-radius:999px;background:#ffd166;color:#1a1305;font-size:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.aml-kit .pd-spot .aml-hero-meta>span+span::before{content:"· "}
+.aml-kit .pd-spot .aml-hero-name{grid-area:name;margin:2px 0 0;font-size:clamp(30px,4.6vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.025em;color:#fff;overflow-wrap:anywhere}
+.aml-kit .pd-spot .aml-hero-desc{grid-area:desc;max-width:62ch;color:rgb(255 255 255/.86);font-size:15px}
+.aml-kit .pd-spot .aml-hero-more{position:static;display:inline-flex;align-items:center;min-height:32px;margin-top:2px;padding:0;background:none;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.aml-kit .pd-spot .aml-hero-desc:not(.has-more) .aml-hero-more,.aml-kit .pd-spot .aml-hero-desc.is-open .aml-hero-more{display:none}
+.aml-kit .pd-spot .aml-socials{grid-area:soc;margin:4px 0 0;gap:6px;flex-wrap:wrap}
+.aml-kit .pd-spot .aml-socials a{width:36px;height:36px;border-radius:50%;background:rgb(255 255 255/.14);color:#fff;display:grid;place-items:center}
+.aml-kit .pd-spot .aml-hero-actions{grid-area:act;margin-top:14px;gap:10px;flex-wrap:wrap}
+.aml-kit .aml-btn{height:42px;padding:0 20px;border-radius:999px;font-weight:700;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.08);color:#fff}
+.aml-kit .aml-btn-primary,.aml-kit .aml-play-all{background:#fff;color:#111113;border-color:#fff}
+.aml-kit .aml-btn:hover{background:rgb(255 255 255/.18)}
+.aml-kit .aml-btn-primary:hover,.aml-kit .aml-play-all:hover{background:#ececf0}
+
+/* content */
+.aml-kit .aml-content{max-width:var(--aml-max);padding:8px 32px 48px}
+.aml-kit .aml-section-title{font-size:22px;font-weight:800;letter-spacing:-.015em}
+.aml-kit .aml-more-link{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--aml-line);color:var(--aml-text);font-size:13px;font-weight:700;text-decoration:none}
+.aml-kit .aml-sort{background:var(--aml-panel);border-radius:999px}
+.aml-kit .aml-sort-btn.is-on{background:#fff;color:#111113}
+
+/* track list = panel with gradient tile + 3-up compact rows */
+.aml-kit :is(.aml-view-home-tracks,.aml-view-tracks,.aml-view-singles,.aml-view-menu,.aml-view-song-more,.aml-view-search){padding:20px;border-radius:var(--pd-r);background:var(--aml-panel)}
+.aml-kit :is(.aml-view-home-tracks,.aml-view-tracks,.aml-view-singles,.aml-view-menu,.aml-view-search)>.aml-section-title{justify-content:flex-start;margin:0 0 16px}
+.aml-kit :is(.aml-view-home-tracks,.aml-view-tracks,.aml-view-singles,.aml-view-menu,.aml-view-search)>.aml-section-title>span:first-child{display:inline-flex;align-items:center;gap:14px;margin-right:auto}
+.aml-kit :is(.aml-view-home-tracks,.aml-view-tracks,.aml-view-singles,.aml-view-menu,.aml-view-search)>.aml-section-title>span:first-child::before{content:"";width:52px;height:52px;flex:none;border-radius:14px;background:var(--pd-g1);box-shadow:inset 0 0 0 1px rgb(255 255 255/.15)}
+.aml-kit .aml-view-menu>.aml-section-title>span:first-child::before{background:var(--pd-g2)}
+.aml-kit .aml-view-search>.aml-section-title>span:first-child::before{background:var(--pd-g3)}
+.aml-kit .aml-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px}
+.aml-kit .aml-track,.aml-kit .aml-track.has-plays{position:relative;isolation:isolate;grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"art title time" "art who time" "art tags plays";column-gap:12px;row-gap:0;height:auto;min-height:72px;padding:8px;border-radius:12px;background:transparent}
+.aml-kit .aml-track:hover{background:var(--aml-panel-2)}
+.aml-kit .aml-track.is-playing{background:var(--aml-panel-2);box-shadow:inset 3px 0 0 var(--aml-accent)}
+.aml-kit .aml-play{width:52px;height:52px;border-radius:10px}
+.aml-kit .aml-track-title{margin-left:0;font-size:15px}
+.aml-kit .aml-track.is-playing .aml-track-title{color:var(--aml-accent)}
+.aml-kit .aml-track-artist{margin-left:0}
+.aml-kit .aml-genres{font-size:12px}
+.aml-kit .aml-genres::before{content:none}
+.aml-kit .aml-track-time{align-self:start;margin:2px 2px 0 0;font-size:12px}
+.aml-kit .aml-track.has-plays .aml-track-time{align-self:start}
+.aml-kit .aml-track>.aml-plays{align-self:end;margin:0 2px 0 0}
+/* tools = floating toolbar (like a hover strip) */
+.aml-kit .aml-track-tools{position:absolute;right:6px;top:8px;bottom:8px;transform:none;margin:0;padding:3px 6px;display:flex;align-items:center;gap:2px;border-radius:12px;background:var(--aml-panel);box-shadow:0 4px 18px rgb(0 0 0/.45),inset 0 0 0 1px var(--aml-line);color:var(--aml-text);opacity:0;pointer-events:none;transition:opacity .12s}
+.aml-kit .aml-track:hover .aml-track-tools,.aml-kit .aml-track:focus-within .aml-track-tools{opacity:1;pointer-events:auto}
+.aml-kit .aml-tool{border-radius:9px}
+@media (hover:none){.aml-kit .aml-track-tools{position:static;transform:none;opacity:1;pointer-events:auto;background:none;box-shadow:none;grid-area:time;justify-self:end;align-self:center}.aml-kit .aml-track.has-plays .aml-track-time{display:none}}
+.aml-kit .aml-load-more{width:100%;height:44px;border-radius:999px;border:1px solid var(--aml-line);background:transparent;color:var(--aml-text);font-weight:700}
+.aml-kit .aml-load-more:hover{background:var(--aml-panel-2)}
+
+/* albums: big square shelf */
+.aml-kit .aml-view-home-albums .aml-albums.aml-albums{grid-auto-columns:184px;gap:16px}
+.aml-kit .aml-album-cover{border-radius:10px}
+.aml-kit .aml-album-title{font-weight:700}
+.aml-kit .aml-album:hover .aml-album-cover{transform:translateY(-3px);transition:transform .15s}
+.aml-kit .aml-album-head{padding:24px;border-radius:var(--pd-r);background:linear-gradient(135deg,rgb(139 124 246/.28),rgb(236 111 176/.14) 60%,transparent),var(--aml-panel)}
+.aml-kit .aml-album-head .aml-album-artist{color:var(--aml-accent)}
+.aml-kit .aml-album-info,.aml-kit .aml-album-info>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+
+/* song page: spotlight panel + lyrics panel */
+.aml-kit .aml-view-song .aml-song-head{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;align-items:end;padding:24px;border-radius:var(--pd-r);background:linear-gradient(135deg,rgb(139 124 246/.30),rgb(236 111 176/.16) 55%,rgb(255 179 107/.08)),var(--aml-panel)}
+.aml-kit .aml-song-art{width:100%;height:auto;aspect-ratio:1;border-radius:14px;object-fit:cover;box-shadow:0 16px 40px rgb(0 0 0/.45)}
+.aml-kit .aml-song-title{font-size:clamp(30px,4.4vw,52px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.aml-kit .aml-song-artist a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:rgb(255 255 255/.12);color:var(--aml-text);font-size:14px;font-weight:700}
+.aml-kit .aml-song-meta{color:var(--aml-muted)}
+.aml-kit .aml-song-album a{color:var(--aml-accent)}
+.aml-kit .aml-song-play{height:48px;padding:0 26px;font-size:16px}
+.aml-kit .aml-song-tools .aml-tool{width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.10)}
+.aml-kit .aml-song-lyrics{margin:16px 0 0;padding:20px 24px;border-radius:var(--pd-r);background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics .aml-section-title{margin:0 0 10px;font-size:18px}
+.aml-kit .aml-song-lyrics-text{white-space:pre-line;font-size:16px;line-height:1.8;color:var(--aml-text);margin:0}
+.aml-kit .aml-song-more{margin-top:16px}
+
+/* games: gradient tiles */
+.aml-kit .aml-view-games{padding:20px;border-radius:var(--pd-r);background:var(--aml-panel)}
+.aml-kit .aml-view-games>.aml-section-title{margin-top:0}
+.aml-kit .aml-games-lead{color:var(--aml-muted);margin:0 0 18px}
+.aml-kit .aml-games{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.aml-kit .aml-game-card{border:0;border-radius:16px;background:var(--aml-panel-2);padding:12px 14px;min-height:96px}
+.aml-kit .aml-game-card:hover{background:#34343d}
+.aml-kit .aml-game-icon{width:72px;height:72px;border-radius:14px;background:var(--pd-g1);padding:8px}
+.aml-kit .aml-game-item:nth-child(3n+2) .aml-game-icon{background:var(--pd-g2)}
+.aml-kit .aml-game-item:nth-child(3n) .aml-game-icon{background:var(--pd-g3)}
+.aml-kit .aml-game-title{font-size:16px}
+.aml-kit .aml-game-best{color:#ffd166}
+.aml-kit .aml-game-go{background:#fff;color:#111113}
+.aml-kit .aml-game-box{border-radius:20px;box-shadow:0 0 0 1px var(--aml-line),0 20px 50px rgb(0 0 0/.5)}
+
+/* guestbook & links */
+.aml-kit .aml-gb-form,.aml-kit .aml-gb-post,.aml-kit .aml-view-links .aml-social{border-radius:16px;background:var(--aml-panel)}
+.aml-kit .aml-gb-form input,.aml-kit .aml-gb-form textarea{background:var(--aml-panel-2);color:var(--aml-text)}
+.aml-kit .aml-gb-form input::placeholder,.aml-kit .aml-gb-form textarea::placeholder{color:var(--aml-muted);opacity:1}
+.aml-kit .aml-gb-submit{border-radius:999px;background:#fff;color:#111113;font-weight:700}
+.aml-kit .aml-footer{max-width:var(--aml-max);margin:0 auto;padding:24px 32px 40px;color:var(--aml-footer-color)}
+.aml-kit .aml-powered{color:var(--aml-text)}
+
+/* tablet / phone */
+@media (max-width:1060px){.aml-kit .aml-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:733px){
+ .aml-kit .pd-wrap{padding:0 12px}
+ .aml-kit .pd-spot{margin-top:12px;min-height:0}
+ .aml-kit .pd-spot .aml-hero{padding:20px 18px;min-height:0}
+ .aml-kit .pd-spot .aml-hero-in{grid-template-columns:76px minmax(0,1fr);grid-template-areas:"pic meta" "pic name" "desc desc" "soc soc" "act act";column-gap:14px}
+ .aml-kit .pd-spot .aml-profile{width:76px;height:76px;border-radius:12px}
+ .aml-kit .pd-spot .aml-profile.is-letter{font-size:34px}
+ .aml-kit .pd-spot .aml-hero-actions .aml-btn{flex:1 1 130px}
+ .aml-kit .aml-content{padding:8px 12px 40px}
+ .aml-kit :is(.aml-view-home-tracks,.aml-view-tracks,.aml-view-singles,.aml-view-menu,.aml-view-song-more,.aml-view-search,.aml-view-games){padding:14px 10px}
+ .aml-kit :is(.aml-view-home-tracks,.aml-view-tracks,.aml-view-singles,.aml-view-menu,.aml-view-search)>.aml-section-title>span:first-child::before{width:40px;height:40px;border-radius:11px}
+ .aml-kit .aml-list{grid-template-columns:minmax(0,1fr)}
+ .aml-kit .aml-view-home-albums .aml-albums.aml-albums{grid-auto-columns:148px}
+ .aml-kit .aml-view-song .aml-song-head{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px;text-align:left}
+ .aml-kit .aml-song-art{width:min(100%,320px);justify-self:center}
+ .aml-kit .aml-song-lyrics{padding:16px}
+ .aml-kit .aml-album-head{padding:18px}
+ .aml-kit .aml-album-info .aml-section-title{font-size:24px}
+ .aml-kit .aml-footer{padding:20px 12px 32px}
+}
+@media (prefers-reduced-motion:reduce){.aml-kit .aml-album:hover .aml-album-cover{transform:none}}
+</style>
+</head>
+<body class="aml-kit">
+<div class="aml-bar">{{menu}}{{lang_select}}</div>
+<div class="pd-wrap">
+<section class="pd-spot">{{banner}}{{hero}}</section>
+{{ad_top}}
+</div>
+{{content}}
+{{footer}}
+{{player}}
+</body>
+</html>

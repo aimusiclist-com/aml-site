@@ -1,7 +1,7 @@
 {
   "schema": "skin-1",
   "id": "forest-nocturne",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "spec": "1.5",
   "name": {
     "en": "Forest Nocturne",
@@ -14,7 +14,12 @@
     "ja": "深い常緑の静けさに包まれ、長く心地よく音楽を楽しめるスキン。"
   },
   "mode": "dark",
-  "tags": ["dark", "evergreen", "ambient", "minimal"],
+  "tags": [
+    "dark",
+    "evergreen",
+    "ambient",
+    "minimal"
+  ],
   "author": "aimusiclist",
   "license": "CC0-1.0"
 }

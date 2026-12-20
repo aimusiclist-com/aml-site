@@ -9,6 +9,7 @@
 <style>
   /* Solar Eclipse: cinematic charcoal, a quiet amber rim, and open artwork. */
   :root {
+    --aml-viz-style: pulse;
     --aml-bg: #161515;
     --aml-panel: #262223;
     --aml-panel-2: #34302F;
@@ -59,10 +60,10 @@
       rgb(240 191 116 / .11) 0%, var(--aml-bg) 100%);
   }
   .aml-kit .aml-hero-in {
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: 160px minmax(0, 1fr);
     column-gap: 22px;
   }
-  .aml-kit .aml-hero .aml-profile { width: 88px; height: 88px; }
+  .aml-kit .aml-hero .aml-profile { width: 160px; height: 160px; }
   .aml-kit .aml-hero-name {
     font-size: 40px;
     font-weight: 750;
@@ -159,10 +160,10 @@
       padding: 12px 16px;
     }
     .aml-kit .aml-hero-in {
-      grid-template-columns: 68px minmax(0, 1fr);
+      grid-template-columns: 88px minmax(0, 1fr);
       column-gap: 12px;
     }
-    .aml-kit .aml-hero .aml-profile { width: 68px; height: 68px; }
+    .aml-kit .aml-hero .aml-profile { width: 88px; height: 88px; }
     .aml-kit .aml-hero-name {
       font-size: 22px;
       letter-spacing: normal;
@@ -177,6 +178,18 @@
       gap: 20px 12px;
     }
   }
+
+/* T-1 (12-20) 장르 칩·곡 화면·게임 화면 — 이 템플릿 분위기에 맞게 */
+:root{--aml-chip-bg:var(--aml-panel);--aml-chip-fg:var(--aml-text);--aml-chip-border:var(--aml-line);--aml-chip-on-bg:var(--aml-accent-fill,var(--aml-accent));--aml-chip-on-fg:var(--aml-accent-ink);--aml-chip-radius:999px}
+.aml-gchip.is-on{box-shadow:0 0 20px rgb(240 191 116/.4)}
+.aml-kit .aml-view-song .aml-song-head{padding:20px;border-radius:20px;background:var(--aml-panel)}
+.aml-kit .aml-song-art{border-radius:20px}
+.aml-kit .aml-song-lyrics{padding:18px 20px;border-radius:20px;background:var(--aml-panel)}
+.aml-kit .aml-song-lyrics-text{line-height:1.8}
+.aml-kit .aml-game-card{border-radius:20px;background:var(--aml-panel)}
+.aml-kit .aml-game-icon{border-radius:20px}
+.aml-kit .aml-game-go{background:var(--aml-accent-fill,var(--aml-accent));color:var(--aml-accent-ink)}
+@media(max-width:733px){.aml-kit .aml-view-song .aml-song-head{padding:14px}}
 </style>
 </head>
 <body class="aml-kit">

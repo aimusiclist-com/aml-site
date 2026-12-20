@@ -17,10 +17,21 @@
 // CPU: 받기·검사는 cron/버튼에서 하루 1번 정도. 화면 그리기는 관리 화면 브라우저가 한다(Worker는 저장·검사만).
 // -----------------------------------------------------------------------------
 import PKG from '../package.json';
-import { KEY, apiBase, fail, nowIso, PAGE_GEN } from './common.js';
+import { KEY, apiBase, fail, nowIso, PAGE_GEN, siteBox } from './common.js';
 import { loadAml } from './aml.js';
 
 export const APP_VERSION = String(PKG.version || '0.0.0');   // 내 프로그램 버전 (새 버전 안내와 비교)
+// (SITE-UPD) 이 채널을 어떻게 설치했나: PC 앱이 올린 여러 채널 Worker 는 'pc' (GitHub 에 연결한 Worker 는 wrangler.multi.toml 의 AML_INSTALL="github")
+export function installVia(env) {
+  const v = String((env && env.AML_INSTALL) || '');
+  if (v === 'github' || v === 'pc') return v;
+  return env && env.AML_MULTI === '1' ? 'pc' : 'github';
+}
+// (SITE-UPD) 공개 판 번호 — PC 앱이 업데이트 전후에 본다. GET /api/version
+export function versionResponse(env) {
+  return new Response(JSON.stringify({ version: APP_VERSION, multi: !!(env && env.AML_MULTI === '1'), via: installVia(env) }),
+    { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' } });
+}
 
 export const FIELDS_KEY = 'meta/fields.json';
 export const FIELDS_CHECK = 'meta/fields_check';
@@ -400,8 +411,10 @@ export async function refreshFields(env, opts = {}) {
   }
   chk.error = error ? error + (params ? ' ' + JSON.stringify(params) : '') : '';
   // 새 버전 안내 (같은 때에 함께, 실패하면 조용히 넘어감)
+  const gamesBefore = [chk.games_u || '', chk.games_r || '', chk.games_rt || ''].join('|');
   await refreshVersions(env, chk);
   await writeCheck(env, chk);
+  if ([chk.games_u || '', chk.games_r || '', chk.games_rt || ''].join('|') !== gamesBefore) await bustPage(env);   // (GAME-1) 게임 서버 주소 · (GAME-2) 순위 파일 자리·만든 때가 바뀌면(하루 1번쯤) 방문자 페이지를 다시 만든다(🎮 단추·CSP·결과 화면 순위)
   const doc = memo && memo.doc;
   return { ok: !error || error === 'err.fields.none', changed, version: doc ? doc.version : null, error: error ? { code: error, params: params || {} } : null };
 }
@@ -416,6 +429,12 @@ async function refreshVersions(env, chk) {
     const text = await readCapped(res, 16 * 1024);
     if (!text) return;
     const d = JSON.parse(text);
+    // (GAME-1) 게임 서버 주소 — 칸이 없으면 끔. 나머지(버전)와 따로(버전 칸이 이상해도 게임 주소는 받는다)
+    if (d && typeof d === 'object') {
+      chk.games_u = cleanGamesUrl(d.games && d.games.u);
+      chk.games_r = chk.games_u ? cleanRankUrl(d.games.r) : '';                                   // (GAME-2) 세계 순위 파일 자리 …/games-rank/
+      chk.games_rt = chk.games_r && typeof d.games.rt === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(d.games.rt) ? d.games.rt : '';   // 만든 때
+    }
     const p = d && d.personal_site;
     if (!p || typeof p !== 'object') return;
     const latest = typeof p.latest === 'string' && SEMVER_RE.test(p.latest) ? p.latest : '';
@@ -428,6 +447,42 @@ async function refreshVersions(env, chk) {
   } catch { /* 없으면 조용히 */ }
 }
 
+// (GAME-1) 게임 서버 주소: https://…/games/ (300자 미만, 호스트 이름만 — IP·localhost 안 됨). 우리사이트 Games::clean() 과 같은 규칙.
+//   dev=true (환경 변수 AML_GAMES_URL — 로컬 시험·급할 때) 이면 http://127.0.0.1·localhost 도 받는다.
+export function cleanGamesUrl(u, dev) {
+  u = typeof u === 'string' ? u.trim() : '';
+  if (!u || u.length > 299) return '';
+  if (dev && /^http:\/\/(127\.0\.0\.1|localhost)(:\d{2,5})?\/(?:[A-Za-z0-9._~-]+\/)*games\/$/.test(u)) return u;
+  if (!/^https:\/\/[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{2,5})?\/(?:[A-Za-z0-9._~-]+\/)*games\/$/.test(u)) return '';
+  const host = u.slice(8).split(/[/:]/)[0];
+  if (!host.includes('.') || /^[\d.]+$/.test(host)) return '';
+  return u;
+}
+// (GAME-2) 순위 파일 자리: https://…/games-rank/ (우리사이트가 만드는 정적 파일 — 결과 화면의 세계 순위 1~10위). dev 는 http://127.0.0.1·localhost 도
+export function cleanRankUrl(u, dev) {
+  u = typeof u === 'string' ? u.trim() : '';
+  if (!u || u.length > 299) return '';
+  if (dev && /^http:\/\/(127\.0\.0\.1|localhost)(:\d{2,5})?\/(?:[A-Za-z0-9._~-]+\/)*games-rank\/$/.test(u)) return u;
+  if (!/^https:\/\/[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{2,5})?\/(?:[A-Za-z0-9._~-]+\/)*games-rank\/$/.test(u)) return '';
+  const host = u.slice(8).split(/[/:]/)[0];
+  return host.includes('.') && !/^[\d.]+$/.test(host) ? u : '';
+}
+// 방문자 페이지에 실을 순위 파일 자리·만든 때 ({r:'', rt:''} = 없음). 환경 변수 AML_GAMES_RANK 로 덮을 수 있다(로컬 시험).
+export async function gamesRank(env) {
+  const o = cleanRankUrl(env.AML_GAMES_RANK, true);
+  if (o) return { r: o, rt: String(env.AML_GAMES_RANK_RT || '') };
+  const c = await readCheck(env);
+  const r = cleanRankUrl(c.games_r);
+  return { r, rt: r ? String(c.games_rt || '') : '' };
+}
+
+// 방문자 페이지에 실을 게임 서버 주소 ('' = 없음). 페이지를 다시 만들 때만 부른다(방문 요청 +0).
+export async function gamesUrl(env) {
+  const o = cleanGamesUrl(env.AML_GAMES_URL, true);
+  if (o) return o;
+  return cleanGamesUrl((await readCheck(env)).games_u);
+}
+
 // ── cron: 사이트마다 다른 분에 하루 1번 ─────────────────────────────────────────
 // FNV-1a 32비트 해시 → 0~1439분
 export function slotOf(seed) {
@@ -436,22 +491,31 @@ export function slotOf(seed) {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
   return h % 1440;
 }
-let slotMemo = null;   // { at, slot }
+const SLB = (env) => siteBox(env, 'fslot', () => ({ v: null }));   // { at, slot } — MS-1 사이트마다
 async function mySlot(env) {
-  if (slotMemo && Date.now() - slotMemo.at < 6 * 3600 * 1000) return slotMemo.slot;
+  if (SLB(env).v && Date.now() - SLB(env).v.at < 6 * 3600 * 1000) return SLB(env).v.slot;
   const { data } = await loadAml(env);
-  const seed = env.AML_SITE_ID || (data && (data.site_id || data.origin)) || 'aml';
-  slotMemo = { at: Date.now(), slot: slotOf(seed) };
-  return slotMemo.slot;
+  const seed = env.AML_SLOT_SEED || env.AML_SITE_ID || (data && (data.site_id || data.origin)) || 'aml';
+  SLB(env).v = { at: Date.now(), slot: slotOf(seed) };
+  return SLB(env).v.slot;
+}
+// (USAGE-WARN 3.76.0) 이 사이트의 「1시간에 1번」 차례인가 (cronFields 와 같은 내 분)
+export async function inMyHour(env, scheduledTime) {
+  const d = new Date(scheduledTime || Date.now());
+  const slot = await mySlot(env);
+  const step = Math.max(1, Math.min(30, Number(env.AML_CRON_STEP) || 1));
+  return (((d.getUTCMinutes() - (slot + 30) % 60) % 60) + 60) % 60 < step;   // fields 확인과 30분 어긋나게
 }
 export async function cronFields(env, scheduledTime) {
   const d = new Date(scheduledTime || Date.now());
   const minute = d.getUTCHours() * 60 + d.getUTCMinutes();
   const slot = await mySlot(env);
-  if (minute % 60 !== slot % 60) return null;               // 1시간에 1번만 아래를 본다 (R2 HEAD 1번)
+  const step = Math.max(1, Math.min(30, Number(env.AML_CRON_STEP) || 1));   // (11-18) 예약 작업이 5분마다면 그 5분 안에 들면 내 차례
+  const inWin = (now, at, mod) => ((now - at) % mod + mod) % mod < step;
+  if (!inWin(minute % 60, slot % 60, 60)) return null;      // 1시간에 1번만 아래를 본다 (R2 HEAD 1번)
   const chk = await readCheck(env);
   const okAge = chk.ok_at ? d.getTime() - Date.parse(chk.ok_at) : Infinity;   // cron 이 정한 시각 기준
-  if (minute !== slot && okAge < RETRY_AGE_MS) return null; // 하루 1번(내 분), 실패 중이면 매시
+  if (!inWin(minute, slot, 1440) && okAge < RETRY_AGE_MS) return null; // 하루 1번(내 분), 실패 중이면 매시
   return refreshFields(env, {});
 }
 
@@ -466,6 +530,7 @@ export async function fieldsState(env) {
       min_supported: chk.v_min || null,
       newer: cmpVersion(chk.v_latest, APP_VERSION) > 0,
       required: !!chk.v_min && cmpVersion(APP_VERSION, chk.v_min) < 0,   // 내 버전 < min_supported → 경고색 안내 (강제 아님)
+      via: installVia(env),   // (SITE-UPD) 'pc' = PC 앱으로 만든 채널 → PC 앱 [내 채널]에서 업데이트
     },
   };
 }

@@ -1,0 +1,466 @@
+{
+  "schema": "prompt-words-1",
+  "about": "(PROMPT-2) Prompt -> genres / moods. Keys = aimusiclist genre keys (genres.json) and mood option keys (fields.json mood). Display names in every language are matched automatically; list only extra words here. Matching ignores case, - _ / and treats & as 'and'. Longer phrases win (k-pop before pop). Words after 'Exclude styles:' are ignored. Used by the personal-site admin (public/_app/admin.js promptRead) and can be used by AIMusicList Player. skip_names = genre display names that are too common as plain words to count alone (the phrases in 'genres' still count).",
+  "skip_names": [
+    "world",
+    "house"
+  ],
+  "genres": {
+    "pop": [
+      "pop"
+    ],
+    "kpop": [
+      "k pop",
+      "kpop"
+    ],
+    "jpop": [
+      "j pop",
+      "jpop"
+    ],
+    "indie_pop": [
+      "indie pop",
+      "bedroom pop",
+      "dream pop"
+    ],
+    "synth_pop": [
+      "synth pop",
+      "synthpop",
+      "electropop",
+      "electro pop"
+    ],
+    "city_pop": [
+      "city pop",
+      "citypop"
+    ],
+    "rnb": [
+      "r and b",
+      "rnb",
+      "rhythm and blues"
+    ],
+    "contemporary_rnb": [
+      "contemporary r and b",
+      "contemporary rnb",
+      "modern r and b",
+      "alternative r and b",
+      "alt r and b"
+    ],
+    "neo_soul": [
+      "neo soul",
+      "neosoul"
+    ],
+    "soul": [
+      "soul"
+    ],
+    "funk": [
+      "funk"
+    ],
+    "hiphop": [
+      "hip hop",
+      "hiphop"
+    ],
+    "rap": [
+      "rap",
+      "rapping"
+    ],
+    "trap": [
+      "trap"
+    ],
+    "boom_bap": [
+      "boom bap",
+      "boombap"
+    ],
+    "lofi_hiphop": [
+      "lofi",
+      "lo fi",
+      "lofi hip hop",
+      "lo fi hip hop",
+      "chillhop",
+      "lofi beats"
+    ],
+    "rock": [
+      "rock"
+    ],
+    "alternative": [
+      "alternative",
+      "alt rock",
+      "alternative rock",
+      "grunge"
+    ],
+    "indie_rock": [
+      "indie rock",
+      "indie"
+    ],
+    "hard_rock": [
+      "hard rock"
+    ],
+    "metal": [
+      "metal",
+      "heavy metal",
+      "metalcore"
+    ],
+    "punk": [
+      "punk",
+      "pop punk",
+      "punk rock"
+    ],
+    "electronic": [
+      "electronic",
+      "electronica"
+    ],
+    "house": [
+      "deep house",
+      "tech house",
+      "house music",
+      "progressive house",
+      "afro house"
+    ],
+    "techno": [
+      "techno"
+    ],
+    "edm": [
+      "edm",
+      "electro",
+      "big room",
+      "dubstep",
+      "future bass"
+    ],
+    "drum_and_bass": [
+      "drum and bass",
+      "dnb",
+      "d and b",
+      "liquid dnb"
+    ],
+    "synthwave": [
+      "synthwave",
+      "retrowave",
+      "outrun",
+      "vaporwave"
+    ],
+    "dance": [
+      "dance"
+    ],
+    "dance_pop": [
+      "dance pop"
+    ],
+    "disco": [
+      "disco",
+      "nu disco"
+    ],
+    "eurobeat": [
+      "eurobeat"
+    ],
+    "ballad": [
+      "ballad"
+    ],
+    "piano_ballad": [
+      "piano ballad"
+    ],
+    "power_ballad": [
+      "power ballad"
+    ],
+    "jazz": [
+      "jazz"
+    ],
+    "smooth_jazz": [
+      "smooth jazz"
+    ],
+    "swing": [
+      "swing",
+      "big band"
+    ],
+    "bossa_nova": [
+      "bossa nova",
+      "bossanova"
+    ],
+    "classical": [
+      "classical"
+    ],
+    "orchestral": [
+      "orchestral",
+      "orchestra",
+      "symphonic"
+    ],
+    "solo_piano": [
+      "solo piano",
+      "piano solo"
+    ],
+    "chamber": [
+      "chamber",
+      "string quartet"
+    ],
+    "folk": [
+      "folk"
+    ],
+    "acoustic": [
+      "acoustic"
+    ],
+    "singer_songwriter": [
+      "singer songwriter"
+    ],
+    "country": [
+      "country"
+    ],
+    "latin": [
+      "latin"
+    ],
+    "reggaeton": [
+      "reggaeton",
+      "dembow"
+    ],
+    "latin_pop": [
+      "latin pop"
+    ],
+    "salsa": [
+      "salsa"
+    ],
+    "soundtrack": [
+      "soundtrack",
+      "ost"
+    ],
+    "film_score": [
+      "film score",
+      "movie score",
+      "cinematic score"
+    ],
+    "game_music": [
+      "game music",
+      "video game",
+      "chiptune",
+      "8 bit"
+    ],
+    "anime": [
+      "anime"
+    ],
+    "ambient": [
+      "ambient"
+    ],
+    "chill": [
+      "chill",
+      "chillout",
+      "chill out",
+      "downtempo"
+    ],
+    "new_age": [
+      "new age"
+    ],
+    "meditation": [
+      "meditation",
+      "meditative"
+    ],
+    "world": [
+      "world music"
+    ],
+    "trot": [
+      "trot"
+    ],
+    "enka": [
+      "enka"
+    ],
+    "reggae": [
+      "reggae"
+    ],
+    "afrobeats": [
+      "afrobeats",
+      "afrobeat",
+      "afro pop",
+      "amapiano"
+    ],
+    "regional_mexican": [
+      "regional mexican",
+      "corridos",
+      "mariachi",
+      "banda"
+    ],
+    "sertanejo": [
+      "sertanejo"
+    ],
+    "funk_brasileiro": [
+      "brazilian funk",
+      "funk carioca",
+      "baile funk"
+    ],
+    "schlager": [
+      "schlager"
+    ],
+    "chanson": [
+      "chanson"
+    ]
+  },
+  "moods": {
+    "happy": [
+      "happy",
+      "joyful",
+      "cheerful",
+      "feel good"
+    ],
+    "calm": [
+      "calm",
+      "peaceful",
+      "gentle",
+      "serene",
+      "tranquil",
+      "soothing"
+    ],
+    "sad": [
+      "sad",
+      "melancholic",
+      "melancholy",
+      "sorrowful",
+      "heartbreak",
+      "heartbroken",
+      "tearful",
+      "somber",
+      "sombre"
+    ],
+    "romantic": [
+      "romantic",
+      "love song"
+    ],
+    "energetic": [
+      "energetic",
+      "upbeat",
+      "high energy",
+      "driving",
+      "powerful"
+    ],
+    "dreamy": [
+      "dreamy",
+      "ethereal",
+      "dreamlike",
+      "hazy"
+    ],
+    "dark": [
+      "dark",
+      "moody",
+      "ominous",
+      "haunting",
+      "gloomy"
+    ],
+    "uplifting": [
+      "uplifting",
+      "inspiring",
+      "anthemic",
+      "euphoric",
+      "triumphant"
+    ],
+    "nostalgic": [
+      "nostalgic",
+      "nostalgia",
+      "retro",
+      "vintage",
+      "wistful"
+    ],
+    "chill": [
+      "chill",
+      "relaxed",
+      "relaxing",
+      "laid back",
+      "mellow",
+      "chilled"
+    ],
+    "epic": [
+      "epic",
+      "grand",
+      "majestic",
+      "cinematic"
+    ],
+    "groovy": [
+      "groovy",
+      "funky",
+      "groove"
+    ],
+    "adventurous": [
+      "adventurous",
+      "adventure",
+      "heroic"
+    ],
+    "playful": [
+      "playful",
+      "cheeky",
+      "quirky",
+      "bubbly",
+      "fun"
+    ],
+    "tender": [
+      "tender",
+      "gentle love",
+      "intimate",
+      "soft love"
+    ],
+    "longing": [
+      "longing",
+      "yearning",
+      "missing you",
+      "pining"
+    ],
+    "hopeful": [
+      "hopeful",
+      "optimistic",
+      "hope"
+    ],
+    "bittersweet": [
+      "bittersweet",
+      "melancholic sweet"
+    ],
+    "warm": [
+      "warm",
+      "cozy",
+      "comforting",
+      "heartwarming"
+    ],
+    "intense": [
+      "intense",
+      "tense",
+      "urgent",
+      "aggressive drive"
+    ],
+    "angry": [
+      "angry",
+      "rage",
+      "furious",
+      "aggressive"
+    ],
+    "confident": [
+      "confident",
+      "swagger",
+      "empowering",
+      "bold",
+      "boastful"
+    ],
+    "sexy": [
+      "sexy",
+      "sensual",
+      "seductive",
+      "sultry"
+    ],
+    "mysterious": [
+      "mysterious",
+      "mystery",
+      "enigmatic",
+      "eerie"
+    ],
+    "festive": [
+      "festive",
+      "party",
+      "celebration",
+      "christmas",
+      "holiday"
+    ],
+    "spiritual": [
+      "spiritual",
+      "sacred",
+      "worship",
+      "gospel feel",
+      "prayer",
+      "devotional"
+    ]
+  },
+  "ai_tools": {
+    "suno": [
+      "styles:",
+      "style:",
+      "exclude styles:",
+      "suno"
+    ]
+  }
+}
